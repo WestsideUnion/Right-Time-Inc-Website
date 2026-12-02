@@ -1,20 +1,24 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Right Time Inc. — Watch &amp; Jewelry Boutique · Certified Swiss Atelier · Union Station, Toronto</title>
-  <meta name="description" content="Authorized watch &amp; fine jewelry boutique and Swiss-certified horological repair atelier at Union Station, 65 Front St W, Toronto. Shop online, book a watch overhaul, or design custom laser caseback engraving." />
+  <meta name="description"
+    content="Authorized watch &amp; fine jewelry boutique and Swiss-certified horological repair atelier at Union Station, 65 Front St W, Toronto. Shop online, book a watch overhaul, or design custom laser caseback engraving." />
   <meta name="theme-color" content="#05080D" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Right Time Inc. — Watch &amp; Jewelry Boutique · Union Station, Toronto" />
-  <meta property="og:description" content="Authorized timepiece collections, Swiss-certified watch &amp; jewelry restoration, and bespoke laser engraving on the Union Station concourse." />
+  <meta property="og:description"
+    content="Authorized timepiece collections, Swiss-certified watch &amp; jewelry restoration, and bespoke laser engraving on the Union Station concourse." />
   <meta property="og:locale" content="en_CA" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Right Time Inc. — Union Station, Toronto" />
-  <meta name="twitter:description" content="Authorized watch &amp; jewelry boutique and Swiss-certified repair atelier at 65 Front Street West, Toronto." />
+  <meta name="twitter:description"
+    content="Authorized watch &amp; jewelry boutique and Swiss-certified repair atelier at 65 Front Street West, Toronto." />
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
@@ -56,6 +60,7 @@
     }
   </script>
 </head>
+
 <body class="selection:bg-ink selection:text-alabaster dark:selection:bg-lume dark:selection:text-obsidian">
 
   <!-- =========================================================================
@@ -76,40 +81,36 @@
         <a href="#about" class="hover:text-ink dark:hover:text-white transition-colors">About Us</a>
         <a href="#shop" class="hover:text-ink dark:hover:text-white transition-colors">Shop Online</a>
         <a href="#services" class="hover:text-ink dark:hover:text-white transition-colors">Watch/Jewelry Services</a>
-        <a href="#customization" class="hover:text-ink dark:hover:text-white transition-colors">Customization Services</a>
+        <a href="#customization" class="hover:text-ink dark:hover:text-white transition-colors">Customization
+          Services</a>
         <a href="#blog" class="hover:text-ink dark:hover:text-white transition-colors">Blog</a>
         <a href="#contact" class="hover:text-ink dark:hover:text-white transition-colors">Contact Us</a>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <span id="disassemble-readout" class="hidden sm:inline-flex items-center px-3 py-1 rounded-full pill-subtle text-[11px] font-normal tracking-[0.06em] text-muted tabular-nums">
+        <span id="disassemble-readout"
+          class="hidden sm:inline-flex items-center px-3 py-1 rounded-full pill-subtle text-[11px] font-normal tracking-[0.06em] text-muted tabular-nums">
           0%
         </span>
 
-        <button
-          id="lume-toggle-btn"
-          type="button"
-          aria-label="Toggle Night Lume Mode"
-          class="h-9 px-3.5 rounded-full border hairline flex items-center gap-2 text-[12px] font-normal hover:border-current transition-colors"
-        >
+        <button id="lume-toggle-btn" type="button" aria-label="Toggle Night Lume Mode"
+          class="h-9 px-3.5 rounded-full border hairline flex items-center gap-2 text-[12px] font-normal hover:border-current transition-colors">
           <span id="lume-dot" class="w-2 h-2 rounded-full bg-emerald-500 transition-all"></span>
-          <svg id="lume-icon-sun" class="w-3.5 h-3.5 hidden text-lume" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <svg id="lume-icon-sun" class="w-3.5 h-3.5 hidden text-lume" fill="none" stroke="currentColor"
+            stroke-width="1.7" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="4" />
-            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            <path stroke-linecap="round"
+              d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
           </svg>
-          <svg id="lume-icon-moon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <svg id="lume-icon-moon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.7"
+            viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
           </svg>
           <span id="lume-label" class="hidden sm:inline tracking-[-0.01em]">Night Lume</span>
         </button>
 
-        <button
-          id="mobile-nav-btn"
-          type="button"
-          aria-label="Open Navigation Menu"
-          aria-expanded="false"
-          class="xl:hidden w-9 h-9 rounded-full border hairline flex items-center justify-center"
-        >
+        <button id="mobile-nav-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false"
+          class="xl:hidden w-9 h-9 rounded-full border hairline flex items-center justify-center">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
             <path stroke-linecap="round" d="M4 8h16M4 16h16" />
           </svg>
@@ -138,7 +139,8 @@
     <section class="min-h-[90vh] bg-transparent px-6 sm:px-10 max-w-7xl mx-auto flex items-center py-14">
       <div class="w-full max-w-[420px] glass-card rounded-[2rem] p-7 sm:p-9 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full pill-subtle text-[11px] uppercase tracking-[0.14em] text-muted">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full pill-subtle text-[11px] uppercase tracking-[0.14em] text-muted">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-lume"></span>
             <span>Union Station · Toronto</span>
           </div>
@@ -156,10 +158,12 @@
         </p>
 
         <div class="flex flex-wrap items-center gap-2.5 pt-1">
-          <a href="#shop" class="px-5 py-2.5 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[13px] font-medium hover:opacity-90 transition-opacity">
+          <a href="#shop"
+            class="px-5 py-2.5 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[13px] font-medium hover:opacity-90 transition-opacity">
             Shop Online
           </a>
-          <a href="#services" class="px-5 py-2.5 rounded-full border hairline text-[13px] font-normal hover:border-current transition-colors">
+          <a href="#services"
+            class="px-5 py-2.5 rounded-full border hairline text-[13px] font-normal hover:border-current transition-colors">
             Book a Service
           </a>
         </div>
@@ -177,7 +181,8 @@
         </div>
 
         <p class="text-[14px] font-light text-muted leading-relaxed">
-          Every timepiece at Right Time Inc. is backed by certified in-house horologists equipped with Swiss timing and pressure-testing instruments.
+          Every timepiece at Right Time Inc. is backed by certified in-house horologists equipped with Swiss timing and
+          pressure-testing instruments.
         </p>
 
         <div class="space-y-3 pt-4 border-t hairline text-[13px]">
@@ -207,7 +212,8 @@
               Authorized collections.
             </h2>
           </div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full pill-subtle text-[11px] text-muted shrink-0">
+          <span
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full pill-subtle text-[11px] text-muted shrink-0">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-lume"></span>
             Lightspeed
           </span>
@@ -219,20 +225,27 @@
 
         <!-- Brand Quick-Filter Links -->
         <div class="flex flex-wrap gap-1.5 pt-1">
-          <a href="/shop/?brand=Frederique%20Constant" class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Frédérique Constant</a>
-          <a href="/shop/?brand=Seiko" class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Seiko</a>
-          <a href="/shop/?brand=Tissot" class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Tissot</a>
-          <a href="/shop/?brand=Swatch" class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Swatch</a>
-          <a href="/shop/?brand=Bulova" class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Bulova</a>
-          <a href="/shop/?brand=Casio%20Oceanus" class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Casio Oceanus</a>
-          <a href="/shop/?brand=Edox" class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Edox</a>
+          <a href="/shop/?brand=Frederique%20Constant"
+            class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Frédérique
+            Constant</a>
+          <a href="/shop/?brand=Seiko"
+            class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Seiko</a>
+          <a href="/shop/?brand=Tissot"
+            class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Tissot</a>
+          <a href="/shop/?brand=Swatch"
+            class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Swatch</a>
+          <a href="/shop/?brand=Bulova"
+            class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Bulova</a>
+          <a href="/shop/?brand=Casio%20Oceanus"
+            class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Casio
+            Oceanus</a>
+          <a href="/shop/?brand=Edox"
+            class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Edox</a>
         </div>
 
         <div class="pt-2">
-          <a
-            href="/shop/"
-            class="inline-flex items-center justify-center gap-2 w-full py-3 px-6 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[13px] font-medium hover:opacity-90 transition-opacity"
-          >
+          <a href="/shop/"
+            class="inline-flex items-center justify-center gap-2 w-full py-3 px-6 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[13px] font-medium hover:opacity-90 transition-opacity">
             <span>Shop Online</span>
             <span aria-hidden="true">→</span>
           </a>
@@ -251,16 +264,20 @@
         </div>
 
         <div class="flex flex-wrap gap-2">
-          <button type="button" data-svc="0" class="svc-pill px-3.5 py-2 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[12px] font-medium transition-all">
+          <button type="button" data-svc="0"
+            class="svc-pill px-3.5 py-2 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[12px] font-medium transition-all">
             Mechanical Overhaul
           </button>
-          <button type="button" data-svc="1" class="svc-pill px-3.5 py-2 rounded-full pill-subtle text-[12px] font-normal text-muted hover:text-current transition-all">
+          <button type="button" data-svc="1"
+            class="svc-pill px-3.5 py-2 rounded-full pill-subtle text-[12px] font-normal text-muted hover:text-current transition-all">
             Battery &amp; Pressure Reseal
           </button>
-          <button type="button" data-svc="2" class="svc-pill px-3.5 py-2 rounded-full pill-subtle text-[12px] font-normal text-muted hover:text-current transition-all">
+          <button type="button" data-svc="2"
+            class="svc-pill px-3.5 py-2 rounded-full pill-subtle text-[12px] font-normal text-muted hover:text-current transition-all">
             Crystal &amp; Refinishing
           </button>
-          <button type="button" data-svc="3" class="svc-pill px-3.5 py-2 rounded-full pill-subtle text-[12px] font-normal text-muted hover:text-current transition-all">
+          <button type="button" data-svc="3"
+            class="svc-pill px-3.5 py-2 rounded-full pill-subtle text-[12px] font-normal text-muted hover:text-current transition-all">
             Fine Jewelry Repair
           </button>
         </div>
@@ -271,18 +288,21 @@
             <span id="svc-price" class="text-[13px] font-medium shrink-0">From $295 CAD</span>
           </div>
           <p id="svc-desc" class="text-[13px] font-light text-muted leading-relaxed">
-            Complete movement disassembly, ultrasonic cleaning, Swiss synthetic oiling, and five-position timing regulation.
+            Complete movement disassembly, ultrasonic cleaning, Swiss synthetic oiling, and five-position timing
+            regulation.
           </p>
           <div class="flex items-center justify-between pt-2.5 border-t hairline text-[12px]">
             <span id="svc-time" class="text-muted">Turnaround: 2–4 Weeks · 12-Mo Warranty</span>
-            <button id="svc-book-btn" type="button" data-open-appt="Mechanical Overhaul (From $295 CAD)" class="font-medium hover:opacity-75 transition-opacity">Book →</button>
+            <button id="svc-book-btn" type="button" data-open-appt="Mechanical Overhaul (From $295 CAD)"
+              class="font-medium hover:opacity-75 transition-opacity">Book →</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 4. CUSTOMIZATION SERVICES -->
-    <section id="customization" class="min-h-[85vh] bg-transparent px-6 sm:px-10 max-w-7xl mx-auto flex items-center py-20">
+    <section id="customization"
+      class="min-h-[85vh] bg-transparent px-6 sm:px-10 max-w-7xl mx-auto flex items-center py-20">
       <div class="w-full max-w-[440px] glass-card rounded-[2rem] p-8 sm:p-9 space-y-5">
         <div class="space-y-2">
           <p class="text-[11px] uppercase tracking-[0.15em] text-muted">Customization Services</p>
@@ -295,30 +315,30 @@
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] uppercase tracking-[0.12em] text-muted">Style</span>
             <div class="flex gap-1 p-1 rounded-full border hairline text-[11px]">
-              <button type="button" data-font="sans" class="eng-font-btn px-3 py-1 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian transition-all">Sans</button>
-              <button type="button" data-font="script" class="eng-font-btn px-3 py-1 rounded-full text-muted transition-all">Script</button>
-              <button type="button" data-font="roman" class="eng-font-btn px-3 py-1 rounded-full text-muted transition-all">Roman</button>
+              <button type="button" data-font="sans"
+                class="eng-font-btn px-3 py-1 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian transition-all">Sans</button>
+              <button type="button" data-font="script"
+                class="eng-font-btn px-3 py-1 rounded-full text-muted transition-all">Script</button>
+              <button type="button" data-font="roman"
+                class="eng-font-btn px-3 py-1 rounded-full text-muted transition-all">Roman</button>
             </div>
           </div>
 
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] uppercase tracking-[0.12em] text-muted">Finish</span>
             <div class="flex gap-1.5 text-[11px]">
-              <button type="button" data-finish="#9CA3AF" class="eng-finish-btn px-2.5 py-1 rounded-full border hairline font-medium">316L Steel</button>
-              <button type="button" data-finish="#D4AF6A" class="eng-finish-btn px-2.5 py-1 rounded-full pill-subtle text-muted">18K Gold</button>
-              <button type="button" data-finish="#6B7280" class="eng-finish-btn px-2.5 py-1 rounded-full pill-subtle text-muted">Titanium</button>
+              <button type="button" data-finish="#9CA3AF"
+                class="eng-finish-btn px-2.5 py-1 rounded-full border hairline font-medium">316L Steel</button>
+              <button type="button" data-finish="#D4AF6A"
+                class="eng-finish-btn px-2.5 py-1 rounded-full pill-subtle text-muted">18K Gold</button>
+              <button type="button" data-finish="#6B7280"
+                class="eng-finish-btn px-2.5 py-1 rounded-full pill-subtle text-muted">Titanium</button>
             </div>
           </div>
 
-          <input
-            id="engrave-input"
-            type="text"
-            maxlength="24"
-            value="A.R. · 01.12.2026"
-            placeholder="Initials or milestone date"
-            aria-label="Caseback engraving text"
-            class="w-full px-4 py-2.5 rounded-full bg-transparent border hairline text-[13px] focus:outline-none focus:border-current"
-          />
+          <input id="engrave-input" type="text" maxlength="24" value="A.R. · 01.12.2026"
+            placeholder="Initials or milestone date" aria-label="Caseback engraving text"
+            class="w-full px-4 py-2.5 rounded-full bg-transparent border hairline text-[13px] focus:outline-none focus:border-current" />
         </div>
 
         <div class="pt-3 border-t hairline flex flex-col items-center gap-3">
@@ -330,24 +350,26 @@
                 <stop offset="100%" stop-color="currentColor" stop-opacity="0.16" />
               </linearGradient>
             </defs>
-            <circle cx="120" cy="88" r="74" fill="url(#medallionGrad)" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.2" />
-            <circle cx="120" cy="88" r="58" fill="none" stroke="currentColor" stroke-opacity="0.24" stroke-width="0.9" />
-            <text x="120" y="45" text-anchor="middle" fill="currentColor" fill-opacity="0.48" font-size="5.8" letter-spacing="2">
+            <circle cx="120" cy="88" r="74" fill="url(#medallionGrad)" stroke="currentColor" stroke-opacity="0.32"
+              stroke-width="1.2" />
+            <circle cx="120" cy="88" r="58" fill="none" stroke="currentColor" stroke-opacity="0.24"
+              stroke-width="0.9" />
+            <text x="120" y="45" text-anchor="middle" fill="currentColor" fill-opacity="0.48" font-size="5.8"
+              letter-spacing="2">
               RIGHT TIME INC · TORONTO
             </text>
-            <text id="engrave-preview-text" x="120" y="92" text-anchor="middle" fill="currentColor" font-size="11" class="eng-sans">
+            <text id="engrave-preview-text" x="120" y="92" text-anchor="middle" fill="currentColor" font-size="11"
+              class="eng-sans">
               A.R. · 01.12.2026
             </text>
-            <text x="120" y="136" text-anchor="middle" fill="currentColor" fill-opacity="0.48" font-size="5.8" letter-spacing="2">
+            <text x="120" y="136" text-anchor="middle" fill="currentColor" fill-opacity="0.48" font-size="5.8"
+              letter-spacing="2">
               21 JEWELS · SWISS ATELIER
             </text>
           </svg>
 
-          <button
-            id="engrave-book-btn"
-            type="button"
-            class="w-full py-2.5 px-4 rounded-full border hairline text-[12px] font-medium hover:border-current transition-colors"
-          >
+          <button id="engrave-book-btn" type="button"
+            class="w-full py-2.5 px-4 rounded-full border hairline text-[12px] font-medium hover:border-current transition-colors">
             Request Bespoke Engraving →
           </button>
         </div>
@@ -365,26 +387,32 @@
         </div>
 
         <div class="divide-y hairline">
-          <button type="button" data-post="0" class="blog-row w-full py-3.5 text-left flex items-center justify-between gap-4 group">
+          <button type="button" data-post="0"
+            class="blog-row w-full py-3.5 text-left flex items-center justify-between gap-4 group">
             <div class="space-y-1">
               <p class="text-[11px] uppercase tracking-[0.12em] text-muted">Horology · 4 min</p>
-              <p class="text-[14px] font-normal group-hover:opacity-75 transition-opacity">Inside an 18,000 vph Hand-Wound Overhaul</p>
+              <p class="text-[14px] font-normal group-hover:opacity-75 transition-opacity">Inside an 18,000 vph
+                Hand-Wound Overhaul</p>
             </div>
             <span class="text-muted text-sm shrink-0">→</span>
           </button>
 
-          <button type="button" data-post="1" class="blog-row w-full py-3.5 text-left flex items-center justify-between gap-4 group">
+          <button type="button" data-post="1"
+            class="blog-row w-full py-3.5 text-left flex items-center justify-between gap-4 group">
             <div class="space-y-1">
               <p class="text-[11px] uppercase tracking-[0.12em] text-muted">Care · 3 min</p>
-              <p class="text-[14px] font-normal group-hover:opacity-75 transition-opacity">Protecting Watch Gaskets in Toronto Winters</p>
+              <p class="text-[14px] font-normal group-hover:opacity-75 transition-opacity">Protecting Watch Gaskets in
+                Toronto Winters</p>
             </div>
             <span class="text-muted text-sm shrink-0">→</span>
           </button>
 
-          <button type="button" data-post="2" class="blog-row w-full py-3.5 text-left flex items-center justify-between gap-4 group">
+          <button type="button" data-post="2"
+            class="blog-row w-full py-3.5 text-left flex items-center justify-between gap-4 group">
             <div class="space-y-1">
               <p class="text-[11px] uppercase tracking-[0.12em] text-muted">Bespoke · 3 min</p>
-              <p class="text-[14px] font-normal group-hover:opacity-75 transition-opacity">Guide to Corporate &amp; Milestone Engravings</p>
+              <p class="text-[14px] font-normal group-hover:opacity-75 transition-opacity">Guide to Corporate &amp;
+                Milestone Engravings</p>
             </div>
             <span class="text-muted text-sm shrink-0">→</span>
           </button>
@@ -414,7 +442,8 @@
             <p class="pt-0.5 flex flex-wrap items-center gap-x-2">
               <a href="tel:4169776565" class="text-ink dark:text-white hover:opacity-75">(416) 977-6565</a>
               <span aria-hidden="true">·</span>
-              <a href="mailto:info@righttimeinc.com" class="text-ink dark:text-white hover:opacity-75">info@righttimeinc.com</a>
+              <a href="mailto:info@righttimeinc.com"
+                class="text-ink dark:text-white hover:opacity-75">info@righttimeinc.com</a>
             </p>
           </div>
           <div>
@@ -423,11 +452,8 @@
           </div>
         </div>
 
-        <button
-          type="button"
-          data-open-appt="Atelier Drop-Off / Consultation"
-          class="w-full py-2.5 px-4 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[12px] font-medium hover:opacity-90 transition-opacity"
-        >
+        <button type="button" data-open-appt="Atelier Drop-Off / Consultation"
+          class="w-full py-2.5 px-4 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[12px] font-medium hover:opacity-90 transition-opacity">
           Book Atelier Appointment
         </button>
       </div>
@@ -443,7 +469,8 @@
         <a href="#about" class="hover:text-ink dark:hover:text-white transition-colors">About Us</a>
         <a href="#shop" class="hover:text-ink dark:hover:text-white transition-colors">Shop Online</a>
         <a href="#services" class="hover:text-ink dark:hover:text-white transition-colors">Watch/Jewelry Services</a>
-        <a href="#customization" class="hover:text-ink dark:hover:text-white transition-colors">Customization Services</a>
+        <a href="#customization" class="hover:text-ink dark:hover:text-white transition-colors">Customization
+          Services</a>
         <a href="#blog" class="hover:text-ink dark:hover:text-white transition-colors">Blog</a>
         <a href="#contact" class="hover:text-ink dark:hover:text-white transition-colors">Contact Us</a>
       </div>
@@ -451,38 +478,42 @@
   </footer>
 
   <!-- ATELIER APPOINTMENT MODAL (RESEND EMAIL + WHATSAPP BUSINESS) -->
-  <div id="appt-modal" role="dialog" aria-modal="true" aria-labelledby="appt-modal-heading" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-5">
+  <div id="appt-modal" role="dialog" aria-modal="true" aria-labelledby="appt-modal-heading"
+    class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-5">
     <div class="w-full max-w-md rounded-3xl glass-card p-7 sm:p-8 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.13em] text-muted">
         <span>Union Station Concierge</span>
-        <button id="appt-modal-close" type="button" aria-label="Close appointment dialog" class="w-8 h-8 rounded-full border hairline flex items-center justify-center text-sm">✕</button>
+        <button id="appt-modal-close" type="button" aria-label="Close appointment dialog"
+          class="w-8 h-8 rounded-full border hairline flex items-center justify-center text-sm">✕</button>
       </div>
       <h3 id="appt-modal-heading" class="sofi-heading text-2xl">Schedule a Visit or Service</h3>
       <form id="concierge-form" class="space-y-3 pt-1">
-        <input id="concierge-name" name="name" type="text" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-full bg-transparent border hairline text-[13px] focus:outline-none focus:border-current" />
-        <input id="concierge-contact" name="contact" type="text" required placeholder="Email or Phone" class="w-full px-4 py-2.5 rounded-full bg-transparent border hairline text-[13px] focus:outline-none focus:border-current" />
+        <input id="concierge-name" name="name" type="text" required placeholder="Your Name"
+          class="w-full px-4 py-2.5 rounded-full bg-transparent border hairline text-[13px] focus:outline-none focus:border-current" />
+        <input id="concierge-contact" name="contact" type="text" required placeholder="Email or Phone"
+          class="w-full px-4 py-2.5 rounded-full bg-transparent border hairline text-[13px] focus:outline-none focus:border-current" />
         <div class="grid grid-cols-2 gap-2.5">
-          <input id="concierge-date" name="preferredDate" type="date" aria-label="Preferred Date" class="w-full px-3.5 py-2.5 rounded-full bg-transparent border hairline text-[12px] focus:outline-none focus:border-current" />
-          <select id="concierge-time" name="preferredTime" aria-label="Preferred Time Window" class="w-full px-3.5 py-2.5 rounded-full bg-transparent border hairline text-[12px] focus:outline-none focus:border-current">
+          <input id="concierge-date" name="preferredDate" type="date" aria-label="Preferred Date"
+            class="w-full px-3.5 py-2.5 rounded-full bg-transparent border hairline text-[12px] focus:outline-none focus:border-current" />
+          <select id="concierge-time" name="preferredTime" aria-label="Preferred Time Window"
+            class="w-full px-3.5 py-2.5 rounded-full bg-transparent border hairline text-[12px] focus:outline-none focus:border-current">
             <option value="">Any time</option>
             <option value="Morning (8am–12pm)">Morning (8am–12pm)</option>
             <option value="Afternoon (12pm–4pm)">Afternoon (12pm–4pm)</option>
             <option value="Evening (4pm–7pm)">Evening (4pm–7pm)</option>
           </select>
         </div>
-        <input id="concierge-note" name="note" type="text" required placeholder="Watch model, engraving, or service inquiry" class="w-full px-4 py-2.5 rounded-full bg-transparent border hairline text-[13px] focus:outline-none focus:border-current" />
+        <input id="concierge-note" name="note" type="text" required
+          placeholder="Watch model, engraving, or service inquiry"
+          class="w-full px-4 py-2.5 rounded-full bg-transparent border hairline text-[13px] focus:outline-none focus:border-current" />
 
         <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-          <button id="concierge-submit" type="submit" class="flex-1 px-5 py-2.5 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[12px] font-medium hover:opacity-90 transition-opacity">
+          <button id="concierge-submit" type="submit"
+            class="flex-1 px-5 py-2.5 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[12px] font-medium hover:opacity-90 transition-opacity">
             Send Email Request
           </button>
-          <a
-            id="appt-whatsapp-btn"
-            href="https://wa.me/14169776565"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex-1 px-5 py-2.5 rounded-full border hairline text-center text-[12px] font-medium hover:border-current transition-colors"
-          >
+          <a id="appt-whatsapp-btn" href="https://wa.me/14169776565" target="_blank" rel="noopener noreferrer"
+            class="flex-1 px-5 py-2.5 rounded-full border hairline text-center text-[12px] font-medium hover:border-current transition-colors">
             Message via WhatsApp
           </a>
         </div>
@@ -494,16 +525,19 @@
   </div>
 
   <!-- BLOG READER MODAL -->
-  <div id="blog-modal" role="dialog" aria-modal="true" aria-labelledby="blog-modal-title" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-5">
+  <div id="blog-modal" role="dialog" aria-modal="true" aria-labelledby="blog-modal-title"
+    class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-5">
     <div class="w-full max-w-lg rounded-3xl glass-card p-8 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.13em] text-muted">
         <span id="blog-modal-kicker">Atelier Journal</span>
-        <button id="blog-modal-close" type="button" aria-label="Close article" class="w-8 h-8 rounded-full border hairline flex items-center justify-center text-sm">✕</button>
+        <button id="blog-modal-close" type="button" aria-label="Close article"
+          class="w-8 h-8 rounded-full border hairline flex items-center justify-center text-sm">✕</button>
       </div>
       <h3 id="blog-modal-title" class="sofi-heading text-2xl"></h3>
       <div id="blog-modal-body" class="space-y-3 text-[14px] font-light text-muted leading-relaxed"></div>
       <div class="pt-3 border-t hairline">
-        <button id="blog-modal-cta" type="button" class="px-5 py-2 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[12px] font-medium hover:opacity-90 transition-opacity">
+        <button id="blog-modal-cta" type="button"
+          class="px-5 py-2 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[12px] font-medium hover:opacity-90 transition-opacity">
           Book a Consultation →
         </button>
       </div>
@@ -513,4 +547,5 @@
   <!-- Vite Application Entry -->
   <script type="module" src="/src/main.js"></script>
 </body>
+
 </html>
