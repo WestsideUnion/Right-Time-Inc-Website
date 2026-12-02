@@ -4,145 +4,74 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Right Time Inc. — Watch &amp; Jewelry Boutique · Certified Swiss Atelier · Union Station, Toronto</title>
+  <meta name="description" content="Authorized watch &amp; fine jewelry boutique and Swiss-certified horological repair atelier at Union Station, 65 Front St W, Toronto. Shop online, book a watch overhaul, or design custom laser caseback engraving." />
+  <meta name="theme-color" content="#05080D" />
 
-  <!-- Sofi Health Neo-Grotesque Typography: Inter (300, 400, 500) ONLY -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Right Time Inc. — Watch &amp; Jewelry Boutique · Union Station, Toronto" />
+  <meta property="og:description" content="Authorized timepiece collections, Swiss-certified watch &amp; jewelry restoration, and bespoke laser engraving on the Union Station concourse." />
+  <meta property="og:locale" content="en_CA" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Right Time Inc. — Union Station, Toronto" />
+  <meta name="twitter:description" content="Authorized watch &amp; jewelry boutique and Swiss-certified repair atelier at 65 Front Street West, Toronto." />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Helvetica Neue', 'sans-serif'],
-          },
-          colors: {
-            alabaster: '#F5F4F0',
-            obsidian: '#05080D',
-            ink: '#121316',
-            lume: '#39FF5A'
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-  <!-- Standard Three.js r170 + RoomEnvironment ES Module Importmap -->
-  <script type="importmap">
+  <!-- Inter Typography (300, 400, 500) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Local Business Structured Data -->
+  <script type="application/ld+json">
     {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-      }
+      "@context": "https://schema.org",
+      "@type": "JewelryStore",
+      "name": "Right Time Inc.",
+      "description": "Authorized watch & jewelry boutique and Swiss-certified service atelier at Union Station, Toronto.",
+      "telephone": "+1-416-977-6565",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "65 Front Street West, Union Station Concourse",
+        "addressLocality": "Toronto",
+        "addressRegion": "ON",
+        "postalCode": "M5J 1E6",
+        "addressCountry": "CA"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "08:00",
+          "closes": "19:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Saturday", "Sunday"],
+          "opens": "11:00",
+          "closes": "19:00"
+        }
+      ]
     }
   </script>
-
-  <style>
-    /* Page background lives ONLY on html so the fixed z-index:1 canvas is never occluded */
-    :root {
-      --page-bg: #F5F4F0;
-      --fg: #121316;
-      --muted: #5A5F69;
-      --card-bg: rgba(245, 244, 240, 0.72);
-      --border: rgba(18, 19, 22, 0.10);
-      --pill: rgba(18, 19, 22, 0.055);
-    }
-
-    html {
-      background-color: var(--page-bg);
-      color: var(--fg);
-      transition: background-color 0.55s ease, color 0.45s ease;
-    }
-
-    html.dark {
-      --page-bg: #05080D;
-      --fg: #EEF1F6;
-      --muted: #8E97A6;
-      --card-bg: rgba(8, 13, 22, 0.66);
-      --border: rgba(238, 241, 246, 0.12);
-      --pill: rgba(238, 241, 246, 0.07);
-      background-image: radial-gradient(ellipse 68% 62% at 56% 48%, #0D1624 0%, #05080D 76%);
-      background-attachment: fixed;
-    }
-
-    /* CRITICAL: body, main, header, footer, and sections MUST remain transparent */
-    body {
-      background: transparent !important;
-      color: var(--fg);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
-      margin: 0;
-    }
-
-    #watch-bg-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 1;
-      pointer-events: none;
-      display: block;
-    }
-
-    .sofi-display {
-      font-weight: 300;
-      letter-spacing: -0.036em;
-      line-height: 1.04;
-    }
-
-    .sofi-heading {
-      font-weight: 300;
-      letter-spacing: -0.035em;
-      line-height: 1.09;
-    }
-
-    .glass-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      transition: background-color 0.4s ease, border-color 0.35s ease, transform 0.3s ease;
-    }
-
-    .hairline { border-color: var(--border); }
-    .text-muted { color: var(--muted); }
-    .pill-subtle { background: var(--pill); }
-
-    /* Engraving Preview Styles */
-    .eng-sans   { font-weight: 300; letter-spacing: 0.12em; }
-    .eng-script { font-style: italic; font-weight: 300; letter-spacing: 0.05em; }
-    .eng-roman  { font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; }
-
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(130, 136, 148, 0.3); border-radius: 9999px; }
-  </style>
 </head>
 <body class="selection:bg-ink selection:text-alabaster dark:selection:bg-lume dark:selection:text-obsidian">
 
   <!-- =========================================================================
-       FIXED FULL-VIEWPORT 3D CALIBRE 5.2 WATCH CANVAS (z-index: 1, No Watch UI)
+       FIXED FULL-VIEWPORT 3D CALIBRE 5.2 WATCH CANVAS (z-index: 1)
        ========================================================================= -->
   <canvas id="watch-bg-canvas" aria-hidden="true"></canvas>
 
   <!-- =========================================================================
-       STICKY MINIMAL HEADER (z-index: 40) — EXACT 6 LINKS + NIGHT LUME + %
+       STICKY MINIMAL HEADER (z-index: 40)
        ========================================================================= -->
   <header class="sticky top-0 z-40 bg-transparent px-4 sm:px-8 pt-4">
     <nav class="max-w-7xl mx-auto glass-card rounded-full px-5 sm:px-7 h-14 flex items-center justify-between gap-4">
-      <!-- Brand Wordmark -->
       <a href="#" class="text-[13px] font-medium tracking-[0.15em] shrink-0">
         RIGHT TIME INC.
       </a>
 
-      <!-- Exact 6 Requested Menu Links (No Shopping Cart / No Bag Icon) -->
       <div class="hidden xl:flex items-center gap-6 text-[13px] font-normal text-muted">
         <a href="#about" class="hover:text-ink dark:hover:text-white transition-colors">About Us</a>
         <a href="#shop" class="hover:text-ink dark:hover:text-white transition-colors">Shop Online</a>
@@ -152,7 +81,6 @@
         <a href="#contact" class="hover:text-ink dark:hover:text-white transition-colors">Contact Us</a>
       </div>
 
-      <!-- Right Utility: Disassembly % + Night Lume Toggle + Mobile Menu -->
       <div class="flex items-center gap-2 shrink-0">
         <span id="disassemble-readout" class="hidden sm:inline-flex items-center px-3 py-1 rounded-full pill-subtle text-[11px] font-normal tracking-[0.06em] text-muted tabular-nums">
           0%
@@ -179,6 +107,7 @@
           id="mobile-nav-btn"
           type="button"
           aria-label="Open Navigation Menu"
+          aria-expanded="false"
           class="xl:hidden w-9 h-9 rounded-full border hairline flex items-center justify-center"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
@@ -188,7 +117,6 @@
       </div>
     </nav>
 
-    <!-- Mobile Navigation Drawer -->
     <div id="mobile-nav-drawer" class="hidden xl:hidden max-w-7xl mx-auto mt-2 glass-card rounded-3xl p-5 shadow-xl">
       <div class="flex flex-col space-y-2.5 text-[14px] font-light">
         <a href="#about" class="mobile-nav-link py-1">About Us</a>
@@ -202,12 +130,11 @@
   </header>
 
   <!-- =========================================================================
-       LEFT-ALIGNED CONCISE EDITORIAL CARDS (z-index: 2, background: transparent)
-       Right 55%–60% of desktop screen stays completely open for the 3D Watch
+       LEFT-ALIGNED EDITORIAL CARDS (z-index: 2, background: transparent)
        ========================================================================= -->
   <main class="relative z-[2] bg-transparent">
 
-    <!-- 0. HERO SECTION (Scroll = 0% · Exact Start.png Diagonal Dial & Buckle Pose) -->
+    <!-- 0. HERO SECTION -->
     <section class="min-h-[90vh] bg-transparent px-6 sm:px-10 max-w-7xl mx-auto flex items-center py-14">
       <div class="w-full max-w-[420px] glass-card rounded-[2rem] p-7 sm:p-9 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -254,7 +181,7 @@
       </div>
     </section>
 
-    <!-- 1. ABOUT US (#about) — Crystal & Bezel Lift Off -->
+    <!-- 1. ABOUT US -->
     <section id="about" class="min-h-[85vh] bg-transparent px-6 sm:px-10 max-w-7xl mx-auto flex items-center py-20">
       <div class="w-full max-w-[430px] glass-card rounded-[2rem] p-8 sm:p-9 space-y-5">
         <div class="space-y-2">
@@ -285,9 +212,9 @@
       </div>
     </section>
 
-    <!-- 2. SHOP ONLINE (#shop) — Frameless Lightspeed Storefront Embed Root -->
+    <!-- 2. SHOP ONLINE (#shop) — Live Lightspeed Storefront (108509540) -->
     <section id="shop" class="min-h-[85vh] bg-transparent px-6 sm:px-10 max-w-7xl mx-auto flex items-center py-20">
-      <div class="w-full max-w-[450px] glass-card rounded-[2rem] p-8 sm:p-9 space-y-5">
+      <div id="shop-card" class="w-full max-w-[460px] glass-card rounded-[2rem] p-8 sm:p-9 space-y-5">
         <div class="flex items-start justify-between gap-4">
           <div class="space-y-2">
             <p class="text-[11px] uppercase tracking-[0.15em] text-muted">Shop Online</p>
@@ -295,38 +222,43 @@
               Authorized collections.
             </h2>
           </div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full pill-subtle text-[11px] text-muted shrink-0">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-lume"></span>
-            Lightspeed
-          </span>
+          <button
+            id="shop-expand-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border hairline text-[11px] font-medium hover:border-current transition-colors shrink-0"
+          >
+            Expand Catalog
+          </button>
         </div>
 
         <p class="text-[14px] font-light text-muted leading-relaxed">
-          Browse our live catalog with complimentary bracelet sizing at Union Station.
+          Browse our live catalog with complimentary bracelet sizing at Union Station. Select a maison below to filter or expand the full boutique grid.
         </p>
 
-        <!-- Brand Filter Pills -->
+        <!-- Interactive Brand Filter Pills -->
         <div class="flex flex-wrap gap-1.5 pt-1">
-          <span class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal">Frédérique Constant</span>
-          <span class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal">Seiko</span>
-          <span class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal">Tissot</span>
-          <span class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal">Swatch</span>
-          <span class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal">Bulova</span>
-          <span class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal">Casio Oceanus</span>
-          <span class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal">Edox</span>
+          <button type="button" data-brand="" class="brand-pill px-3 py-1 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[11px] font-medium transition-all">All</button>
+          <button type="button" data-brand="Frederique Constant" class="brand-pill px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-all">Frédérique Constant</button>
+          <button type="button" data-brand="Seiko" class="brand-pill px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-all">Seiko</button>
+          <button type="button" data-brand="Tissot" class="brand-pill px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-all">Tissot</button>
+          <button type="button" data-brand="Swatch" class="brand-pill px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-all">Swatch</button>
+          <button type="button" data-brand="Bulova" class="brand-pill px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-all">Bulova</button>
+          <button type="button" data-brand="Casio Oceanus" class="brand-pill px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-all">Casio Oceanus</button>
+          <button type="button" data-brand="Edox" class="brand-pill px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-all">Edox</button>
         </div>
 
-        <!-- Frameless Lightspeed eCommerce Embed Root -->
-        <div id="lightspeed-embed-root" class="p-4 rounded-2xl border hairline space-y-1.5">
-          <p class="text-[12px] font-medium">Lightspeed Storefront Portal</p>
-          <p class="text-[11px] font-light text-muted">
-            Mount your Lightspeed eCom script inside <code class="opacity-80">#lightspeed-embed-root</code>.
+        <!-- Lightspeed eCom Storefront Mount -->
+        <div id="lightspeed-embed-root" class="p-3 sm:p-4 rounded-2xl border hairline">
+          <p id="lightspeed-status" class="text-[11px] font-light text-muted mb-2 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            Loading live Lightspeed storefront…
           </p>
+          <div id="my-store-108509540"></div>
         </div>
       </div>
     </section>
 
-    <!-- 3. WATCH / JEWELRY SERVICES (#services) — Going Train & Bridges Separate -->
+    <!-- 3. WATCH / JEWELRY SERVICES -->
     <section id="services" class="min-h-[85vh] bg-transparent px-6 sm:px-10 max-w-7xl mx-auto flex items-center py-20">
       <div class="w-full max-w-[450px] glass-card rounded-[2rem] p-8 sm:p-9 space-y-5">
         <div class="space-y-2">
@@ -361,13 +293,13 @@
           </p>
           <div class="flex items-center justify-between pt-2.5 border-t hairline text-[12px]">
             <span id="svc-time" class="text-muted">Turnaround: 2–4 Weeks · 12-Mo Warranty</span>
-            <button type="button" data-open-appt="Mechanical Overhaul" class="font-medium hover:opacity-75 transition-opacity">Book →</button>
+            <button id="svc-book-btn" type="button" data-open-appt="Mechanical Overhaul (From $295 CAD)" class="font-medium hover:opacity-75 transition-opacity">Book →</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. CUSTOMIZATION SERVICES (#customization) — Live Caseback Engraving -->
+    <!-- 4. CUSTOMIZATION SERVICES -->
     <section id="customization" class="min-h-[85vh] bg-transparent px-6 sm:px-10 max-w-7xl mx-auto flex items-center py-20">
       <div class="w-full max-w-[440px] glass-card rounded-[2rem] p-8 sm:p-9 space-y-5">
         <div class="space-y-2">
@@ -402,12 +334,12 @@
             maxlength="24"
             value="A.R. · 01.12.2026"
             placeholder="Initials or milestone date"
+            aria-label="Caseback engraving text"
             class="w-full px-4 py-2.5 rounded-full bg-transparent border hairline text-[13px] focus:outline-none focus:border-current"
           />
         </div>
 
-        <!-- Metallic Caseback Medallion Preview -->
-        <div class="pt-3 border-t hairline flex justify-center">
+        <div class="pt-3 border-t hairline flex flex-col items-center gap-3">
           <svg id="engrave-svg" viewBox="0 0 240 176" class="w-48 h-36 transition-colors" style="color: currentColor;">
             <defs>
               <linearGradient id="medallionGrad" x1="0" y1="0" x2="1" y2="1">
@@ -428,11 +360,19 @@
               21 JEWELS · SWISS ATELIER
             </text>
           </svg>
+
+          <button
+            id="engrave-book-btn"
+            type="button"
+            class="w-full py-2.5 px-4 rounded-full border hairline text-[12px] font-medium hover:border-current transition-colors"
+          >
+            Request Bespoke Engraving →
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- 5. BLOG (#blog) — 3 Concise Journal Rows with Modal Reader -->
+    <!-- 5. BLOG -->
     <section id="blog" class="min-h-[85vh] bg-transparent px-6 sm:px-10 max-w-7xl mx-auto flex items-center py-20">
       <div class="w-full max-w-[440px] glass-card rounded-[2rem] p-8 sm:p-9 space-y-5">
         <div class="space-y-2">
@@ -470,9 +410,9 @@
       </div>
     </section>
 
-    <!-- 6. CONTACT US (#contact) — Compact Far-Left Card at Scroll = 100% so End.png (x = 24%–97%) is Unobstructed -->
+    <!-- 6. CONTACT US -->
     <section id="contact" class="min-h-[92vh] bg-transparent px-4 sm:px-8 flex items-end lg:items-center py-16">
-      <div class="w-full max-w-[330px] glass-card rounded-[1.85rem] p-6 sm:p-7 space-y-4">
+      <div class="w-full max-w-[340px] glass-card rounded-[1.85rem] p-6 sm:p-7 space-y-4">
         <div class="space-y-1.5">
           <p class="text-[10px] uppercase tracking-[0.16em] text-muted">Contact Us</p>
           <h2 class="sofi-heading text-2xl sm:text-[1.75rem]">
@@ -480,10 +420,9 @@
           </h2>
         </div>
 
-        <!-- Live Toronto EST Open/Closed Status Pill -->
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border hairline text-[11px]">
           <span id="est-status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-          <span id="est-status-text">Checking Toronto EST…</span>
+          <span id="est-status-text">Checking Toronto time…</span>
         </div>
 
         <div class="space-y-2.5 text-[12px] font-light text-muted pt-2.5 border-t hairline">
@@ -493,8 +432,8 @@
             <p class="pt-0.5"><a href="tel:4169776565" class="text-ink dark:text-white hover:opacity-75">(416) 977-6565</a></p>
           </div>
           <div>
-            <p class="font-medium text-ink dark:text-white">Boutique Hours (EST)</p>
-            <p>Mon–Fri 8–7 · Sat 10–6 · Sun 12–5</p>
+            <p class="font-medium text-ink dark:text-white">Boutique Hours (Toronto)</p>
+            <p>Mon–Fri 8am–7pm · Sat–Sun 11am–7pm</p>
           </div>
         </div>
 
@@ -525,1557 +464,81 @@
     </div>
   </footer>
 
-  <!-- ATELIER APPOINTMENT MODAL -->
-  <div id="appt-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-5">
+  <!-- ATELIER APPOINTMENT MODAL (RESEND EMAIL + WHATSAPP BUSINESS) -->
+  <div id="appt-modal" role="dialog" aria-modal="true" aria-labelledby="appt-modal-heading" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-5">
     <div class="w-full max-w-md rounded-3xl glass-card p-7 sm:p-8 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.13em] text-muted">
         <span>Union Station Concierge</span>
-        <button id="appt-modal-close" type="button" class="w-8 h-8 rounded-full border hairline flex items-center justify-center text-sm">✕</button>
+        <button id="appt-modal-close" type="button" aria-label="Close appointment dialog" class="w-8 h-8 rounded-full border hairline flex items-center justify-center text-sm">✕</button>
       </div>
-      <h3 class="sofi-heading text-2xl">Schedule a Visit or Service</h3>
+      <h3 id="appt-modal-heading" class="sofi-heading text-2xl">Schedule a Visit or Service</h3>
       <form id="concierge-form" class="space-y-3 pt-1">
-        <input type="text" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-full bg-transparent border hairline text-[13px] focus:outline-none focus:border-current" />
-        <input type="email" required placeholder="Email or Phone" class="w-full px-4 py-2.5 rounded-full bg-transparent border hairline text-[13px] focus:outline-none focus:border-current" />
-        <input id="concierge-note" type="text" required placeholder="Watch model or service inquiry" class="w-full px-4 py-2.5 rounded-full bg-transparent border hairline text-[13px] focus:outline-none focus:border-current" />
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <button type="submit" class="px-6 py-2.5 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[12px] font-medium hover:opacity-90 transition-opacity">
-            Confirm Request
-          </button>
-          <span id="concierge-confirm" class="hidden text-[12px] text-emerald-600 dark:text-lume">
-            Confirmed — see you at Union Station.
-          </span>
+        <input id="concierge-name" name="name" type="text" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-full bg-transparent border hairline text-[13px] focus:outline-none focus:border-current" />
+        <input id="concierge-contact" name="contact" type="text" required placeholder="Email or Phone" class="w-full px-4 py-2.5 rounded-full bg-transparent border hairline text-[13px] focus:outline-none focus:border-current" />
+        <div class="grid grid-cols-2 gap-2.5">
+          <input id="concierge-date" name="preferredDate" type="date" aria-label="Preferred Date" class="w-full px-3.5 py-2.5 rounded-full bg-transparent border hairline text-[12px] focus:outline-none focus:border-current" />
+          <select id="concierge-time" name="preferredTime" aria-label="Preferred Time Window" class="w-full px-3.5 py-2.5 rounded-full bg-transparent border hairline text-[12px] focus:outline-none focus:border-current">
+            <option value="">Any time</option>
+            <option value="Morning (8am–12pm)">Morning (8am–12pm)</option>
+            <option value="Afternoon (12pm–4pm)">Afternoon (12pm–4pm)</option>
+            <option value="Evening (4pm–7pm)">Evening (4pm–7pm)</option>
+          </select>
         </div>
+        <input id="concierge-note" name="note" type="text" required placeholder="Watch model, engraving, or service inquiry" class="w-full px-4 py-2.5 rounded-full bg-transparent border hairline text-[13px] focus:outline-none focus:border-current" />
+
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <button id="concierge-submit" type="submit" class="flex-1 px-5 py-2.5 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[12px] font-medium hover:opacity-90 transition-opacity">
+            Send Email Request
+          </button>
+          <a
+            id="appt-whatsapp-btn"
+            href="https://wa.me/14169776565"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 px-5 py-2.5 rounded-full border hairline text-center text-[12px] font-medium hover:border-current transition-colors"
+          >
+            Message via WhatsApp
+          </a>
+        </div>
+
+        <p id="concierge-confirm" class="hidden text-[12px] text-emerald-600 dark:text-lume pt-1"></p>
+        <p id="concierge-error" class="hidden text-[12px] text-amber-600 dark:text-amber-400 pt-1"></p>
       </form>
     </div>
   </div>
 
   <!-- BLOG READER MODAL -->
-  <div id="blog-modal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-5">
-    <div class="w-full max-w-md rounded-3xl glass-card p-8 space-y-4 shadow-2xl">
+  <div id="blog-modal" role="dialog" aria-modal="true" aria-labelledby="blog-modal-title" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-5">
+    <div class="w-full max-w-lg rounded-3xl glass-card p-8 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.13em] text-muted">
         <span id="blog-modal-kicker">Atelier Journal</span>
-        <button id="blog-modal-close" type="button" class="w-8 h-8 rounded-full border hairline flex items-center justify-center text-sm">✕</button>
+        <button id="blog-modal-close" type="button" aria-label="Close article" class="w-8 h-8 rounded-full border hairline flex items-center justify-center text-sm">✕</button>
       </div>
       <h3 id="blog-modal-title" class="sofi-heading text-2xl"></h3>
-      <p id="blog-modal-body" class="text-[14px] font-light text-muted leading-relaxed"></p>
+      <div id="blog-modal-body" class="space-y-3 text-[14px] font-light text-muted leading-relaxed"></div>
+      <div class="pt-3 border-t hairline">
+        <button id="blog-modal-cta" type="button" class="px-5 py-2 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[12px] font-medium hover:opacity-90 transition-opacity">
+          Book a Consultation →
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- =========================================================================
-       UI INTERACTIONS (NAVIGATION, SERVICES, ENGRAVING, JOURNAL MODAL)
-       ========================================================================= -->
-  <script>
-    const mobileBtn = document.getElementById('mobile-nav-btn');
-    const mobileDrawer = document.getElementById('mobile-nav-drawer');
-    mobileBtn?.addEventListener('click', () => mobileDrawer?.classList.toggle('hidden'));
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => mobileDrawer?.classList.add('hidden'));
-    });
-
-    const SERVICES = [
-      {
-        title: 'Mechanical Overhaul',
-        price: 'From $295 CAD',
-        time: 'Turnaround: 2–4 Weeks · 12-Mo Warranty',
-        desc: 'Complete movement disassembly, ultrasonic cleaning, Swiss synthetic oiling, and five-position timing regulation.'
-      },
-      {
-        title: 'Battery & Pressure Reseal',
-        price: 'From $45 CAD',
-        time: 'Turnaround: Same-Day Concourse Express',
-        desc: 'Swiss silver-oxide cell replacement, silicone gasket renewal, and 10 ATM dry-vacuum water-resistance verification.'
-      },
-      {
-        title: 'Crystal & Refinishing',
-        price: 'From $120 CAD',
-        time: 'Turnaround: 3–7 Business Days',
-        desc: 'Anti-reflective sapphire crystal replacement paired with factory-angle satin brushing and mirror bevel lapping.'
-      },
-      {
-        title: 'Fine Jewelry Repair',
-        price: 'From $65 CAD',
-        time: 'Turnaround: 2–5 Business Days',
-        desc: '14K/18K gold and platinum ring sizing, claw retipping, micro-laser chain soldering, and rhodium refinishing.'
-      }
-    ];
-
-    document.querySelectorAll('.svc-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const s = SERVICES[Number(btn.dataset.svc || 0)];
-        document.querySelectorAll('.svc-pill').forEach(b => {
-          b.className = b === btn
-            ? 'svc-pill px-3.5 py-2 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[12px] font-medium transition-all'
-            : 'svc-pill px-3.5 py-2 rounded-full pill-subtle text-[12px] font-normal text-muted hover:text-current transition-all';
-        });
-        document.getElementById('svc-title').textContent = s.title;
-        document.getElementById('svc-price').textContent = s.price;
-        document.getElementById('svc-time').textContent = s.time;
-        document.getElementById('svc-desc').textContent = s.desc;
-        const noteEl = document.getElementById('concierge-note');
-        if (noteEl) noteEl.value = `${s.title} (${s.price})`;
-      });
-    });
-
-    const engInput = document.getElementById('engrave-input');
-    const engText = document.getElementById('engrave-preview-text');
-    const engSvg = document.getElementById('engrave-svg');
-    engInput?.addEventListener('input', () => {
-      engText.textContent = engInput.value.trim() || ' ';
-    });
-
-    document.querySelectorAll('.eng-finish-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.eng-finish-btn').forEach(b => {
-          b.className = b === btn
-            ? 'eng-finish-btn px-2.5 py-1 rounded-full border hairline font-medium'
-            : 'eng-finish-btn px-2.5 py-1 rounded-full pill-subtle text-muted';
-        });
-        if (engSvg) engSvg.style.color = btn.dataset.finish;
-      });
-    });
-
-    document.querySelectorAll('.eng-font-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const f = btn.dataset.font;
-        document.querySelectorAll('.eng-font-btn').forEach(b => {
-          b.className = b === btn
-            ? 'eng-font-btn px-3 py-1 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian transition-all'
-            : 'eng-font-btn px-3 py-1 rounded-full text-muted transition-all';
-        });
-        engText.classList.remove('eng-sans', 'eng-script', 'eng-roman');
-        engText.classList.add(`eng-${f}`);
-        engText.setAttribute('font-size', f === 'script' ? '13' : f === 'roman' ? '9.5' : '11');
-      });
-    });
-
-    const POSTS = [
-      {
-        kicker: 'Horology · 4 min read',
-        title: 'Inside an 18,000 vph Hand-Wound Overhaul',
-        body: 'In a classic 2.5 Hz hand-wound calibre, the 15-tooth club escape wheel impulses the ruby pallet stones five times per second. At our Union Station bench, over 100 components—from the Côtes de Genève bridges and coiled mainspring to the swan-neck regulator—are ultrasonically cleaned, lubricated, and timed across five positions.'
-      },
-      {
-        kicker: 'Care · 3 min read',
-        title: 'Protecting Watch Gaskets in Toronto Winters',
-        body: 'Rapid temperature shifts between sub-zero Front Street air and heated concourses cause rubber crystal and crown seals to contract. Annual dry-vacuum testing keeps moisture out of your movement.'
-      },
-      {
-        kicker: 'Bespoke · 3 min read',
-        title: 'Guide to Corporate & Milestone Engravings',
-        body: 'Precision fiber-laser caseback engraving inscribes crisp initials, dates, and corporate emblems onto stainless steel, titanium, or gold without stressing the movement inside.'
-      }
-    ];
-
-    const blogModal = document.getElementById('blog-modal');
-    document.querySelectorAll('.blog-row').forEach(row => {
-      row.addEventListener('click', () => {
-        const p = POSTS[Number(row.dataset.post || 0)];
-        document.getElementById('blog-modal-kicker').textContent = p.kicker;
-        document.getElementById('blog-modal-title').textContent = p.title;
-        document.getElementById('blog-modal-body').textContent = p.body;
-        blogModal.classList.remove('hidden');
-      });
-    });
-    document.getElementById('blog-modal-close')?.addEventListener('click', () => blogModal.classList.add('hidden'));
-    blogModal?.addEventListener('click', e => { if (e.target === blogModal) blogModal.classList.add('hidden'); });
-
-    const apptModal = document.getElementById('appt-modal');
-    document.querySelectorAll('[data-open-appt]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const noteEl = document.getElementById('concierge-note');
-        if (noteEl && btn.dataset.openAppt) noteEl.value = btn.dataset.openAppt;
-        document.getElementById('concierge-confirm')?.classList.add('hidden');
-        apptModal?.classList.remove('hidden');
-      });
-    });
-    document.getElementById('appt-modal-close')?.addEventListener('click', () => apptModal?.classList.add('hidden'));
-    apptModal?.addEventListener('click', e => { if (e.target === apptModal) apptModal.classList.add('hidden'); });
-
-    document.getElementById('concierge-form')?.addEventListener('submit', e => {
-      e.preventDefault();
-      document.getElementById('concierge-confirm')?.classList.remove('hidden');
-    });
-  </script>
-
-  <!-- =========================================================================
-       CALIBRE 5.2 WEBGL 3D MECHANICAL WATCH ENGINE (Exact Start.png & End.png)
-       ========================================================================= -->
-  <script type="module">
-    import * as THREE from 'three';
-    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-
-    const DEG = Math.PI / 180;
-    const TWO_PI = Math.PI * 2;
-    const MM = 0.1; // 1 mm = 0.1 world units (21mm case radius = 2.1 world units)
-
-    // Exact Calibre 5.2 Pivot Axes (in mm)
-    const AXES = {
-      centre: [0, 0],
-      barrel: [5.2451, 6.2509],
-      third: [-2.3927, -5.3383],
-      fourth: [0, -9.6],
-      escape: [-3.6178, -10.9168],
-      fork: [-6.4757, -9.2668],
-      balance: [-9.8532, -7.3168],
-      minuteWheel: [-5.6382, -2.0521],
-      crownWheel: [12.4659, 1.1948]
-    };
-
-    // Exact Calibre 5.2 Non-Linear Staggered Explode Curve (Su / Cu / Du from watch-Gr4sU-KO.js)
-    const SPAN_MAX = 71;
-    const EXP_WINDOW = 0.45;
-    const BU = [-64,-58,-52,-47,-40,-36,-32,-30,-26,-22,-20,-18,-16,-15,-14,-12,-10,0,11,12,13,14,15,17,20,26,28.5,33,35,37,44,48,52];
-    const XU = [-100,-94,-87,-80,-73,-67.5,-61.5,-57,-50,-43.5,-39,-34.5,-30,-26,-22,-17.5,-13,0,10,12.5,15,17.5,20,24,29,37,40.5,46,49.5,53,61,65.5,70];
-
-    function mapExplodeZ(z) {
-      const n = BU.length;
-      if (z <= BU[0]) return XU[0] + (z - BU[0]);
-      if (z >= BU[n - 1]) return XU[n - 1] + (z - BU[n - 1]);
-      let i = 1;
-      while (z > BU[i]) i++;
-      return XU[i - 1] + ((XU[i] - XU[i - 1]) * (z - BU[i - 1])) / (BU[i] - BU[i - 1]);
-    }
-
-    const quintic = (t) => t * t * t * (t * (t * 6 - 15) + 10);
-
-    function partCurve(u) {
-      if (u <= 0) return 0;
-      if (u >= 1) return 1;
-      if (u < 0.84) return 1.011 * quintic(1 - Math.pow(1 - u / 0.84, 1.3));
-      const k = (u - 0.84) / 0.16;
-      return 1 + 0.011 * (1 - k * k * (3 - 2 * k));
-    }
-
-    function twistBell(u) {
-      const k = (u - 0.1) / 0.74;
-      if (k <= 0 || k >= 1) return 0;
-      const b = 4 * k * (1 - k);
-      return b * b;
-    }
-
-    // High-Resolution Procedural Horological & Alligator Leather Textures
-    function makeFinishTex(kind) {
-      if (kind === 'alligatorColor' || kind === 'alligatorBump') {
-        const W = 512, H = 1024;
-        const c = document.createElement('canvas');
-        c.width = W; c.height = H;
-        const g = c.getContext('2d');
-        const isColor = kind === 'alligatorColor';
-        g.fillStyle = isColor ? '#03060e' : '#181818';
-        g.fillRect(0, 0, W, H);
-
-        // Authentic alligator pattern: wide rectangular scales in center, smaller rounded flank scales
-        const colWidths = [56, 76, 124, 124, 76, 56];
-        let xCursor = 0;
-        for (let ci = 0; ci < colWidths.length; ci++) {
-          const cw = colWidths[ci];
-          const isCenter = ci === 2 || ci === 3;
-          const rowH = isCenter ? 62 : 42;
-          const rows = Math.ceil(H / rowH) + 1;
-          for (let ri = -1; ri < rows; ri++) {
-            const jitterY = Math.sin(ri * 1.9 + ci * 2.7) * 4 + (ci % 2) * (rowH * 0.35);
-            const sx = xCursor + 3.5;
-            const sy = ri * rowH + jitterY + 3.5;
-            const sw = cw - 7;
-            const sh = rowH - 7;
-            const rad = isCenter ? 10 : 14;
-
-            if (isColor) {
-              const shade = 0.88 + 0.24 * Math.sin(ri * 3.1 + ci * 1.7);
-              const rg = g.createRadialGradient(sx + sw * 0.48, sy + sh * 0.45, 2, sx + sw * 0.5, sy + sh * 0.5, Math.max(sw, sh) * 0.72);
-              const r1 = Math.round(14 * shade), g1 = Math.round(32 * shade), b1 = Math.round(74 * shade);
-              const r2 = Math.round(7 * shade), g2 = Math.round(16 * shade), b2 = Math.round(40 * shade);
-              rg.addColorStop(0, `rgb(${r1},${g1},${b1})`);
-              rg.addColorStop(0.75, `rgb(${r2},${g2},${b2})`);
-              rg.addColorStop(1, '#040915');
-              g.fillStyle = rg;
-            } else {
-              const bg = g.createRadialGradient(sx + sw * 0.5, sy + sh * 0.5, 2, sx + sw * 0.5, sy + sh * 0.5, Math.max(sw, sh) * 0.68);
-              bg.addColorStop(0, '#f2f2f2');
-              bg.addColorStop(0.72, '#b8b8b8');
-              bg.addColorStop(1, '#2a2a2a');
-              g.fillStyle = bg;
-            }
-            g.beginPath();
-            g.roundRect(sx, sy, sw, sh, rad);
-            g.fill();
-          }
-          xCursor += cw;
-        }
-        const tex = new THREE.CanvasTexture(c);
-        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-        if (isColor) tex.colorSpace = THREE.SRGBColorSpace;
-        tex.anisotropy = 8;
-        return tex;
-      }
-
-      const S = 512;
-      const c = document.createElement('canvas');
-      c.width = S; c.height = S;
-      const g = c.getContext('2d');
-      const half = S / 2;
-
-      if (kind === 'geneva') {
-        const stripes = 10, w = S / stripes;
-        g.save();
-        g.translate(half, half);
-        g.rotate(0.52);
-        g.translate(-S, -S);
-        for (let i = 0; i < stripes * 3; i++) {
-          const grd = g.createLinearGradient(i * w, 0, (i + 1) * w, 0);
-          grd.addColorStop(0, '#555555');
-          grd.addColorStop(0.14, '#f0f0f0');
-          grd.addColorStop(0.5, '#bebebe');
-          grd.addColorStop(0.86, '#f6f6f6');
-          grd.addColorStop(1, '#4c4c4c');
-          g.fillStyle = grd;
-          g.fillRect(i * w, 0, w + 1, S * 3);
-        }
-        g.restore();
-      } else if (kind === 'perlage') {
-        g.fillStyle = '#9a9a9a';
-        g.fillRect(0, 0, S, S);
-        const step = 24;
-        for (let y = 0; y <= S + step; y += step * 0.74) {
-          const ox = (Math.round(y / (step * 0.74)) % 2) * (step * 0.5);
-          for (let x = -step; x <= S + step; x += step) {
-            const rg = g.createRadialGradient(x + ox, y, 1, x + ox, y, step * 0.55);
-            rg.addColorStop(0, '#f5f5f5');
-            rg.addColorStop(0.62, '#b4b4b4');
-            rg.addColorStop(1, '#686868');
-            g.fillStyle = rg;
-            g.beginPath();
-            g.arc(x + ox, y, step * 0.55, 0, TWO_PI);
-            g.fill();
-          }
-        }
-      } else if (kind === 'sunray') {
-        g.fillStyle = '#888888';
-        g.fillRect(0, 0, S, S);
-        g.save();
-        g.translate(half, half);
-        for (let i = 0; i < 720; i++) {
-          g.rotate(TWO_PI / 720);
-          g.strokeStyle = i % 2 === 0 ? 'rgba(255,255,255,0.28)' : 'rgba(0,0,0,0.28)';
-          g.lineWidth = 1.1;
-          g.beginPath();
-          g.moveTo(2, 0);
-          g.lineTo(S, 0);
-          g.stroke();
-        }
-        g.restore();
-      } else if (kind === 'snailed') {
-        g.fillStyle = '#949494';
-        g.fillRect(0, 0, S, S);
-        for (let r = 2; r < S * 0.72; r += 3.5) {
-          g.strokeStyle = Math.floor(r / 3.5) % 2 === 0 ? 'rgba(255,255,255,0.34)' : 'rgba(25,25,25,0.34)';
-          g.lineWidth = 1.3;
-          g.beginPath();
-          g.arc(half, half, r, 0, TWO_PI);
-          g.stroke();
-        }
-      }
-
-      const tex = new THREE.CanvasTexture(c);
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      if (kind === 'geneva' || kind === 'perlage') tex.repeat.set(0.075, 0.075);
-      else { tex.repeat.set(1 / 38, 1 / 38); tex.offset.set(0.5, 0.5); }
-      return tex;
-    }
-
-    function latheZ(profile, segs = 72) {
-      const pts = profile.map(([r, z]) => new THREE.Vector2(Math.max(0, r), z));
-      const geo = new THREE.LatheGeometry(pts, segs);
-      geo.rotateX(Math.PI / 2);
-      return geo;
-    }
-
-    function extrudeMM(shape, depth, z0, bevel = 0.035) {
-      const b = Math.min(bevel, depth * 0.35);
-      const geo = new THREE.ExtrudeGeometry(shape, {
-        depth: Math.max(0.01, depth - 2 * b),
-        bevelEnabled: b > 0.003,
-        bevelThickness: b,
-        bevelSize: b,
-        bevelSegments: 2,
-        curveSegments: 28
-      });
-      geo.translate(0, 0, z0 + b);
-      const pos = geo.attributes.position, uv = geo.attributes.uv;
-      for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i), pos.getY(i));
-      uv.needsUpdate = true;
-      return geo;
-    }
-
-    function holeCircle(x, y, r, segs = 32) {
-      const p = new THREE.Path();
-      p.absarc(x, y, r, 0, TWO_PI, true);
-      return p;
-    }
-
-    function makeGearGeo({ teeth, module, thickness, zMid, form = 'wheel', spokes = 0, hubR = 0.85, rimW = 0.48, boreR = 0.24, tipR }) {
-      const pitchR = (teeth * module) / 2;
-      const step = TWO_PI / teeth;
-      const shape = new THREE.Shape();
-
-      if (form === 'club') {
-        const tip = tipR ?? pitchR;
-        const root = tip * 0.72;
-        const sc = step / (24 * DEG);
-        for (let i = 0; i < teeth; i++) {
-          const base = i * step;
-          const pt = (rad, d) => [rad * Math.cos(base + d * DEG * sc), rad * Math.sin(base + d * DEG * sc)];
-          const pts = [pt(root, -9.5), pt(tip - 0.36, -5.4), pt(tip - 0.1, -7.2), pt(tip, 0), pt(tip - 0.32, -1.8), pt(root, 4.2)];
-          pts.forEach(([x, y], k) => (i === 0 && k === 0) ? shape.moveTo(x, y) : shape.lineTo(x, y));
-        }
-        shape.closePath();
-      } else {
-        const isPin = form === 'pinion';
-        const root = Math.max(0.12, pitchR - (isPin ? 1.6 : 1.48) * module);
-        const tip = tipR ?? pitchR + (isPin ? 0.85 : 1.3) * module;
-        const ha = ((isPin ? 0.56 : 0.72) * module) / pitchR;
-        const ta = ha * 0.42;
-        for (let i = 0; i < teeth; i++) {
-          const b = i * step;
-          const pts = [
-            [root, b - step * 0.5], [root, b - ha * 1.15], [pitchR, b - ha],
-            [tip, b - ta], [tip, b + ta], [pitchR, b + ha], [root, b + ha * 1.15]
-          ];
-          pts.forEach(([r, a], k) => {
-            const x = r * Math.cos(a), y = r * Math.sin(a);
-            (i === 0 && k === 0) ? shape.moveTo(x, y) : shape.lineTo(x, y);
-          });
-        }
-        shape.closePath();
-      }
-
-      if (boreR > 0) shape.holes.push(holeCircle(0, 0, boreR, 24));
-
-      const innerRim = (form === 'club' ? (tipR ?? pitchR) * 0.72 : pitchR - 1.48 * module) - rimW;
-      if (spokes > 0 && innerRim > hubR + 0.2) {
-        const sec = TWO_PI / spokes;
-        const pad = Math.min(0.26, 0.22 / hubR);
-        for (let s = 0; s < spokes; s++) {
-          const a0 = s * sec + pad, a1 = (s + 1) * sec - pad;
-          if (a1 <= a0 + 0.08) continue;
-          const h = new THREE.Path();
-          h.moveTo(hubR * Math.cos(a0), hubR * Math.sin(a0));
-          h.absarc(0, 0, hubR, a0, a1, false);
-          h.lineTo(innerRim * Math.cos(a1), innerRim * Math.sin(a1));
-          h.absarc(0, 0, innerRim, a1, a0, true);
-          h.closePath();
-          shape.holes.push(h);
-        }
-      }
-      return extrudeMM(shape, thickness, zMid - thickness / 2, Math.min(0.02, thickness * 0.22));
-    }
-
-    // Swiss Super-LumiNova C3 Green Core Material (toneMapped: false prevents ACES white washout!)
-    const DAY_LUME_COLOR = new THREE.Color('#F2F6F3');
-    const NIGHT_LUME_COLOR = new THREE.Color('#4CFF72');
-    const lumeMat = new THREE.MeshBasicMaterial({
-      color: DAY_LUME_COLOR.clone(),
-      toneMapped: false
-    });
-
-    // Procedural Soft Capsule Green Phosphor Halo Texture + Additive Material
-    function makeLumeHaloTexture() {
-      const W = 128, H = 256;
-      const c = document.createElement('canvas');
-      c.width = W; c.height = H;
-      const g = c.getContext('2d');
-      g.clearRect(0, 0, W, H);
-      for (let i = 28; i >= 1; i--) {
-        const t = i / 28;
-        const alpha = Math.pow(1 - t, 2.25) * 0.14;
-        g.fillStyle = `rgba(40, 255, 85, ${alpha.toFixed(4)})`;
-        const bw = 20 + t * 94;
-        const bh = 132 + t * 112;
-        g.beginPath();
-        g.roundRect((W - bw) * 0.5, (H - bh) * 0.5, bw, bh, bw * 0.5);
-        g.fill();
-      }
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      return tex;
-    }
-
-    const lumeHaloMat = new THREE.MeshBasicMaterial({
-      map: makeLumeHaloTexture(),
-      color: new THREE.Color('#39FF5A'),
-      transparent: true,
-      opacity: 0,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      toneMapped: false,
-      side: THREE.DoubleSide
-    });
-
-    function createLumeStripWithHalo(w, len, zCenter, xOff = 0, yOff = 0) {
-      const grp = new THREE.Group();
-      const strip = new THREE.Mesh(new THREE.BoxGeometry(w, len, 0.055), lumeMat);
-      strip.position.set(xOff, yOff, zCenter);
-      grp.add(strip);
-
-      const halo = new THREE.Mesh(new THREE.PlaneGeometry(w * 4.4 + 0.72, len * 1.48 + 0.85), lumeHaloMat);
-      halo.position.set(xOff, yOff, zCenter + 0.04);
-      halo.renderOrder = 8;
-      grp.add(halo);
-      return grp;
-    }
-
-    const torontoFmt = new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'America/Toronto',
-      weekday: 'short',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false
-    });
-
-    function getTorontoTime() {
-      const now = new Date();
-      const map = {};
-      for (const p of torontoFmt.formatToParts(now)) map[p.type] = p.value;
-      const hours = Number(map.hour || 0) % 24;
-      const minutes = Number(map.minute || 0);
-      const seconds = Number(map.second || 0);
-      const ms = now.getMilliseconds();
-      return {
-        weekday: map.weekday || 'Tue',
-        hours,
-        minutes,
-        seconds,
-        totalSeconds: hours * 3600 + minutes * 60 + seconds + ms / 1000
-      };
-    }
-
-    function refreshBoutiqueBadge() {
-      const { weekday, hours, minutes, seconds } = getTorontoTime();
-      const dec = hours + minutes / 60;
-      const open = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(weekday)
-        ? (dec >= 8 && dec < 19)
-        : weekday === 'Sat' ? (dec >= 10 && dec < 18) : (dec >= 12 && dec < 17);
-      const dot = document.getElementById('est-status-dot');
-      const txt = document.getElementById('est-status-text');
-      const heroClock = document.getElementById('hero-est-clock');
-      const h12 = hours % 12 || 12;
-      const ampm = hours >= 12 ? 'PM' : 'AM';
-      if (dot && txt) {
-        dot.className = open ? 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse' : 'w-1.5 h-1.5 rounded-full bg-amber-500';
-        txt.textContent = `${open ? 'Open Now' : 'Closed'} · ${h12}:${String(minutes).padStart(2, '0')} ${ampm} EST`;
-      }
-      if (heroClock) {
-        heroClock.textContent = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')} EST`;
-      }
-    }
-
-    let isNightLume = false;
-    let isDarkBackdrop = false;
-    let targetLume = 0;
-    let lumeAmount = 0;
-
-    function syncThemeUI() {
-      const darkActive = isNightLume || isDarkBackdrop;
-      document.documentElement.classList.toggle('dark', darkActive);
-
-      document.getElementById('lume-icon-sun')?.classList.toggle('hidden', !isNightLume);
-      document.getElementById('lume-icon-moon')?.classList.toggle('hidden', isNightLume);
-
-      const lbl = document.getElementById('lume-label');
-      if (lbl) lbl.textContent = isNightLume ? 'Lume Active' : 'Night Lume';
-
-      const navDot = document.getElementById('lume-dot');
-      if (navDot) {
-        navDot.className = isNightLume
-          ? 'w-2 h-2 rounded-full bg-[#39FF5A] shadow-[0_0_10px_#39FF5A] transition-all'
-          : 'w-2 h-2 rounded-full bg-emerald-500/60 transition-all';
-      }
-
-      const heroLumeTxt = document.getElementById('hero-lume-text');
-      if (heroLumeTxt) heroLumeTxt.textContent = isNightLume ? 'Daylight View' : 'Test Night Lume';
-
-      const heroLumeDot = document.getElementById('hero-lume-dot');
-      if (heroLumeDot) {
-        heroLumeDot.className = isNightLume
-          ? 'w-1.5 h-1.5 rounded-full bg-[#39FF5A] shadow-[0_0_8px_#39FF5A]'
-          : 'w-1.5 h-1.5 rounded-full bg-emerald-500';
-      }
-
-      const studioPill = document.getElementById('hero-studio-pill');
-      if (studioPill) studioPill.textContent = darkActive ? 'Alabaster Backdrop' : 'Dark Studio';
-    }
-
-    function applyNightLume(on) {
-      isNightLume = on;
-      if (on) isDarkBackdrop = true;
-      targetLume = on ? 1 : 0;
-      syncThemeUI();
-    }
-
-    {
-      const { hours, minutes } = getTorontoTime();
-      const dec = hours + minutes / 60;
-      const autoNight = dec >= 19 || dec < 6.5;
-      isDarkBackdrop = autoNight;
-      applyNightLume(autoNight);
-      lumeAmount = targetLume;
-    }
-    refreshBoutiqueBadge();
-    setInterval(refreshBoutiqueBadge, 1000);
-
-    document.getElementById('lume-toggle-btn')?.addEventListener('click', () => {
-      if (isNightLume) {
-        isDarkBackdrop = false;
-        applyNightLume(false);
-      } else {
-        applyNightLume(true);
-      }
-    });
-
-    document.getElementById('hero-lume-pill')?.addEventListener('click', () => {
-      if (isNightLume) {
-        isDarkBackdrop = false;
-        applyNightLume(false);
-      } else {
-        applyNightLume(true);
-      }
-    });
-
-    document.getElementById('hero-studio-pill')?.addEventListener('click', () => {
-      if (isNightLume) {
-        isNightLume = false;
-        targetLume = 0;
-        isDarkBackdrop = false;
-      } else {
-        isDarkBackdrop = !isDarkBackdrop;
-      }
-      syncThemeUI();
-    });
-
-    // =========================================================================
-    // INITIALIZE SCENE, STUDIO ENVIRONMENT & BUILD CALIBRE 5.2 IMMEDIATELY
-    // =========================================================================
-    const canvas = document.getElementById('watch-bg-canvas');
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: true,
-      alpha: true,
-      powerPreference: 'high-performance'
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
-    renderer.setClearColor(0x000000, 0);
-
-    const scene = new THREE.Scene();
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    scene.environment = pmrem.fromScene(roomEnv, 0.035).texture;
-    scene.environmentIntensity = 1.15;
-    roomEnv.dispose();
-    pmrem.dispose();
-
-    // Warm Key + Cool Rim + Back-Movement Key Light (so End.png back view gleams)
-    const keyLight = new THREE.DirectionalLight(0xfff3e2, 2.5);
-    keyLight.position.set(-8, 12, 16);
-    scene.add(keyLight);
-
-    const rimLight = new THREE.DirectionalLight(0xc8e0ff, 2.1);
-    rimLight.position.set(14, 9, -15);
-    scene.add(rimLight);
-
-    const backStudioLight = new THREE.DirectionalLight(0xfff6ea, 1.9);
-    backStudioLight.position.set(16, 7, -12);
-    scene.add(backStudioLight);
-
-    // Subtle Horological Green Lume PointLight above the dial (illuminates rhodium facets & sunray dial at night)
-    const dialLumeLight = new THREE.PointLight(0x36ff62, 0, 5.5, 1.6);
-    dialLumeLight.position.set(0, 0, 1.15);
-    scene.add(dialLumeLight);
-
-    // Exact 32° FOV Camera matching Calibre 5.2 ku.fov = 32
-    const camera = new THREE.PerspectiveCamera(32, window.innerWidth / window.innerHeight, 0.05, 250);
-
-    // Shift entire projected 3D watch +150px to the right without perspective distortion
-    function applyCameraShift() {
-      const w = Math.max(1, window.innerWidth);
-      const h = Math.max(1, window.innerHeight);
-      camera.aspect = w / h;
-      const shiftPx = w >= 1100 ? 150 : w >= 768 ? 95 : 0;
-      if (shiftPx > 0) {
-        camera.setViewOffset(w, h, -shiftPx, 0, w, h);
-      } else {
-        camera.clearViewOffset();
-      }
-      camera.updateProjectionMatrix();
-    }
-    applyCameraShift();
-
-    const texGeneva = makeFinishTex('geneva');
-    const texPerlage = makeFinishTex('perlage');
-    const texSunray = makeFinishTex('sunray');
-    const texSnailed = makeFinishTex('snailed');
-    const texAlligatorColor = makeFinishTex('alligatorColor');
-    const texAlligatorBump = makeFinishTex('alligatorBump');
-
-    const M = {
-      steelPol: new THREE.MeshStandardMaterial({ color: 0xdedfe3, metalness: 1.0, roughness: 0.06 }),
-      steelBrush: new THREE.MeshStandardMaterial({ color: 0xcfd2d8, metalness: 1.0, roughness: 0.24 }),
-      rhodium: new THREE.MeshStandardMaterial({ color: 0xe8e6e2, metalness: 1.0, roughness: 0.08 }),
-      germanGeneva: new THREE.MeshStandardMaterial({ color: 0xcbc0ac, metalness: 1.0, roughness: 0.23, bumpMap: texGeneva, bumpScale: 0.03 }),
-      germanPerlage: new THREE.MeshStandardMaterial({ color: 0xc4b9a5, metalness: 1.0, roughness: 0.27, bumpMap: texPerlage, bumpScale: 0.028 }),
-      brass: new THREE.MeshStandardMaterial({ color: 0xdca54a, metalness: 1.0, roughness: 0.20, bumpMap: texSnailed, bumpScale: 0.015 }),
-      brassBack: new THREE.MeshStandardMaterial({ color: 0xc89b4b, metalness: 1.0, roughness: 0.25, bumpMap: texSnailed, bumpScale: 0.014 }),
-      gold: new THREE.MeshStandardMaterial({ color: 0xf7bf56, metalness: 1.0, roughness: 0.12 }),
-      blued: new THREE.MeshPhysicalMaterial({ color: 0x163ce0, metalness: 1.0, roughness: 0.12, clearcoat: 1.0, clearcoatRoughness: 0.05 }),
-      spring: new THREE.MeshStandardMaterial({ color: 0x67768e, metalness: 1.0, roughness: 0.26 }),
-      dialBlue: new THREE.MeshPhysicalMaterial({ color: 0x0e286b, metalness: 0.82, roughness: 0.25, bumpMap: texSunray, bumpScale: 0.014, clearcoat: 0.5, clearcoatRoughness: 0.06 }),
-      dialSub: new THREE.MeshPhysicalMaterial({ color: 0x0b215a, metalness: 0.82, roughness: 0.29, bumpMap: texSnailed, bumpScale: 0.018, clearcoat: 0.45 }),
-      ruby: new THREE.MeshPhysicalMaterial({ color: 0xd10a30, emissive: 0x3b020c, metalness: 0.04, roughness: 0.04, clearcoat: 1.0 }),
-      sapphireFront: new THREE.MeshPhysicalMaterial({ color: 0xdcecff, metalness: 0.0, roughness: 0.02, transparent: true, opacity: 0.13, depthWrite: false, clearcoat: 1.0, clearcoatRoughness: 0.02 }),
-      // Indigo-Violet AR-Coated Back Sapphire Crystal matching End.png right-hand lens
-      sapphireBack: new THREE.MeshPhysicalMaterial({
-        color: 0x5662d8,
-        emissive: 0x1e2568,
-        emissiveIntensity: 0.42,
-        metalness: 0.05,
-        roughness: 0.05,
-        transparent: true,
-        opacity: 0.28,
-        depthWrite: false,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.03,
-        side: THREE.DoubleSide
-      }),
-      leather: new THREE.MeshPhysicalMaterial({
-        color: 0xffffff,
-        map: texAlligatorColor,
-        bumpMap: texAlligatorBump,
-        bumpScale: 0.065,
-        metalness: 0.02,
-        roughness: 0.36,
-        clearcoat: 0.46,
-        clearcoatRoughness: 0.18
-      }),
-      lining: new THREE.MeshStandardMaterial({ color: 0x6b4b2e, roughness: 0.85, metalness: 0.0 }),
-      stitch: new THREE.MeshStandardMaterial({ color: 0x1d2b4f, roughness: 0.58, metalness: 0.0 }),
-      gasket: new THREE.MeshStandardMaterial({ color: 0x14171d, roughness: 0.72, metalness: 0.0 })
-    };
-
-    // Calibre Root in World Origin (MM = 0.1 scale, exact Calibre 5.2 world space)
-    const calibreRoot = new THREE.Group();
-    calibreRoot.scale.setScalar(MM);
-    scene.add(calibreRoot);
-
-    const parts = [];
-    function regPart({ mesh, pos = [0, 0, 0], rot = [0, 0, 0], expZ = 0, expX = 0, expY = 0, twist = 0, kin = null, axis = [0, 0, 1] }) {
-      const holder = new THREE.Group();
-      holder.add(mesh);
-      const restQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(rot[0], rot[1], rot[2]));
-      holder.position.set(pos[0], pos[1], pos[2]);
-      holder.quaternion.copy(restQ);
-      calibreRoot.add(holder);
-      const span = Math.max(Math.abs(expZ), Math.abs(expX), Math.abs(expY));
-      const order = 1 - Math.min(1, span / SPAN_MAX);
-      parts.push({
-        holder,
-        pos,
-        restQ,
-        expZ,
-        expX,
-        expY,
-        twist,
-        kin,
-        order,
-        axisVec: new THREE.Vector3(axis[0], axis[1], axis[2]).normalize()
-      });
-      return holder;
-    }
-
-    function makeScrew(r, h, matUse = M.blued) {
-      const grp = new THREE.Group();
-      grp.add(new THREE.Mesh(latheZ([[0, -h * 1.9], [r * 0.45, -h * 1.9], [r * 0.45, 0], [r, 0], [r, h], [0, h]], 20), matUse));
-      const slot = new THREE.Mesh(new THREE.BoxGeometry(r * 1.9, Math.max(0.09, r * 0.24), h * 0.45), M.gasket);
-      slot.position.z = h * 0.86;
-      grp.add(slot);
-      return grp;
-    }
-
-    function makeChaton(rOut, rIn) {
-      const grp = new THREE.Group();
-      grp.add(new THREE.Mesh(latheZ([[rIn, -0.25], [rOut, -0.25], [rOut, 0.06], [rIn, 0.06], [rIn, -0.25]], 28), M.gold));
-      grp.add(new THREE.Mesh(latheZ([[0, -0.25], [rIn, -0.25], [rIn * 0.6, 0.1], [0, 0.12]], 24), M.ruby));
-      return grp;
-    }
-
-    function makeRibbon(pts, width, z0, z1, matUse = M.steelBrush) {
-      const shape = new THREE.Shape();
-      const left = [], right = [], n = pts.length;
-      for (let i = 0; i < n; i++) {
-        const p0 = pts[Math.max(0, i - 1)], p1 = pts[Math.min(n - 1, i + 1)];
-        const a = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]);
-        const hw = width * 0.5;
-        left.push([pts[i][0] - Math.sin(a) * hw, pts[i][1] + Math.cos(a) * hw]);
-        right.push([pts[i][0] + Math.sin(a) * hw, pts[i][1] - Math.cos(a) * hw]);
-      }
-      shape.moveTo(left[0][0], left[0][1]);
-      for (let i = 1; i < n; i++) shape.lineTo(left[i][0], left[i][1]);
-      for (let i = n - 1; i >= 0; i--) shape.lineTo(right[i][0], right[i][1]);
-      shape.closePath();
-      return new THREE.Mesh(extrudeMM(shape, z1 - z0, z0, 0.03), matUse);
-    }
-
-    // 1. FRONT DOMED SAPPHIRE CRYSTAL (expZ: 52 -> +70mm), GASKET & BEZEL (expZ: 44 -> +61mm)
-    const fCrystalPts = [];
-    for (let i = 0; i <= 18; i++) {
-      const r = 17.2 * (i / 18);
-      fCrystalPts.push([r, 4.25 + 0.35 * (1 - (r / 17.25) ** 2)]);
-    }
-    fCrystalPts.push([17.25, 4.35], [17.25, 4.75]);
-    for (let i = 18; i >= 0; i--) {
-      const r = 17.2 * (i / 18);
-      fCrystalPts.push([r, 4.75 + 0.85 * (1 - (r / 17.25) ** 2)]);
-    }
-    regPart({ mesh: new THREE.Mesh(latheZ(fCrystalPts, 84), M.sapphireFront), expZ: 52 });
-    regPart({ mesh: new THREE.Mesh(latheZ([[17.26, 4.2], [17.48, 4.2], [17.48, 4.48], [17.26, 4.48], [17.26, 4.2]], 84), M.gasket), expZ: 48 });
-
-    regPart({
-      mesh: new THREE.Mesh(latheZ([
-        [17.2, 2.5], [18.6, 2.5], [18.6, 3.0], [20.95, 3.0], [20.95, 3.55],
-        [20.0, 3.78], [18.2, 4.5], [17.5, 4.35], [17.2, 2.5]
-      ], 108), M.steelPol),
-      expZ: 44,
-      twist: 6
-    });
-
-    // 2. ARCHED RHODIUM LEAF HANDS & BLUED SMALL-SECONDS HAND
-    function makeLeafHand(len, tail, w, z0, z1, lumeLen) {
-      const grp = new THREE.Group();
-      const hw = w * 0.72;
-      const sh = new THREE.Shape();
-      sh.moveTo(0, -tail);
-      sh.quadraticCurveTo(hw * 0.75, len * 0.16, hw, len * 0.28);
-      sh.quadraticCurveTo(hw * 0.55, len * 0.68, 0, len);
-      sh.quadraticCurveTo(-hw * 0.55, len * 0.68, -hw, len * 0.28);
-      sh.quadraticCurveTo(-hw * 0.75, len * 0.16, 0, -tail);
-      grp.add(new THREE.Mesh(extrudeMM(sh, z1 - z0, z0, 0.03), M.rhodium));
-      grp.add(new THREE.Mesh(latheZ([[0.35, z0 - 0.06], [1.2, z0 - 0.06], [1.2, z1 + 0.05], [0.35, z1 + 0.05]], 32), M.rhodium));
-      grp.add(createLumeStripWithHalo(hw * 0.54, lumeLen, z1 + 0.025, 0, len * 0.44));
-      return grp;
-    }
-
-    regPart({ mesh: makeLeafHand(15.6, 2.2, 1.25, 3.23, 3.39, 8.8), expZ: 37, kin: 'minuteHand' });
-    regPart({ mesh: makeLeafHand(10.6, 1.8, 1.55, 2.88, 3.04, 5.6), expZ: 35, kin: 'hourHand' });
-
-    const secGrp = new THREE.Group();
-    secGrp.add(makeRibbon([[0, -1.1], [0, 3.9]], 0.24, 2.69, 2.82, M.blued));
-    secGrp.add(new THREE.Mesh(latheZ([[0, 2.68], [0.38, 2.68], [0.38, 2.86], [0, 2.88]], 24), M.blued));
-    secGrp.add(createLumeStripWithHalo(0.15, 2.15, 2.845, 0, 2.0));
-    regPart({ mesh: secGrp, pos: [0, -9.6, 0], expZ: 33, kin: 'secondsHand' });
-
-    // 3. APPLIED INDICES (expZ: 28.5) + SUNRAY ROYAL-BLUE DIAL WITH WARM BRASS UNDERSIDE (expZ: 26)
-    for (const h of [12, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11]) {
-      const ang = (h / 12) * TWO_PI;
-      const rMid = 14.575;
-      const idxGrp = new THREE.Group();
-      const addBaton = (xOff, w) => {
-        const b = new THREE.Mesh(new THREE.BoxGeometry(w, 2.55, 0.30), M.rhodium);
-        b.position.set(xOff, 0, 2.55);
-        idxGrp.add(b, createLumeStripWithHalo(w * 0.48, 1.88, 2.725, xOff, 0));
-      };
-      if (h === 12) { addBaton(-0.52, 0.66); addBaton(0.52, 0.66); }
-      else addBaton(0, 0.92);
-      regPart({ mesh: idxGrp, pos: [Math.sin(ang) * rMid, Math.cos(ang) * rMid, 0], rot: [0, 0, -ang], expZ: 28.5 });
-    }
-
-    const dialGrp = new THREE.Group();
-    const dialFrontShape = new THREE.Shape();
-    dialFrontShape.absarc(0, 0, 18.3, 0, TWO_PI, false);
-    dialFrontShape.holes.push(holeCircle(0, 0, 1.15, 32), holeCircle(0, -9.6, 4.4, 64));
-    dialGrp.add(new THREE.Mesh(extrudeMM(dialFrontShape, 0.24, 2.16, 0.025), M.dialBlue));
-
-    // Warm Circular-Brushed Brass Underside (gleams gold from behind in End.png!)
-    const dialBackShape = new THREE.Shape();
-    dialBackShape.absarc(0, 0, 18.28, 0, TWO_PI, false);
-    dialBackShape.holes.push(holeCircle(0, 0, 1.15, 32));
-    dialGrp.add(new THREE.Mesh(extrudeMM(dialBackShape, 0.17, 2.0, 0.015), M.brassBack));
-
-    const subShape = new THREE.Shape();
-    subShape.absarc(0, -9.6, 4.42, 0, TWO_PI, false);
-    subShape.holes.push(holeCircle(0, -9.6, 0.45, 24));
-    dialGrp.add(new THREE.Mesh(extrudeMM(subShape, 0.11, 2.15, 0.01), M.dialSub));
-
-    // Dial Typography & Railroad Minute Track
-    const dCnv = document.createElement('canvas');
-    dCnv.width = 1024; dCnv.height = 1024;
-    const dCtx = dCnv.getContext('2d');
-    const pm = 1024 / 36.6, cx = 512, cy = 512;
-    dCtx.strokeStyle = 'rgba(236,240,246,0.92)';
-    dCtx.fillStyle = 'rgba(238,242,248,0.95)';
-    for (let i = 0; i < 60; i++) {
-      const a = (i / 60) * TWO_PI - Math.PI / 2;
-      const maj = i % 5 === 0;
-      dCtx.lineWidth = (maj ? 0.22 : 0.10) * pm;
-      dCtx.beginPath();
-      dCtx.moveTo(cx + Math.cos(a) * (maj ? 16.03 : 16.25) * pm, cy + Math.sin(a) * (maj ? 16.03 : 16.25) * pm);
-      dCtx.lineTo(cx + Math.cos(a) * 16.85 * pm, cy + Math.sin(a) * 16.85 * pm);
-      dCtx.stroke();
-    }
-    const subY = cy + 9.6 * pm;
-    for (let i = 0; i < 60; i++) {
-      const a = (i / 60) * TWO_PI - Math.PI / 2;
-      const maj = i % 5 === 0;
-      dCtx.lineWidth = (maj ? 0.09 : 0.045) * pm;
-      dCtx.beginPath();
-      dCtx.moveTo(cx + Math.cos(a) * (4.4 - (maj ? 1.05 : 0.72)) * pm, subY + Math.sin(a) * (4.4 - (maj ? 1.05 : 0.72)) * pm);
-      dCtx.lineTo(cx + Math.cos(a) * 4.08 * pm, subY + Math.sin(a) * 4.08 * pm);
-      dCtx.stroke();
-    }
-    dCtx.textAlign = 'center'; dCtx.textBaseline = 'middle';
-    dCtx.font = '500 30px Inter, Helvetica Neue, Arial, sans-serif';
-    if ('letterSpacing' in dCtx) dCtx.letterSpacing = '9px';
-    dCtx.fillText('RIGHT TIME', cx + 4.5, cy - 8.2 * pm);
-
-    // Curved bottom arc text at 6 o'clock: TORONTO · EST
-    const bottomText = 'TORONTO · EST';
-    dCtx.font = '500 14px Inter, Helvetica Neue, Arial, sans-serif';
-    if ('letterSpacing' in dCtx) dCtx.letterSpacing = '0px';
-    const arcR = 15.1 * pm;
-    const charStep = 0.036;
-    const startAng = Math.PI / 2 + ((bottomText.length - 1) * charStep) / 2;
-    for (let i = 0; i < bottomText.length; i++) {
-      const a = startAng - i * charStep;
-      dCtx.save();
-      dCtx.translate(cx + Math.cos(a) * arcR, cy + Math.sin(a) * arcR);
-      dCtx.rotate(a - Math.PI / 2);
-      dCtx.fillText(bottomText[i], 0, 0);
-      dCtx.restore();
-    }
-
-    dCtx.font = '500 20px Inter, Helvetica Neue, Arial, sans-serif';
-    const snR = 2.52 * pm;
-    dCtx.fillText('60', cx, subY - snR);
-    dCtx.fillText('15', cx + snR, subY);
-    dCtx.fillText('30', cx, subY + snR);
-    dCtx.fillText('45', cx - snR, subY);
-
-    const dialPrint = new THREE.Mesh(
-      new THREE.CircleGeometry(18.25, 96),
-      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(dCnv), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })
-    );
-    dialPrint.position.z = 2.42;
-    dialGrp.add(dialPrint);
-    regPart({ mesh: dialGrp, expZ: 26, twist: 4 });
-
-    // 4. MOTION WORKS & KEYLESS WORKS (+11mm .. +20mm) + KEYLESS BLUED SCREWS
-    regPart({ mesh: new THREE.Mesh(makeGearGeo({ teeth: 40, module: 0.24, thickness: 0.28, zMid: 1.62, boreR: 0.65 }), M.brass), expZ: 20, kin: 'hourHand' });
-    regPart({ mesh: new THREE.Mesh(makeGearGeo({ teeth: 36, module: 0.25, thickness: 0.28, zMid: 1.25, boreR: 0.32 }), M.brass), pos: [...AXES.minuteWheel, 0], expZ: 17, kin: 'minuteWheel' });
-    regPart({ mesh: new THREE.Mesh(makeGearGeo({ teeth: 12, module: 0.25, thickness: 0.45, zMid: 1.22, form: 'pinion', boreR: 0.3 }), M.steelPol), expZ: 15, kin: 'minuteHand' });
-    regPart({ mesh: makeRibbon([[10.3, 5.0], [12.4, 2.2], [16.1, 4.4]], 1.4, 1.64, 1.9, M.steelBrush), expZ: 16.5 });
-    regPart({ mesh: makeRibbon([[11.7, 1.45], [14.4, 3.6], [17.5, 0.5]], 1.05, 1.3, 1.6, M.steelBrush), expZ: 14 });
-    regPart({ mesh: makeRibbon([[15.9, -7.15], [13.4, -6.1], [12.8, -3.1]], 0.42, 1.1, 1.4, M.steelPol), expZ: 13.5 });
-    regPart({ mesh: makeRibbon([[15.3, -4.7], [13.6, -3.2], [13.0, -0.8]], 1.05, 1.05, 1.35, M.steelBrush), expZ: 13 });
-    regPart({ mesh: new THREE.Mesh(makeGearGeo({ teeth: 16, module: 0.25, thickness: 0.26, zMid: 1.15, boreR: 0.32 }), M.steelBrush), pos: [10.9, 2.2, 0], expZ: 12 });
-    for (const [kx, ky, kz] of [[14.4, 3.6, 19.5], [15.3, -4.7, 18.5], [15.9, -7.15, 19], [10.3, 5.0, 22], [16.1, 4.4, 22]]) {
-      regPart({ mesh: makeScrew(0.55, 0.28, M.blued), pos: [kx, ky, 1.8], expZ: kz });
-    }
-
-    // 5. 316L STEEL MIDDLE CASE + 4 SCULPTED LUGS + TOP/BOTTOM SPRING BARS + CROWN & STEM
-    const caseGrp = new THREE.Group();
-    caseGrp.add(new THREE.Mesh(latheZ([
-      [18.6, -5.4], [20.2, -5.4], [20.92, -4.68], [21.0, -1.1],
-      [20.92, 2.55], [20.58, 3.0], [19.4, 3.0], [19.4, 3.2], [18.6, 3.2], [18.6, -5.4]
-    ], 128), M.steelBrush));
-
-    const crownTube = latheZ([[0.62, 20.4], [1.6, 20.4], [1.6, 21.9], [0.62, 21.9]], 28);
-    crownTube.rotateY(Math.PI / 2);
-    caseGrp.add(new THREE.Mesh(crownTube, M.steelPol));
-
-    function makeLugMesh(sx, sy) {
-      const rings = [], steps = 20;
-      for (let i = 0; i <= steps; i++) {
-        const t = i / steps;
-        const y = 11.8 + (24.7 - 11.8) * Math.pow(t, 1.25);
-        const xIn = 11.0;
-        const xOut = (17.4 - 3.65 * Math.pow(t, 0.85)) - (t > 0.84 ? 0.9 * Math.pow((t - 0.84) / 0.16, 2) : 0);
-        const zT = 2.55 - 5.1 * Math.pow(Math.max(0, (y - 15.15) / 9.55), 1.85);
-        const zB = -4.75 - 0.45 * t + (t > 0.82 ? 0.9 * ((t - 0.82) / 0.18) : 0);
-        rings.push([
-          [sx * xIn, sy * y, zB], [sx * xOut, sy * y, zB],
-          [sx * xOut, sy * y, zT - 0.45], [sx * (xOut - 0.55), sy * y, zT],
-          [sx * (xIn + 0.22), sy * y, zT], [sx * xIn, sy * y, zT - 0.22]
-        ]);
-      }
-      const pos = [], idx = [], nR = rings.length, nV = 6, flip = (sx * sy) < 0;
-      for (let r = 0; r < nR; r++) for (let v = 0; v < nV; v++) pos.push(...rings[r][v]);
-      for (let r = 0; r + 1 < nR; r++) {
-        for (let v = 0; v < nV; v++) {
-          const v2 = (v + 1) % nV;
-          const a = r * nV + v, b = r * nV + v2, c = (r + 1) * nV + v2, d = (r + 1) * nV + v;
-          flip ? idx.push(a, c, b, a, d, c) : idx.push(a, b, c, a, c, d);
-        }
-      }
-      const tip = (nR - 1) * nV;
-      for (let v = 1; v + 1 < nV; v++) flip ? idx.push(tip, tip + v + 1, tip + v) : idx.push(tip, tip + v, tip + v + 1);
-      const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-      g.setIndex(idx);
-      g.computeVertexNormals();
-      return new THREE.Mesh(g, M.steelPol);
-    }
-    for (const sx of [-1, 1]) for (const sy of [-1, 1]) caseGrp.add(makeLugMesh(sx, sy));
-    regPart({ mesh: caseGrp, expZ: 0 });
-
-    // Top & Bottom Lug Spring Bars (hover at y = ±29.8mm above/below vertical lugs in End.png!)
-    function makeSpringBar() {
-      const geo = latheZ([
-        [0, -11.3], [0.4, -11.3], [0.4, -10.6], [0.75, -10.6],
-        [0.75, 10.6], [0.4, 10.6], [0.4, 11.3], [0, 11.3]
-      ], 24);
-      geo.rotateY(Math.PI / 2);
-      return new THREE.Mesh(geo, M.steelBrush);
-    }
-    regPart({ mesh: makeSpringBar(), pos: [0, 22.8, -2.9], expY: 7 });
-    regPart({ mesh: makeSpringBar(), pos: [0, -22.8, -2.9], expY: -7 });
-
-    // 36-Groove Knurled Crown & Stem + Winding/Sliding Pinions (protrude left of case in End.png!)
-    const crShape = new THREE.Shape();
-    for (let i = 0; i < 216; i++) {
-      const a = (i / 216) * TWO_PI;
-      const r = 3.4 - 0.30 * Math.pow(1 - Math.abs(Math.sin(18 * a)), 0.55);
-      i === 0 ? crShape.moveTo(r * Math.cos(a), r * Math.sin(a)) : crShape.lineTo(r * Math.cos(a), r * Math.sin(a));
-    }
-    crShape.closePath();
-    const crGeo = extrudeMM(crShape, 3.3, -1.65, 0.24);
-    crGeo.rotateY(Math.PI / 2);
-    const crownCap = latheZ([[3.05, 1.5], [2.2, 1.82], [0, 1.85]], 48);
-    crownCap.rotateY(Math.PI / 2);
-    const crownGrp = new THREE.Group();
-    crownGrp.add(new THREE.Mesh(crGeo, M.steelPol), new THREE.Mesh(crownCap, M.steelPol));
-
-    const stemGeo = latheZ([[0, -6.35], [0.55, -6.35], [0.55, 6.35], [0, 6.35]], 24);
-    stemGeo.rotateY(Math.PI / 2);
-    regPart({ mesh: crownGrp, pos: [23.4, 0, 0], expX: 10 });
-    regPart({ mesh: new THREE.Mesh(stemGeo, M.steelPol), pos: [15.65, 0, 0], expX: 10 });
-
-    // 6. CURVED PADDED NAVY ALLIGATOR STRAPS, SADDLE STITCHING, KEEPERS & PIN BUCKLE
-    // Explode ±75mm along ±Y so they glide smoothly off-screen in End.png!
-    function strapArc(sy, L, phi1, s) {
-      const phi0 = 0.38, k = (phi1 - phi0) / L, phi = phi0 + k * s;
-      return {
-        y: sy * (Math.sin(phi) - Math.sin(phi0)) / k,
-        z: (Math.cos(phi) - Math.cos(phi0)) / k,
-        phi
-      };
-    }
-
-    function buildAlligatorStrap(sy, L, phi1, isTail) {
-      const grp = new THREE.Group();
-      const sSteps = 44, uSteps = 16;
-      const ringU = [];
-      for (let i = 0; i <= uSteps; i++) ringU.push([1 - (2 * i) / uSteps, true]);
-      for (let i = 1; i < uSteps; i++) ringU.push([-1 + (2 * i) / uSteps, false]);
-      const nRing = ringU.length;
-      const pos = [], uv = [], idx = [];
-
-      const getHalfW = (s) => {
-        let w = 10.85 + (9.0 - 10.85) * Math.min(1, s / 55);
-        if (isTail && L - s < 13) w *= 1 - Math.pow(1 - Math.max(0, L - s) / 13, 1.9);
-        return Math.max(0.25, w);
-      };
-
-      const evalPt = (s, uF, top) => {
-        const hw = getHalfW(s);
-        const { y, z, phi } = strapArc(sy, L, phi1, s);
-        const padEnd = isTail ? 44 : 62;
-        const padIn = Math.min(1, Math.max(0, (s - 1.5) / 7.5));
-        const padOut = 1 - Math.min(1, Math.max(0, (s - 10) / (padEnd - 10))) * 0.94;
-        const pad = 1.8 * padIn * padIn * (3 - 2 * padIn) * padOut;
-        const edgeRound = Math.sqrt(Math.max(0.08, 1 - Math.pow(Math.max(0, (Math.abs(uF) - 0.88) / 0.12), 2)));
-        const baseT = 1.5 - 0.4 * Math.min(1, s / 5);
-        const h = (top ? baseT + pad * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(uF) / 0.77, 2.2)), 1.2) : -baseT) * edgeRound;
-        return [uF * hw, y + h * sy * Math.sin(phi), z + h * Math.cos(phi)];
-      };
-
-      for (let si = 0; si <= sSteps; si++) {
-        const s = (L * si) / sSteps;
-        for (let ri = 0; ri < nRing; ri++) {
-          const [uF, top] = ringU[ri];
-          pos.push(...evalPt(s, uF, top));
-          uv.push(0.5 - uF * 0.48, s / 42);
-        }
-      }
-      const flip = sy < 0;
-      for (let si = 0; si < sSteps; si++) {
-        for (let ri = 0; ri < nRing; ri++) {
-          const r2 = (ri + 1) % nRing;
-          const a = si * nRing + ri, b = si * nRing + r2, c = (si + 1) * nRing + r2, d = (si + 1) * nRing + ri;
-          flip ? idx.push(a, c, b, a, d, c) : idx.push(a, b, c, a, c, d);
-        }
-      }
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-      geo.setIndex(idx);
-      geo.computeVertexNormals();
-      grp.add(new THREE.Mesh(geo, M.leather));
-
-      // Subtle Navy Saddle Stitching along both flanks
-      const stGeo = new THREE.CapsuleGeometry(0.16, 1.05, 4, 6);
-      for (let s = 5.4; s < L - 6.5; s += 2.4) {
-        const hw = getHalfW(s) - 1.7;
-        if (hw < 1.2) break;
-        const { phi } = strapArc(sy, L, phi1, s);
-        for (const side of [-1, 1]) {
-          const p = evalPt(s, (side * hw) / getHalfW(s), true);
-          const m = new THREE.Mesh(stGeo, M.stitch);
-          m.position.set(p[0], p[1], p[2] + 0.03 * Math.cos(phi));
-          m.rotation.x = -sy * phi;
-          grp.add(m);
-        }
-      }
-      return grp;
-    }
-
-    regPart({ mesh: buildAlligatorStrap(1, 72, 1.15, false), pos: [0, 22.8, -2.9], expY: 75 });
-    regPart({ mesh: buildAlligatorStrap(-1, 105, 1.40, true), pos: [0, -22.8, -2.9], expY: -75 });
-
-    // Fixed & Free Alligator Keepers + Sculpted Steel Pin Buckle & Tongue at 12 o'clock
-    for (const [sK, wK] of [[61, 4.6], [47, 4.2]]) {
-      const { y, z, phi } = strapArc(1, 72, 1.15, sK);
-      const kShape = new THREE.Shape();
-      kShape.moveTo(-9.5, -1.35); kShape.lineTo(9.5, -1.35); kShape.lineTo(9.5, 2.85); kShape.lineTo(-9.5, 2.85); kShape.closePath();
-      const kHole = new THREE.Path();
-      kHole.moveTo(-8.6, -0.55); kHole.lineTo(8.6, -0.55); kHole.lineTo(8.6, 2.0); kHole.lineTo(-8.6, 2.0); kHole.closePath();
-      kShape.holes.push(kHole);
-      const kGeo = extrudeMM(kShape, wK, -wK / 2, 0.22);
-      kGeo.rotateX(Math.PI / 2);
-      regPart({ mesh: new THREE.Mesh(kGeo, M.leather), pos: [0, 22.8 + y, -2.9 + z], rot: [-phi, 0, 0], expY: 75 });
-    }
-
-    const bEnd = strapArc(1, 72, 1.15, 72);
-    const bShape = new THREE.Shape();
-    bShape.moveTo(-10.9, -0.3); bShape.lineTo(-10.9, 10.6); bShape.quadraticCurveTo(0, 12.6, 10.9, 10.6); bShape.lineTo(10.9, -0.3);
-    bShape.lineTo(9.1, -0.3); bShape.lineTo(9.1, 8.9); bShape.quadraticCurveTo(0, 10.4, -9.1, 8.9); bShape.lineTo(-9.1, -0.3); bShape.closePath();
-    const buckleGrp = new THREE.Group();
-    buckleGrp.add(new THREE.Mesh(extrudeMM(bShape, 2.1, -1.05, 0.36), M.steelPol));
-    const buckleBar = latheZ([[0, -11.4], [0.7, -11.4], [0.7, 11.4], [0, 11.4]], 20);
-    buckleBar.rotateY(Math.PI / 2);
-    buckleGrp.add(new THREE.Mesh(buckleBar, M.steelBrush));
-    const tongue = new THREE.Mesh(new THREE.BoxGeometry(1.55, 12.6, 0.9), M.steelPol);
-    tongue.position.set(0, 5.8, 0.35);
-    tongue.rotation.x = -0.08;
-    buckleGrp.add(tongue);
-    regPart({ mesh: buckleGrp, pos: [0, 22.8 + bEnd.y, -2.9 + bEnd.z], rot: [-0.55, 0, 0], expY: 84 });
-
-    // 7. GERMAN-SILVER PERLAGE MAINPLATE WITH STEM CUTOUT & RUBY JEWELS (expZ: 0)
-    const mpGrp = new THREE.Group();
-    const mpShape = new THREE.Shape();
-    mpShape.absarc(0, 0, 18.3, 0, TWO_PI, false);
-    mpShape.holes.push(
-      holeCircle(AXES.balance[0], AXES.balance[1], 3.2, 48),
-      holeCircle(AXES.escape[0], AXES.escape[1], 1.1, 28),
-      holeCircle(0, 0, 1.15, 28)
-    );
-    // Stem window cutout at +X (visible in End.png mainplate!)
-    const stemCut = new THREE.Path();
-    stemCut.moveTo(8.5, -1.9); stemCut.lineTo(17.2, -1.9); stemCut.lineTo(17.2, 1.9); stemCut.lineTo(8.5, 1.9); stemCut.closePath();
-    mpShape.holes.push(stemCut);
-    mpGrp.add(new THREE.Mesh(extrudeMM(mpShape, 1.5, -0.8, 0.08), M.germanPerlage));
-
-    for (const ax of [AXES.barrel, AXES.third, AXES.fourth, AXES.fork, [0, 0]]) {
-      const ch = makeChaton(0.76, 0.54);
-      ch.rotation.x = Math.PI;
-      ch.position.set(ax[0], ax[1], -0.82);
-      mpGrp.add(ch);
-    }
-    regPart({ mesh: mpGrp, expZ: 0 });
-
-    // 8. BRASS BARREL DRUM (-10), MAINSPRING & ARBOR (-12), SNAILED BRASS COVER (-14) & GOING TRAIN
-    const barrelGrp = new THREE.Group();
-    barrelGrp.add(
-      new THREE.Mesh(latheZ([[6.2, -2.95], [6.55, -2.95], [6.55, -0.3], [1.35, -0.3], [1.35, -0.55], [6.2, -0.55], [6.2, -2.95]], 84), M.brass),
-      new THREE.Mesh(makeGearGeo({ teeth: 84, module: 0.17, thickness: 0.7, zMid: -0.85, boreR: 6.45 }), M.brass)
-    );
-    regPart({ mesh: barrelGrp, pos: [...AXES.barrel, 0], expZ: -10, kin: 'barrel' });
-
-    const msPts = [];
-    for (let i = 0; i <= 280; i++) {
-      const u = i / 280, r = 1.42 + 4.53 * Math.pow(u, 0.82), a = u * 9.5 * TWO_PI;
-      msPts.push([r * Math.cos(a), r * Math.sin(a)]);
-    }
-    regPart({ mesh: makeRibbon(msPts, 0.13, -2.75, -0.65, M.spring), pos: [...AXES.barrel, 0], expZ: -12, kin: 'barrel' });
-
-    regPart({
-      mesh: new THREE.Mesh(latheZ([[0, -4.75], [0.5, -4.75], [0.5, -2.9], [1.3, -2.9], [1.3, -0.6], [0.35, -0.6], [0.35, -0.2], [0, -0.2]], 36), M.steelPol),
-      pos: [...AXES.barrel, 0],
-      expZ: -12,
-      kin: 'barrel'
-    });
-
-    // Prominent Snailed Golden Brass Barrel Cover (expZ: -14, stands out brightly in End.png!)
-    regPart({
-      mesh: new THREE.Mesh(latheZ([[1.35, -3.0], [6.5, -3.0], [6.5, -2.84], [1.35, -2.84], [1.35, -3.0]], 96), M.brass),
-      pos: [...AXES.barrel, 0],
-      expZ: -14,
-      kin: 'barrel'
-    });
-
-    function makeSpokedWheel(teeth, mod, zMid, pinTeeth, pinZ, hubR, rimW) {
-      const grp = new THREE.Group();
-      grp.add(
-        new THREE.Mesh(makeGearGeo({ teeth, module: mod, thickness: 0.24, zMid, spokes: 5, hubR, rimW, boreR: 0.25 }), M.brass),
-        new THREE.Mesh(makeGearGeo({ teeth: pinTeeth, module: mod, thickness: 0.65, zMid: pinZ, form: 'pinion', boreR: 0.15 }), M.steelPol),
-        new THREE.Mesh(latheZ([[0, -4.3], [0.2, -4.3], [0.2, 2.2], [0, 2.2]], 18), M.steelPol)
+  <!-- Vite Application Entry -->
+  <script type="module" src="/src/main.js"></script>
+
+  <!-- Lightspeed eCom Storefront Integration (Store ID: 108509540) -->
+  <script data-cfasync="false" type="text/javascript" src="https://app.shopsettings.com/script.js?108509540&data_platform=code&data_date=2026-12-02" charset="utf-8"></script>
+  <script type="text/javascript">
+    if (typeof xProductBrowser === 'function') {
+      xProductBrowser(
+        'categoriesPerRow=3',
+        'views=grid(20,3) list(60) table(60)',
+        'categoryView=grid',
+        'searchView=list',
+        'id=my-store-108509540'
       );
-      return grp;
     }
-
-    regPart({ mesh: makeSpokedWheel(70, 0.10, -1.15, 10, -2.45, 0.62, 0.40), pos: [...AXES.fourth, 0], expZ: -14, kin: 'fourth' });
-    regPart({ mesh: makeSpokedWheel(75, 0.115, -2.45, 10, -3.15, 0.72, 0.45), pos: [...AXES.third, 0], expZ: -18, kin: 'third' });
-    regPart({ mesh: makeSpokedWheel(80, 0.13, -3.20, 12, -0.85, 1.0, 0.55), pos: [0, 0, 0], expZ: -22, kin: 'centre' });
-
-    // 9. CLUB ESCAPE WHEEL (-16), PALLET FORK (-15), PALLET BRIDGE (-20), BALANCE (-26) & HAIRSPRING (-30)
-    const escGrp = new THREE.Group();
-    escGrp.add(
-      new THREE.Mesh(makeGearGeo({ teeth: 15, module: 0.3, thickness: 0.18, zMid: -2.02, form: 'club', tipR: 2.86, spokes: 4, hubR: 0.5, rimW: 0.28, boreR: 0.13 }), M.steelPol),
-      new THREE.Mesh(latheZ([[0, -4.05], [0.13, -4.05], [0.13, -0.25], [0, -0.25]], 16), M.steelPol)
-    );
-    regPart({ mesh: escGrp, pos: [...AXES.escape, 0], expZ: -16, kin: 'escape' });
-
-    const forkBaseAngle = Math.atan2(AXES.balance[1] - AXES.fork[1], AXES.balance[0] - AXES.fork[0]);
-    const forkGrp = new THREE.Group();
-    forkGrp.add(
-      makeRibbon([[0, 0], [3.05, 0]], 0.44, -2.15, -1.9, M.steelPol),
-      makeRibbon([[-0.45, -1.62], [0.12, 0], [-0.45, 1.62]], 0.42, -2.15, -1.9, M.steelBrush)
-    );
-    for (const s of [-1, 1]) {
-      const st = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.22, 0.22), M.ruby);
-      st.position.set(-0.52, s * 1.48, -2.02);
-      st.rotation.z = s * 0.32;
-      forkGrp.add(st);
-    }
-    regPart({ mesh: forkGrp, pos: [...AXES.fork, 0], rot: [0, 0, forkBaseAngle], expZ: -15, kin: 'fork' });
-
-    // 3-Spoke Gold Balance Wheel + 16 Timing Screws
-    const balGrp = new THREE.Group();
-    balGrp.add(new THREE.Mesh(latheZ([[4.6, -3.15], [5.4, -3.15], [5.4, -2.6], [4.6, -2.6], [4.6, -3.15]], 84), M.gold));
-    for (let i = 0; i < 3; i++) {
-      const a = (i / 3) * TWO_PI;
-      const sp = new THREE.Mesh(new THREE.BoxGeometry(4.65, 0.52, 0.28), M.gold);
-      sp.position.set(Math.cos(a) * 2.3, Math.sin(a) * 2.3, -2.87);
-      sp.rotation.z = a;
-      balGrp.add(sp);
-    }
-    balGrp.add(new THREE.Mesh(latheZ([[0, -4.2], [0.26, -4.2], [0.26, -0.25], [0, -0.25]], 20), M.steelPol));
-    const rimScGeo = new THREE.CylinderGeometry(0.23, 0.23, 0.42, 10);
-    for (let i = 0; i < 16; i++) {
-      const a = ((i + 0.5) / 16) * TWO_PI;
-      const sc = new THREE.Mesh(rimScGeo, M.gold);
-      sc.position.set(Math.cos(a) * 5.56, Math.sin(a) * 5.56, -2.87);
-      sc.rotation.z = a - Math.PI / 2;
-      balGrp.add(sc);
-    }
-    regPart({ mesh: balGrp, pos: [...AXES.balance, 0], expZ: -26, kin: 'balance' });
-
-    const HS_N = 240;
-    const hsPos = new Float32Array((HS_N + 1) * 2 * 3);
-    const hsIdx = [];
-    for (let i = 0; i < HS_N; i++) {
-      const k = i * 2;
-      hsIdx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3);
-    }
-    const hsGeo = new THREE.BufferGeometry();
-    hsGeo.setAttribute('position', new THREE.BufferAttribute(hsPos, 3));
-    hsGeo.setIndex(hsIdx);
-    const hsMesh = new THREE.Mesh(hsGeo, M.blued);
-    hsMesh.material.side = THREE.DoubleSide;
-    hsMesh.frustumCulled = false;
-
-    function updateHairspring(theta) {
-      const arr = hsGeo.attributes.position.array;
-      for (let i = 0; i <= HS_N; i++) {
-        const u = i / HS_N;
-        const ang = 135 * DEG + (TWO_PI * 12.5 + theta) * u;
-        const rad = 3.6 + (0.9 - 3.6) * u;
-        const x = rad * Math.cos(ang), y = rad * Math.sin(ang);
-        const o = i * 6;
-        arr[o] = x; arr[o + 1] = y; arr[o + 2] = -3.44;
-        arr[o + 3] = x; arr[o + 4] = y; arr[o + 5] = -3.28;
-      }
-      hsGeo.attributes.position.needsUpdate = true;
-      hsGeo.computeVertexNormals();
-    }
-    updateHairspring(0);
-    regPart({ mesh: hsMesh, pos: [...AXES.balance, 0], expZ: -30 });
-
-    // 10. CÔTES DE GENÈVE GERMAN-SILVER BRIDGES, CHATONS, WINDING WHEELS & 20+ BLUED SCREWS
-    function makeHullBridge(islands, z0, z1) {
-      const pts = [], n = islands.length;
-      for (let i = 0; i < n; i++) {
-        const c = islands[i], cn = islands[(i + 1) % n], cp = islands[(i + n - 1) % n];
-        let a0 = Math.atan2(c[1] - cp[1], c[0] - cp[0]) - Math.PI / 2;
-        let a1 = Math.atan2(cn[1] - c[1], cn[0] - c[0]) - Math.PI / 2;
-        while (a1 < a0) a1 += TWO_PI;
-        for (let s = 0; s <= 12; s++) {
-          const a = a0 + ((a1 - a0) * s) / 12;
-          pts.push([c[0] + c[2] * Math.cos(a), c[1] + c[2] * Math.sin(a)]);
-        }
-      }
-      const sh = new THREE.Shape();
-      sh.moveTo(pts[0][0], pts[0][1]);
-      for (let i = 1; i < pts.length; i++) sh.lineTo(pts[i][0], pts[i][1]);
-      sh.closePath();
-      return extrudeMM(sh, z1 - z0, z0, 0.11);
-    }
-
-    regPart({ mesh: new THREE.Mesh(makeHullBridge([[...AXES.fork, 0.9], [-7.2, -13.4, 1.0]], -2.52, -2.27), M.germanGeneva), expZ: -20 });
-
-    const trainBrGrp = new THREE.Group();
-    trainBrGrp.add(new THREE.Mesh(makeHullBridge([[7.6, -5.0, 2.2], [12.9, -9.5, 2.2], [5.6, -14.6, 2.1], [...AXES.fourth, 1.85], [...AXES.third, 1.85]], -4.4, -3.4), M.germanGeneva));
-    regPart({ mesh: trainBrGrp, expZ: -30, twist: 3 });
-
-    const escCockGrp = new THREE.Group();
-    escCockGrp.add(new THREE.Mesh(makeHullBridge([[...AXES.escape, 1.6], [-5.2, -14.9, 1.55]], -4.4, -3.4), M.germanGeneva));
-    regPart({ mesh: escCockGrp, expZ: -30 });
-
-    const bbGrp = new THREE.Group();
-    const bbShape = new THREE.Shape();
-    bbShape.absarc(0, 0, 17.85, -18 * DEG, 156 * DEG, false);
-    bbShape.lineTo(-4.5, 2.5); bbShape.lineTo(0, -1.8); bbShape.lineTo(13.8, -4.8); bbShape.closePath();
-    bbShape.holes.push(holeCircle(AXES.barrel[0], AXES.barrel[1], 0.9, 28), holeCircle(0, 0, 0.98, 28));
-    bbGrp.add(new THREE.Mesh(extrudeMM(bbShape, 1.0, -4.4, 0.12), M.germanGeneva));
-    regPart({ mesh: bbGrp, expZ: -32, twist: -3 });
-
-    const cockGrp = new THREE.Group();
-    cockGrp.add(new THREE.Mesh(makeHullBridge([[...AXES.balance, 1.9], [-14.2, 1.1, 1.75], [-15.6, -2.0, 1.75]], -4.6, -3.7), M.germanGeneva));
-    cockGrp.add(makeRibbon([
-      [AXES.balance[0] - 3.6, AXES.balance[1] + 4.2],
-      [AXES.balance[0] - 1.8, AXES.balance[1] + 3.2],
-      [AXES.balance[0] - 0.5, AXES.balance[1] + 1.8]
-    ], 0.36, -4.84, -4.6, M.steelPol));
-    regPart({ mesh: cockGrp, expZ: -36 });
-
-    // Separate Floating Gold Ruby Chatons & Chaton Screws (vivid cluster in End.png!)
-    for (const [ax, ez] of [[AXES.centre, -35], [AXES.third, -33.5], [AXES.fourth, -33.5], [AXES.escape, -33.5], [AXES.balance, -42]]) {
-      const ch = makeChaton(0.96, 0.52);
-      ch.rotation.x = Math.PI;
-      regPart({ mesh: ch, pos: [ax[0], ax[1], -4.42], expZ: ez });
-      for (const sAng of [40 * DEG, 220 * DEG]) {
-        const cSc = makeScrew(0.34, 0.18, M.blued);
-        cSc.rotation.x = Math.PI;
-        regPart({ mesh: cSc, pos: [ax[0] + Math.cos(sAng) * 1.18, ax[1] + Math.sin(sAng) * 1.18, -4.42], expZ: ez - 5 });
-      }
-    }
-
-    // Winding Wheels (-40), Click (-38) & Cobalt Heat-Blued Bridge/Winding Screws (-37 .. -46)
-    regPart({ mesh: new THREE.Mesh(makeGearGeo({ teeth: 52, module: 0.215, thickness: 0.42, zMid: -4.6, boreR: 0.55 }), M.steelBrush), pos: [...AXES.barrel, 0], expZ: -40, kin: 'barrel' });
-    regPart({ mesh: new THREE.Mesh(makeGearGeo({ teeth: 30, module: 0.215, thickness: 0.42, zMid: -4.6, boreR: 1.2 }), M.steelBrush), pos: [...AXES.crownWheel, 0], expZ: -40, kin: 'crownWheel' });
-    regPart({ mesh: makeRibbon([[4.1, 12.8], [5.8, 12.3], [6.6, 11.6]], 0.85, -4.8, -4.4, M.steelPol), expZ: -38 });
-
-    for (const [sx, sy, rSc, ez] of [
-      [-4.3, 13.6, 0.84, -38], [4.6, 16.0, 0.84, -38.5], [14.6, 7.6, 0.84, -38], [15.6, -3.6, 0.84, -39], [-13.3, 8.2, 0.84, -38.5],
-      [7.6, -5.0, 0.84, -36], [12.9, -9.5, 0.84, -36.5], [5.6, -14.6, 0.84, -36],
-      [-5.2, -14.9, 0.74, -36], [-7.2, -13.4, 0.62, -26], [-14.75, -0.5, 0.90, -42],
-      [AXES.barrel[0], AXES.barrel[1], 1.02, -46], [AXES.crownWheel[0], AXES.crownWheel[1], 0.76, -46], [4.1, 12.8, 0.54, -44]
-    ]) {
-      const sc = makeScrew(rSc, 0.36, M.blued);
-      sc.rotation.x = Math.PI;
-      regPart({ mesh: sc, pos: [sx, sy, -4.4], expZ: ez });
-    }
-
-    // 11. EXHIBITION CASEBACK (-52 -> -87mm), VIOLET-AR SAPPHIRE (-58 -> -94mm) & 6 CASE SCREWS (-64 -> -100mm)
-    const cbGrp = new THREE.Group();
-    const cbShape = new THREE.Shape();
-    cbShape.absarc(0, 0, 20.9, 0, TWO_PI, false);
-    cbShape.holes.push(holeCircle(0, 0, 16.5, 96));
-    for (let i = 0; i < 6; i++) {
-      const a = ((i + 0.5) / 6) * TWO_PI;
-      cbShape.holes.push(holeCircle(19.6 * Math.cos(a), 19.6 * Math.sin(a), 0.52, 18));
-    }
-    cbGrp.add(new THREE.Mesh(extrudeMM(cbShape, 1.2, -6.6, 0.25), M.steelPol));
-
-    const cbCnv = document.createElement('canvas');
-    cbCnv.width = 1024; cbCnv.height = 1024;
-    const cbCtx = cbCnv.getContext('2d');
-    cbCtx.fillStyle = 'rgba(18, 22, 30, 0.90)';
-    cbCtx.font = '600 26px Inter, Helvetica Neue, Arial, sans-serif';
-    cbCtx.textAlign = 'center'; cbCtx.textBaseline = 'middle';
-    const cbRingText = ' · RIGHT TIME INC · TORONTO · 21 JEWELS · SWISS ATELIER';
-    const rText = 446;
-    for (let i = 0; i < cbRingText.length; i++) {
-      const a = (i / cbRingText.length) * TWO_PI - Math.PI / 2;
-      cbCtx.save();
-      cbCtx.translate(512 + Math.cos(a) * rText, 512 + Math.sin(a) * rText);
-      cbCtx.rotate(a + Math.PI / 2);
-      cbCtx.fillText(cbRingText[i], 0, 0);
-      cbCtx.restore();
-    }
-    const cbRingMesh = new THREE.Mesh(
-      new THREE.RingGeometry(16.6, 20.6, 96),
-      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cbCnv), transparent: true, depthWrite: false, side: THREE.DoubleSide })
-    );
-    cbRingMesh.rotation.y = Math.PI;
-    cbRingMesh.position.z = -6.62;
-    cbGrp.add(cbRingMesh);
-    regPart({ mesh: cbGrp, expZ: -52, twist: -9 });
-
-    regPart({ mesh: new THREE.Mesh(latheZ([[16.29, -6.28], [16.5, -6.28], [16.5, -5.72], [16.29, -5.72], [16.29, -6.28]], 96), M.gasket), expZ: -55 });
-    regPart({ mesh: new THREE.Mesh(latheZ([[0, -6.35], [16.28, -6.35], [16.28, -5.65], [0, -5.65]], 96), M.sapphireBack), expZ: -58 });
-
-    for (let i = 0; i < 6; i++) {
-      const a = ((i + 0.5) / 6) * TWO_PI;
-      const sc = makeScrew(0.86, 0.42, M.steelPol);
-      sc.rotation.x = Math.PI;
-      regPart({ mesh: sc, pos: [19.6 * Math.cos(a), 19.6 * Math.sin(a), -6.6], expZ: -64 });
-    }
-
-    // =========================================================================
-    // EXACT START.PNG (0%) -> END.PNG (100%) SPHERICAL CAMERA & SCROLL ENGINE
-    // =========================================================================
-    let targetScroll = 0;
-    let explode = 0;
-    const readoutEl = document.getElementById('disassemble-readout');
-
-    function updateScrollTarget() {
-      const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      targetScroll = Math.max(0, Math.min(1, window.scrollY / maxS));
-      if (readoutEl) readoutEl.textContent = `${Math.round(targetScroll * 100)}%`;
-    }
-    window.addEventListener('scroll', updateScrollTarget, { passive: true });
-    window.addEventListener('resize', () => {
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      applyCameraShift();
-      updateScrollTarget();
-    });
-    updateScrollTarget();
-
-    // Exact Start.png (scroll = 0%) & End.png (scroll = 100%) Spherical Orbit Poses (tuned for +150px rightward offset)
-    const START_POSE = {
-      az: 32,   // +32° dial-side azimuth toward 3 o'clock crown
-      el: 5,    // +5° elevation
-      roll: 40, // +40° camera Z-roll (tilts 12h strap & buckle into upper-right, crown at ~4:30)
-      dist: 14.3,
-      target: new THREE.Vector3(0.08, 0.36, -0.32)
-    };
-
-    const END_POSE = {
-      az: 126,  // +126° back-right isometric view (180° - 54°, matching End.png)
-      el: 11,   // +11° elevation
-      roll: 0,  // 0° roll so case lugs stand perfectly vertical & spring bars sit horizontal
-      dist: 20.2,
-      target: new THREE.Vector3(0.12, -0.08, -1.37)
-    };
-
-    const camTarget = new THREE.Vector3();
-    const qTmp = new THREE.Quaternion();
-    const zVec = new THREE.Vector3(0, 0, 1);
-    let prevT = performance.now();
-    let elapsed = 0;
-
-    function animate(now) {
-      requestAnimationFrame(animate);
-      const dt = Math.min(0.05, (now - prevT) / 1000);
-      prevT = now;
-      elapsed += dt;
-
-      // Critically damped scroll & Super-LumiNova C3 green glow interpolation
-      explode += (targetScroll - explode) * (1 - Math.exp(-dt * 8.0));
-      if (Math.abs(targetScroll - explode) < 0.00015) explode = targetScroll;
-
-      lumeAmount += (targetLume - lumeAmount) * (1 - Math.exp(-dt * 7.5));
-      if (Math.abs(targetLume - lumeAmount) < 0.0005) lumeAmount = targetLume;
-
-      lumeMat.color.lerpColors(DAY_LUME_COLOR, NIGHT_LUME_COLOR, lumeAmount);
-      lumeHaloMat.opacity = lumeAmount * 0.92;
-      lumeHaloMat.visible = lumeAmount > 0.004;
-      dialLumeLight.intensity = lumeAmount * 1.45 * (1 - explode * 0.65);
-
-      const studioDim = 1 - lumeAmount * 0.56;
-      keyLight.intensity = 2.5 * studioDim;
-      rimLight.intensity = 2.1 * (1 - lumeAmount * 0.35);
-      backStudioLight.intensity = 1.9 * (1 - lumeAmount * 0.30);
-      scene.environmentIntensity = 1.15 * (1 - lumeAmount * 0.50);
-
-      // Live Toronto EST Time + 2.5 Hz (18,000 vph) Escapement & Going Train
-      const { totalSeconds } = getTorontoTime();
-      const balAngle = (270 * DEG) * Math.sin(TWO_PI * 2.5 * totalSeconds);
-      const forkRock = -(7 * DEG) * Math.max(-1, Math.min(1, balAngle / (25 * DEG)));
-
-      const kin = {
-        secondsHand: -((totalSeconds % 60) / 60) * TWO_PI,
-        minuteHand: -((totalSeconds % 3600) / 3600) * TWO_PI,
-        hourHand: -((totalSeconds % 43200) / 43200) * TWO_PI,
-        escape: ((totalSeconds % 6) / 6) * TWO_PI,
-        fourth: -((totalSeconds % 60) / 60) * TWO_PI,
-        third: ((totalSeconds % 450) / 450) * TWO_PI,
-        centre: -((totalSeconds % 3600) / 3600) * TWO_PI,
-        barrel: ((totalSeconds % 25200) / 25200) * TWO_PI,
-        crownWheel: -((totalSeconds % 25200) / 25200) * TWO_PI * 1.7,
-        minuteWheel: ((totalSeconds % 3600) / 3600) * TWO_PI * (12 / 36),
-        balance: balAngle,
-        fork: forkRock
-      };
-
-      updateHairspring(balAngle);
-
-      // Apply exact Calibre 5.2 staggered non-linear Du(part, explode) disassembly
-      for (let i = 0; i < parts.length; i++) {
-        const p = parts[i];
-        const r = p.order * (1 - EXP_WINDOW);
-        const u = explode <= r ? 0 : explode >= r + EXP_WINDOW ? 1 : (explode - r) / EXP_WINDOW;
-        const a = Math.min(1, partCurve(u));
-
-        p.holder.position.set(
-          p.pos[0] + p.expX * a,
-          p.pos[1] + p.expY * a,
-          p.pos[2] + mapExplodeZ(p.expZ) * a
-        );
-        p.holder.quaternion.copy(p.restQ);
-        if (p.kin && kin[p.kin] !== undefined) {
-          p.holder.quaternion.multiply(qTmp.setFromAxisAngle(p.axisVec, kin[p.kin]));
-        } else if (p.twist !== 0) {
-          const tw = twistBell(u);
-          if (tw > 0) p.holder.quaternion.premultiply(qTmp.setFromAxisAngle(zVec, p.twist * tw * DEG));
-        }
-      }
-
-      // Spherical Camera Interpolation: Start.png (0%) -> End.png (100%)
-      const camEase = quintic(Math.min(1, explode / 0.82));
-      const aspect = Math.max(0.5, window.innerWidth / Math.max(1, window.innerHeight));
-
-      // Responsive distance scaling so narrow/portrait screens never clip strap or exploded caseback
-      const d0 = START_POSE.dist * Math.max(1, 1.38 / aspect);
-      const d1 = END_POSE.dist * Math.max(1, 1.58 / aspect);
-
-      const subtleAz = Math.sin(elapsed * 0.28) * 1.4;
-      const subtleEl = Math.cos(elapsed * 0.21) * 0.7;
-
-      const az = (START_POSE.az + (END_POSE.az - START_POSE.az) * camEase + subtleAz) * DEG;
-      const el = (START_POSE.el + (END_POSE.el - START_POSE.el) * camEase + subtleEl) * DEG;
-      const roll = START_POSE.roll * (1 - camEase);
-      const dist = Math.exp(Math.log(d0) + (Math.log(d1) - Math.log(d0)) * camEase);
-
-      camTarget.lerpVectors(START_POSE.target, END_POSE.target, camEase);
-
-      camera.position.set(
-        camTarget.x + dist * Math.sin(az) * Math.cos(el),
-        camTarget.y + dist * Math.sin(el),
-        camTarget.z + dist * Math.cos(az) * Math.cos(el)
-      );
-      camera.up.set(0, 1, 0);
-      camera.lookAt(camTarget);
-      if (roll !== 0) camera.rotateZ(roll * DEG);
-
-      renderer.toneMappingExposure = isNightLume ? 0.96 : 1.15;
-      renderer.render(scene, camera);
-    }
-
-    // Render Frame 1 synchronously, then start 60fps loop
-    animate(performance.now());
   </script>
 </body>
 </html>

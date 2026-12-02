@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Page background lives ONLY on html so the fixed z-index:1 canvas is never occluded */
+:root {
+  --page-bg: #F5F4F0;
+  --fg: #121316;
+  --muted: #5A5F69;
+  --card-bg: rgba(245, 244, 240, 0.72);
+  --border: rgba(18, 19, 22, 0.10);
+  --pill: rgba(18, 19, 22, 0.055);
+}
+
+html {
+  background-color: var(--page-bg);
+  color: var(--fg);
+  transition: background-color 0.55s ease, color 0.45s ease;
+}
+
+html.dark {
+  --page-bg: #05080D;
+  --fg: #EEF1F6;
+  --muted: #8E97A6;
+  --card-bg: rgba(8, 13, 22, 0.66);
+  --border: rgba(238, 241, 246, 0.12);
+  --pill: rgba(238, 241, 246, 0.07);
+  background-image: radial-gradient(ellipse 68% 62% at 56% 48%, #0D1624 0%, #05080D 76%);
+  background-attachment: fixed;
+}
+
+/* CRITICAL: body, main, header, footer, and sections MUST remain transparent */
+body {
+  background: transparent !important;
+  color: var(--fg);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  margin: 0;
+}
+
+#watch-bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+}
+
+.sofi-display {
+  font-weight: 300;
+  letter-spacing: -0.036em;
+  line-height: 1.04;
+}
+
+.sofi-heading {
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1.09;
+}
+
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  transition: background-color 0.4s ease, border-color 0.35s ease, transform 0.3s ease, max-width 0.35s ease;
+}
+
+.hairline {
+  border-color: var(--border);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.pill-subtle {
+  background: var(--pill);
+}
+
+/* Engraving Preview Styles */
+.eng-sans {
+  font-weight: 300;
+  letter-spacing: 0.12em;
+}
+
+.eng-script {
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+.eng-roman {
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Lightspeed / Ecwid storefront seamless integration */
+#lightspeed-embed-root {
+  max-height: 520px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+#shop-card.is-expanded #lightspeed-embed-root {
+  max-height: 70vh;
+}
+
+#my-store-108509540 .ec-size .ec-store {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif !important;
+  color: var(--fg) !important;
+}
+
+html.dark #my-store-108509540 .ec-size .ec-store,
+html.dark #my-store-108509540 .ec-size .ec-store .grid-product__title-inner,
+html.dark #my-store-108509540 .ec-size .ec-store .grid-product__price-value,
+html.dark #my-store-108509540 .ec-size .ec-store .ec-breadcrumbs,
+html.dark #my-store-108509540 .ec-size .ec-store .ec-header-h1 {
+  color: var(--fg) !important;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(130, 136, 148, 0.3);
+  border-radius: 9999px;
+}
