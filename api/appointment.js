@@ -55,7 +55,7 @@ export default async function handler(req, res) {
 
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #121316; max-width: 560px; margin: 0 auto; padding: 24px; border: 1px solid #e5e7eb; border-radius: 16px;">
-      <p style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5F69; margin: 0 0 8px;">Union Station Concierge</p>
+      <p style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5F69; margin: 0 0 8px;">Contact Us</p>
       <h2 style="font-weight: 500; margin: 0 0 20px;">New Atelier Appointment Request</h2>
       <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
         <tr>
