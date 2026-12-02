@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="156" viewBox="0 0 220 156" fill="none">
+  <!-- Semicircle Dial Arch -->
+  <path d="M 8 118 A 102 102 0 0 1 212 118" stroke="#121316" stroke-width="4.5" stroke-linecap="butt"/>
+
+  <!-- Roman Numerals -->
+  <text x="110" y="29" text-anchor="middle" fill="#121316" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.2">XII</text>
+  <text x="23" y="112" text-anchor="middle" fill="#121316" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" letter-spacing="0.8">IX</text>
+  <text x="197" y="112" text-anchor="middle" fill="#121316" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" letter-spacing="0.8">III</text>
+
+  <!-- TIBOR'S -->
+  <text x="110" y="59" text-anchor="middle" fill="#121316" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">TIBOR’S</text>
+
+  <!-- Center Pivot -->
+  <circle cx="110" cy="115" r="5" fill="#121316"/>
+
+  <!-- Hour Hand (10 o'clock Breguet moon-tip) -->
+  <line x1="110" y1="115" x2="67" y2="90.5" stroke="#121316" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="62" cy="87.5" r="5.8" stroke="#121316" stroke-width="2.2"/>
+  <polygon points="57.2,84.8 45,77.8 55.4,86.9" fill="#121316"/>
+
+  <!-- Minute Hand (2 o'clock Breguet moon-tip) -->
+  <line x1="110" y1="115" x2="171.5" y2="79.5" stroke="#121316" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="177" cy="76.2" r="5.8" stroke="#121316" stroke-width="2.2"/>
+  <polygon points="182,73.3 195.5,65.5 183.7,75.4" fill="#121316"/>
+
+  <!-- RIGHT TIME Wordmark -->
+  <text x="110" y="145" text-anchor="middle" fill="#121316" font-family="Helvetica Neue, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="2.8">RIGHT TIME</text>
+</svg>

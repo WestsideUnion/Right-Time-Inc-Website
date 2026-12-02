@@ -653,15 +653,11 @@ export function initCalibreWatch({ canvas, readoutEl, onThemeChange }) {
   }
   dCtx.textAlign = 'center';
   dCtx.textBaseline = 'middle';
-  dCtx.font = '500 30px Inter, Helvetica Neue, Arial, sans-serif';
-  if ('letterSpacing' in dCtx) dCtx.letterSpacing = '9px';
-  dCtx.fillText('RIGHT TIME', cx + 4.5, cy - 8.2 * pm);
-
-  const bottomText = 'TORONTO · EST';
+  const bottomText = 'EST. 1999';
   dCtx.font = '500 14px Inter, Helvetica Neue, Arial, sans-serif';
   if ('letterSpacing' in dCtx) dCtx.letterSpacing = '0px';
   const arcR = 15.1 * pm;
-  const charStep = 0.036;
+  const charStep = 0.04;
   const startAng = Math.PI / 2 + ((bottomText.length - 1) * charStep) / 2;
   for (let i = 0; i < bottomText.length; i++) {
     const a = startAng - i * charStep;
@@ -679,12 +675,31 @@ export function initCalibreWatch({ canvas, readoutEl, onThemeChange }) {
   dCtx.fillText('30', cx, subY + snR);
   dCtx.fillText('45', cx - snR, subY);
 
+  const dialTex = new THREE.CanvasTexture(dCnv);
   const dialPrint = new THREE.Mesh(
     new THREE.CircleGeometry(18.25, 96),
-    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(dCnv), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })
+    new THREE.MeshBasicMaterial({ map: dialTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })
   );
   dialPrint.position.z = 2.42;
   dialGrp.add(dialPrint);
+
+  const logoImg = new Image();
+  logoImg.onload = () => {
+    const logoW = 8.2 * pm;
+    const logoH = logoW * ((logoImg.naturalHeight || 156) / (logoImg.naturalWidth || 220));
+    const off = document.createElement('canvas');
+    off.width = Math.round(logoW * 2);
+    off.height = Math.round(logoH * 2);
+    const oCtx = off.getContext('2d');
+    oCtx.drawImage(logoImg, 0, 0, off.width, off.height);
+    oCtx.globalCompositeOperation = 'source-in';
+    oCtx.fillStyle = 'rgba(238, 242, 248, 0.95)';
+    oCtx.fillRect(0, 0, off.width, off.height);
+    dCtx.drawImage(off, cx - logoW / 2, cy - 7.8 * pm - logoH / 2, logoW, logoH);
+    dialTex.needsUpdate = true;
+  };
+  logoImg.src = '/right-time-logo.svg';
+
   regPart({ mesh: dialGrp, expZ: 26, twist: 4 });
 
   // 4. Motion Works & Keyless Works
