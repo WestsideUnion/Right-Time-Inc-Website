@@ -113,24 +113,35 @@
             </h1>
           </div>
 
-          <div class="flex items-center gap-2 shrink-0">
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
             <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full pill-subtle text-[11px] text-muted">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-lume"></span>
               Complimentary Bracelet Sizing
             </span>
+            <!-- Lightspeed Additional Shopping Bag -->
+            <div class="ec-cart-widget inline-flex items-center px-3 py-1 rounded-full border hairline"></div>
           </div>
         </div>
 
-        <!-- Brand Filter Pills -->
-        <div class="flex flex-wrap gap-2 pt-1">
-          <button type="button" data-brand="" class="brand-pill px-3.5 py-1.5 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[12px] font-medium transition-all">All Collections</button>
-          <button type="button" data-brand="Frederique Constant" class="brand-pill px-3.5 py-1.5 rounded-full pill-subtle text-[12px] font-normal hover:opacity-80 transition-all">Frédérique Constant</button>
-          <button type="button" data-brand="Seiko" class="brand-pill px-3.5 py-1.5 rounded-full pill-subtle text-[12px] font-normal hover:opacity-80 transition-all">Seiko</button>
-          <button type="button" data-brand="Tissot" class="brand-pill px-3.5 py-1.5 rounded-full pill-subtle text-[12px] font-normal hover:opacity-80 transition-all">Tissot</button>
-          <button type="button" data-brand="Swatch" class="brand-pill px-3.5 py-1.5 rounded-full pill-subtle text-[12px] font-normal hover:opacity-80 transition-all">Swatch</button>
-          <button type="button" data-brand="Bulova" class="brand-pill px-3.5 py-1.5 rounded-full pill-subtle text-[12px] font-normal hover:opacity-80 transition-all">Bulova</button>
-          <button type="button" data-brand="Casio Oceanus" class="brand-pill px-3.5 py-1.5 rounded-full pill-subtle text-[12px] font-normal hover:opacity-80 transition-all">Casio Oceanus</button>
-          <button type="button" data-brand="Edox" class="brand-pill px-3.5 py-1.5 rounded-full pill-subtle text-[12px] font-normal hover:opacity-80 transition-all">Edox</button>
+        <!-- Lightspeed Product Search Box & Brand Filter Pills -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-1">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-brand="" class="brand-pill px-3.5 py-1.5 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[12px] font-medium transition-all">All Collections</button>
+            <button type="button" data-brand="Frederique Constant" class="brand-pill px-3.5 py-1.5 rounded-full pill-subtle text-[12px] font-normal hover:opacity-80 transition-all">Frédérique Constant</button>
+            <button type="button" data-brand="Seiko" class="brand-pill px-3.5 py-1.5 rounded-full pill-subtle text-[12px] font-normal hover:opacity-80 transition-all">Seiko</button>
+            <button type="button" data-brand="Tissot" class="brand-pill px-3.5 py-1.5 rounded-full pill-subtle text-[12px] font-normal hover:opacity-80 transition-all">Tissot</button>
+            <button type="button" data-brand="Swatch" class="brand-pill px-3.5 py-1.5 rounded-full pill-subtle text-[12px] font-normal hover:opacity-80 transition-all">Swatch</button>
+            <button type="button" data-brand="Bulova" class="brand-pill px-3.5 py-1.5 rounded-full pill-subtle text-[12px] font-normal hover:opacity-80 transition-all">Bulova</button>
+            <button type="button" data-brand="Casio Oceanus" class="brand-pill px-3.5 py-1.5 rounded-full pill-subtle text-[12px] font-normal hover:opacity-80 transition-all">Casio Oceanus</button>
+            <button type="button" data-brand="Edox" class="brand-pill px-3.5 py-1.5 rounded-full pill-subtle text-[12px] font-normal hover:opacity-80 transition-all">Edox</button>
+          </div>
+
+          <div id="my-search-108509540" class="w-full lg:w-72 shrink-0"></div>
+        </div>
+
+        <!-- Lightspeed Category Navigation Menu -->
+        <div class="pt-3 border-t hairline">
+          <div id="my-categories-108509540"></div>
         </div>
       </div>
 
@@ -145,8 +156,17 @@
         <div>
           <script data-cfasync="false" type="text/javascript" src="https://app.shopsettings.com/script.js?108509540&data_platform=code&data_date=2026-12-02" charset="utf-8"></script>
           <script type="text/javascript">
+            if (typeof xCategoriesV2 === 'function') {
+              xCategoriesV2("id=my-categories-108509540");
+            }
+            if (typeof xSearch === 'function') {
+              xSearch("id=my-search-108509540");
+            }
             if (typeof xProductBrowser === 'function') {
               xProductBrowser("categoriesPerRow=3", "views=grid(20,3) list(60) table(60)", "categoryView=grid", "searchView=list", "id=my-store-108509540");
+            }
+            if (typeof Ecwid !== 'undefined' && typeof Ecwid.init === 'function') {
+              Ecwid.init();
             }
           </script>
         </div>

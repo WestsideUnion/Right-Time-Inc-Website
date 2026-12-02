@@ -102,7 +102,10 @@ body {
 }
 
 /* Lightspeed / Ecwid storefront seamless integration */
-#my-store-108509540 .ec-size .ec-store {
+#my-store-108509540 .ec-size .ec-store,
+#my-categories-108509540,
+#my-search-108509540,
+.ec-cart-widget {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif !important;
   color: var(--fg) !important;
 }
@@ -111,8 +114,18 @@ html.dark #my-store-108509540 .ec-size .ec-store,
 html.dark #my-store-108509540 .ec-size .ec-store .grid-product__title-inner,
 html.dark #my-store-108509540 .ec-size .ec-store .grid-product__price-value,
 html.dark #my-store-108509540 .ec-size .ec-store .ec-breadcrumbs,
-html.dark #my-store-108509540 .ec-size .ec-store .ec-header-h1 {
+html.dark #my-store-108509540 .ec-size .ec-store .ec-header-h1,
+html.dark #my-categories-108509540 a,
+html.dark #my-categories-108509540 span,
+html.dark .ec-cart-widget,
+html.dark .ec-cart-widget svg {
   color: var(--fg) !important;
+}
+
+html.dark #my-search-108509540 input {
+  background: transparent !important;
+  color: var(--fg) !important;
+  border-color: var(--border) !important;
 }
 
 ::-webkit-scrollbar {

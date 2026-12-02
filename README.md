@@ -20,6 +20,17 @@ Official website for **Right Time Inc.**, an authorized watch & jewelry boutique
    - `VITE_WHATSAPP_NUMBER` — WhatsApp Business number with country code, digits only (defaults to `14169776565`)
 4. Deploy — Vercel automatically builds `dist/` via `npm run build` and serves `/api/appointment`.
 
+## GitHub Actions CI/CD (Optional Prebuilt Workflow)
+
+A workflow is included at [.github/workflows/vercel.yml](.github/workflows/vercel.yml) that verifies builds and deploys `--prebuilt` artifacts on pull requests (preview) and pushes to `main` (production).
+
+To enable it, add these three secrets under **GitHub Repository → Settings → Secrets and variables → Actions**:
+- `VERCEL_TOKEN` — Personal/team token from Vercel Account Settings → Tokens
+- `VERCEL_ORG_ID` — Found in `.vercel/project.json` or Vercel Team/Account Settings
+- `VERCEL_PROJECT_ID` — Found in `.vercel/project.json` or Vercel Project Settings → General
+
+> If you also enable Vercel's native Git integration on the same repository, disable automatic Git deployments in Vercel Project Settings → Git so every commit isn't deployed twice.
+
 ## Local Development
 
 Requires Node.js >= 18:
