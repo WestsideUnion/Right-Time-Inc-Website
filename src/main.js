@@ -9,7 +9,7 @@ const SERVICES = [
   {
     title: 'Mechanical Overhaul',
     price: 'From $295 CAD',
-    time: 'Turnaround: 2–4 Weeks · 12-Mo Warranty',
+    time: 'Turnaround: 2–4 Weeks · 18-Months Warranty',
     desc: 'Complete movement disassembly, ultrasonic cleaning, Swiss synthetic oiling, and five-position timing regulation.'
   },
   {
