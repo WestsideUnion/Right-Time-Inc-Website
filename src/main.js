@@ -1,166 +1,6 @@
-import './styles/main.css';
-import { initCalibreWatch } from './watch/calibre52.js';
-import { getTorontoTime } from './utils/torontoTime.js';
+import { initSharedLayout } from './common.js';
 
-// =========================================================================
-// THEME & 3D WATCH ENGINE INITIALIZATION
-// =========================================================================
-const syncThemeUI = ({ isNightLume, darkActive }) => {
-  document.getElementById('lume-icon-sun')?.classList.toggle('hidden', !isNightLume);
-  document.getElementById('lume-icon-moon')?.classList.toggle('hidden', isNightLume);
-
-  const lbl = document.getElementById('lume-label');
-  if (lbl) lbl.textContent = isNightLume ? 'Lume Active' : 'Night Lume';
-
-  const navDot = document.getElementById('lume-dot');
-  if (navDot) {
-    navDot.className = isNightLume
-      ? 'w-2 h-2 rounded-full bg-[#39FF5A] shadow-[0_0_10px_#39FF5A] transition-all'
-      : 'w-2 h-2 rounded-full bg-emerald-500/60 transition-all';
-  }
-
-  const heroLumeTxt = document.getElementById('hero-lume-text');
-  if (heroLumeTxt) heroLumeTxt.textContent = isNightLume ? 'Daylight View' : 'Test Night Lume';
-
-  const heroLumeDot = document.getElementById('hero-lume-dot');
-  if (heroLumeDot) {
-    heroLumeDot.className = isNightLume
-      ? 'w-1.5 h-1.5 rounded-full bg-[#39FF5A] shadow-[0_0_8px_#39FF5A]'
-      : 'w-1.5 h-1.5 rounded-full bg-emerald-500';
-  }
-
-  const studioPill = document.getElementById('hero-studio-pill');
-  if (studioPill) studioPill.textContent = darkActive ? 'Alabaster Backdrop' : 'Dark Studio';
-};
-
-const watchController = initCalibreWatch({
-  canvas: document.getElementById('watch-bg-canvas'),
-  readoutEl: document.getElementById('disassemble-readout'),
-  onThemeChange: syncThemeUI
-});
-
-document.getElementById('lume-toggle-btn')?.addEventListener('click', () => watchController?.toggleNightLume());
-document.getElementById('hero-lume-pill')?.addEventListener('click', () => watchController?.toggleNightLume());
-document.getElementById('hero-studio-pill')?.addEventListener('click', () => watchController?.toggleStudioBackdrop());
-
-// =========================================================================
-// LIVE TORONTO BOUTIQUE CLOCK & OPEN/CLOSED BADGE
-// =========================================================================
-function refreshBoutiqueBadge() {
-  const { hours, minutes, seconds, tzName, isOpen } = getTorontoTime();
-  const dot = document.getElementById('est-status-dot');
-  const txt = document.getElementById('est-status-text');
-  const heroClock = document.getElementById('hero-est-clock');
-  const h12 = hours % 12 || 12;
-  const ampm = hours >= 12 ? 'PM' : 'AM';
-
-  if (dot && txt) {
-    dot.className = isOpen
-      ? 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse'
-      : 'w-1.5 h-1.5 rounded-full bg-amber-500';
-    txt.textContent = `${isOpen ? 'Open Now' : 'Closed'} · ${h12}:${String(minutes).padStart(2, '0')} ${ampm} ${tzName}`;
-  }
-  if (heroClock) {
-    heroClock.textContent = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')} ${tzName}`;
-  }
-}
-
-refreshBoutiqueBadge();
-setInterval(refreshBoutiqueBadge, 1000);
-
-// =========================================================================
-// MOBILE NAVIGATION DRAWER
-// =========================================================================
-const mobileBtn = document.getElementById('mobile-nav-btn');
-const mobileDrawer = document.getElementById('mobile-nav-drawer');
-mobileBtn?.addEventListener('click', () => {
-  const isHidden = mobileDrawer?.classList.toggle('hidden');
-  mobileBtn.setAttribute('aria-expanded', String(!isHidden));
-});
-document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-  link.addEventListener('click', () => {
-    mobileDrawer?.classList.add('hidden');
-    mobileBtn?.setAttribute('aria-expanded', 'false');
-  });
-});
-
-// =========================================================================
-// SHOP ONLINE — LIGHTSPEED ECOM (STORE ID 108509540) + BRAND FILTERING
-// =========================================================================
-const shopCard = document.getElementById('shop-card');
-const shopExpandBtn = document.getElementById('shop-expand-btn');
-const shopStatusEl = document.getElementById('lightspeed-status');
-const brandPills = document.querySelectorAll('.brand-pill');
-let isShopExpanded = false;
-
-function setShopExpanded(expand) {
-  isShopExpanded = expand;
-  if (!shopCard) return;
-  shopCard.classList.toggle('is-expanded', expand);
-  shopCard.classList.toggle('max-w-[460px]', !expand);
-  shopCard.classList.toggle('max-w-5xl', expand);
-  if (shopExpandBtn) {
-    shopExpandBtn.textContent = expand ? 'Compact View' : 'Expand Catalog';
-  }
-  setTimeout(() => watchController?.updateScrollTarget(), 360);
-}
-
-shopExpandBtn?.addEventListener('click', () => setShopExpanded(!isShopExpanded));
-
-function openLightspeedSearch(keyword) {
-  setShopExpanded(true);
-  if (window.Ecwid && typeof window.Ecwid.openPage === 'function') {
-    try {
-      if (keyword) {
-        window.Ecwid.openPage('search', { keyword });
-      } else {
-        window.Ecwid.openPage('category', { id: 0 });
-      }
-      return;
-    } catch {
-      // Fallback to hash routing if Ecwid API isn't ready
-    }
-  }
-  if (keyword) {
-    window.location.hash = `!/~/search/keywords=${encodeURIComponent(keyword)}`;
-  }
-}
-
-brandPills.forEach((pill) => {
-  pill.addEventListener('click', () => {
-    const brand = pill.dataset.brand || '';
-    brandPills.forEach((p) => {
-      const active = p === pill;
-      p.className = active
-        ? 'brand-pill px-3 py-1 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[11px] font-medium transition-all'
-        : 'brand-pill px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-all';
-    });
-    openLightspeedSearch(brand);
-  });
-});
-
-// Hide loading indicator once Lightspeed/Ecwid mounts content
-const storeMountEl = document.getElementById('my-store-108509540');
-const hideLightspeedStatus = () => {
-  if (shopStatusEl) shopStatusEl.classList.add('hidden');
-};
-
-if (storeMountEl && storeMountEl.children.length > 0) {
-  hideLightspeedStatus();
-} else if (storeMountEl) {
-  const observer = new MutationObserver(() => {
-    if (storeMountEl.children.length > 0) {
-      hideLightspeedStatus();
-      observer.disconnect();
-    }
-  });
-  observer.observe(storeMountEl, { childList: true });
-}
-
-window.ecwid_onBodyDone = hideLightspeedStatus;
-if (window.Ecwid?.OnAPILoaded) {
-  window.Ecwid.OnAPILoaded.add(hideLightspeedStatus);
-}
+const { mobileDrawer } = initSharedLayout();
 
 // =========================================================================
 // WATCH & JEWELRY SERVICES
@@ -349,8 +189,7 @@ const timeInput = document.getElementById('concierge-time');
 const noteInput = document.getElementById('concierge-note');
 
 if (dateInput) {
-  const today = new Date().toISOString().split('T')[0];
-  dateInput.min = today;
+  dateInput.min = new Date().toISOString().split('T')[0];
 }
 
 function buildWhatsAppUrl() {
@@ -362,7 +201,7 @@ function buildWhatsAppUrl() {
 
   const lines = [
     'Hello Right Time Inc. (Union Station),',
-    `I would like to book an appointment:`,
+    'I would like to book an appointment:',
     `• Service / Inquiry: ${note}`,
     `• Name: ${name}`
   ];
@@ -410,7 +249,6 @@ document.addEventListener('keydown', (e) => {
     closeAppointmentModal();
     closeBlogModal();
     mobileDrawer?.classList.add('hidden');
-    if (isShopExpanded) setShopExpanded(false);
   }
 });
 

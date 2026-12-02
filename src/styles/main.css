@@ -102,16 +102,6 @@ body {
 }
 
 /* Lightspeed / Ecwid storefront seamless integration */
-#lightspeed-embed-root {
-  max-height: 520px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-}
-
-#shop-card.is-expanded #lightspeed-embed-root {
-  max-height: 70vh;
-}
-
 #my-store-108509540 .ec-size .ec-store {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif !important;
   color: var(--fg) !important;

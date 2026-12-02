@@ -6,7 +6,7 @@ Official website for **Right Time Inc.**, an authorized watch & jewelry boutique
 
 - **Vite + Compiled Tailwind CSS** (`src/styles/main.css`, `tailwind.config.js`)
 - **Three.js Calibre 5.2 3D Engine** (`src/watch/calibre52.js`) with scroll-driven disassembly & Night Lume mode
-- **Lightspeed eCom Storefront** (`108509540`) mounted in `#my-store-108509540` with interactive brand filters & expandable grid
+- **Lightspeed eCom Storefront** (`108509540`) integrated on the dedicated `/shop/` page ([shop/index.html](shop/index.html)) with interactive brand filters and matching 3D watch backdrop
 - **Vercel Serverless API** (`api/appointment.js`) powered by **Resend**, plus direct **WhatsApp Business** booking links
 
 ## Vercel + GitHub Deployment

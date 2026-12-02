@@ -212,9 +212,9 @@
       </div>
     </section>
 
-    <!-- 2. SHOP ONLINE (#shop) — Live Lightspeed Storefront (108509540) -->
+    <!-- 2. SHOP ONLINE (#shop) — Clean Card Linking to Dedicated Lightspeed Store Page -->
     <section id="shop" class="min-h-[85vh] bg-transparent px-6 sm:px-10 max-w-7xl mx-auto flex items-center py-20">
-      <div id="shop-card" class="w-full max-w-[460px] glass-card rounded-[2rem] p-8 sm:p-9 space-y-5">
+      <div class="w-full max-w-[450px] glass-card rounded-[2rem] p-8 sm:p-9 space-y-5">
         <div class="flex items-start justify-between gap-4">
           <div class="space-y-2">
             <p class="text-[11px] uppercase tracking-[0.15em] text-muted">Shop Online</p>
@@ -222,38 +222,35 @@
               Authorized collections.
             </h2>
           </div>
-          <button
-            id="shop-expand-btn"
-            type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border hairline text-[11px] font-medium hover:border-current transition-colors shrink-0"
-          >
-            Expand Catalog
-          </button>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full pill-subtle text-[11px] text-muted shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-lume"></span>
+            Lightspeed
+          </span>
         </div>
 
         <p class="text-[14px] font-light text-muted leading-relaxed">
-          Browse our live catalog with complimentary bracelet sizing at Union Station. Select a maison below to filter or expand the full boutique grid.
+          Browse our live catalog with complimentary bracelet sizing at Union Station.
         </p>
 
-        <!-- Interactive Brand Filter Pills -->
+        <!-- Brand Quick-Filter Links -->
         <div class="flex flex-wrap gap-1.5 pt-1">
-          <button type="button" data-brand="" class="brand-pill px-3 py-1 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[11px] font-medium transition-all">All</button>
-          <button type="button" data-brand="Frederique Constant" class="brand-pill px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-all">Frédérique Constant</button>
-          <button type="button" data-brand="Seiko" class="brand-pill px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-all">Seiko</button>
-          <button type="button" data-brand="Tissot" class="brand-pill px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-all">Tissot</button>
-          <button type="button" data-brand="Swatch" class="brand-pill px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-all">Swatch</button>
-          <button type="button" data-brand="Bulova" class="brand-pill px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-all">Bulova</button>
-          <button type="button" data-brand="Casio Oceanus" class="brand-pill px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-all">Casio Oceanus</button>
-          <button type="button" data-brand="Edox" class="brand-pill px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-all">Edox</button>
+          <a href="/shop/?brand=Frederique%20Constant" class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Frédérique Constant</a>
+          <a href="/shop/?brand=Seiko" class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Seiko</a>
+          <a href="/shop/?brand=Tissot" class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Tissot</a>
+          <a href="/shop/?brand=Swatch" class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Swatch</a>
+          <a href="/shop/?brand=Bulova" class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Bulova</a>
+          <a href="/shop/?brand=Casio%20Oceanus" class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Casio Oceanus</a>
+          <a href="/shop/?brand=Edox" class="px-3 py-1 rounded-full pill-subtle text-[11px] font-normal hover:opacity-80 transition-opacity">Edox</a>
         </div>
 
-        <!-- Lightspeed eCom Storefront Mount -->
-        <div id="lightspeed-embed-root" class="p-3 sm:p-4 rounded-2xl border hairline">
-          <p id="lightspeed-status" class="text-[11px] font-light text-muted mb-2 flex items-center gap-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            Loading live Lightspeed storefront…
-          </p>
-          <div id="my-store-108509540"></div>
+        <div class="pt-2">
+          <a
+            href="/shop/"
+            class="inline-flex items-center justify-center gap-2 w-full py-3 px-6 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[13px] font-medium hover:opacity-90 transition-opacity"
+          >
+            <span>Shop Online</span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </section>
@@ -526,19 +523,5 @@
 
   <!-- Vite Application Entry -->
   <script type="module" src="/src/main.js"></script>
-
-  <!-- Lightspeed eCom Storefront Integration (Store ID: 108509540) -->
-  <script data-cfasync="false" type="text/javascript" src="https://app.shopsettings.com/script.js?108509540&data_platform=code&data_date=2026-12-02" charset="utf-8"></script>
-  <script type="text/javascript">
-    if (typeof xProductBrowser === 'function') {
-      xProductBrowser(
-        'categoriesPerRow=3',
-        'views=grid(20,3) list(60) table(60)',
-        'categoryView=grid',
-        'searchView=list',
-        'id=my-store-108509540'
-      );
-    }
-  </script>
 </body>
 </html>
