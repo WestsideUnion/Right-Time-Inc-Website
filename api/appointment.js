@@ -40,12 +40,12 @@ export default async function handler(req, res) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.BOOKING_TO_EMAIL;
+  const toEmail = process.env.BOOKING_TO_EMAIL || 'info@righttimeinc.com';
   const fromEmail = process.env.BOOKING_FROM_EMAIL || 'Right Time Inc. <onboarding@resend.dev>';
 
-  if (!apiKey || !toEmail) {
+  if (!apiKey) {
     return res.status(503).json({
-      error: 'Email booking is not configured yet (missing RESEND_API_KEY or BOOKING_TO_EMAIL).'
+      error: 'Email booking is not configured yet (missing RESEND_API_KEY).'
     });
   }
 

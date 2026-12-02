@@ -15,8 +15,8 @@ Official website for **Right Time Inc.**, an authorized watch & jewelry boutique
 2. Import the repository in **Vercel** (Framework Preset: **Vite**).
 3. Add the following **Environment Variables** in Vercel Project Settings:
    - `RESEND_API_KEY` — Your Resend API key
-   - `BOOKING_TO_EMAIL` — Store email address that receives appointment requests
-   - `BOOKING_FROM_EMAIL` — Verified sender address in Resend (e.g. `Right Time Inc. <bookings@yourdomain.com>`)
+   - `BOOKING_TO_EMAIL` — Store email address that receives appointment requests (defaults to `info@righttimeinc.com`)
+   - `BOOKING_FROM_EMAIL` — Verified sender address in Resend (e.g. `Right Time Inc. <info@righttimeinc.com>`)
    - `VITE_WHATSAPP_NUMBER` — WhatsApp Business number with country code, digits only (defaults to `14169776565`)
 4. Deploy — Vercel automatically builds `dist/` via `npm run build` and serves `/api/appointment`.
 

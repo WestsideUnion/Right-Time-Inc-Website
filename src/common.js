@@ -9,7 +9,7 @@ import { getTorontoTime } from './utils/torontoTime.js';
  * - Mobile navigation drawer
  */
 export function initSharedLayout() {
-  const syncThemeUI = ({ isNightLume, darkActive }) => {
+  const syncThemeUI = ({ isNightLume }) => {
     document.getElementById('lume-icon-sun')?.classList.toggle('hidden', !isNightLume);
     document.getElementById('lume-icon-moon')?.classList.toggle('hidden', isNightLume);
 
@@ -22,19 +22,6 @@ export function initSharedLayout() {
         ? 'w-2 h-2 rounded-full bg-[#39FF5A] shadow-[0_0_10px_#39FF5A] transition-all'
         : 'w-2 h-2 rounded-full bg-emerald-500/60 transition-all';
     }
-
-    const heroLumeTxt = document.getElementById('hero-lume-text');
-    if (heroLumeTxt) heroLumeTxt.textContent = isNightLume ? 'Daylight View' : 'Test Night Lume';
-
-    const heroLumeDot = document.getElementById('hero-lume-dot');
-    if (heroLumeDot) {
-      heroLumeDot.className = isNightLume
-        ? 'w-1.5 h-1.5 rounded-full bg-[#39FF5A] shadow-[0_0_8px_#39FF5A]'
-        : 'w-1.5 h-1.5 rounded-full bg-emerald-500';
-    }
-
-    const studioPill = document.getElementById('hero-studio-pill');
-    if (studioPill) studioPill.textContent = darkActive ? 'Alabaster Backdrop' : 'Dark Studio';
   };
 
   const watchController = initCalibreWatch({
@@ -44,8 +31,6 @@ export function initSharedLayout() {
   });
 
   document.getElementById('lume-toggle-btn')?.addEventListener('click', () => watchController?.toggleNightLume());
-  document.getElementById('hero-lume-pill')?.addEventListener('click', () => watchController?.toggleNightLume());
-  document.getElementById('hero-studio-pill')?.addEventListener('click', () => watchController?.toggleStudioBackdrop());
 
   function refreshBoutiqueBadge() {
     const { hours, minutes, seconds, tzName, isOpen } = getTorontoTime();
