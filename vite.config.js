@@ -15,7 +15,8 @@ export default defineConfig({
         shop: resolve(__dirname, 'shop/index.html'),
         engraving: resolve(__dirname, 'customization/engraving/index.html'),
         uvPrinting: resolve(__dirname, 'customization/uv-printing/index.html'),
-        customWatch: resolve(__dirname, 'customization/custom-watch/index.html')
+        customWatch: resolve(__dirname, 'customization/custom-watch/index.html'),
+        exchangePolicy: resolve(__dirname, 'exchange-policy/index.html')
       },
       output: {
         manualChunks: {

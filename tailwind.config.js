@@ -4,6 +4,7 @@ export default {
     './index.html',
     './shop/**/*.html',
     './customization/**/*.html',
+    './exchange-policy/**/*.html',
     './src/**/*.{js,ts,jsx,tsx}'
   ],
   darkMode: 'class',
