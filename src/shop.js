@@ -10,8 +10,8 @@ function setActiveBrandPill(brand) {
   brandPills.forEach((p) => {
     const active = (p.dataset.brand || '') === brand;
     p.className = active
-      ? 'brand-pill px-3.5 py-1.5 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[12px] font-medium transition-all'
-      : 'brand-pill px-3.5 py-1.5 rounded-full pill-subtle text-[12px] font-normal hover:opacity-80 transition-all';
+      ? 'brand-pill lg-pill-active px-3.5 py-1.5 rounded-full text-[12px]'
+      : 'brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal';
   });
 }
 

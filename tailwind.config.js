@@ -3,6 +3,7 @@ export default {
   content: [
     './index.html',
     './shop/**/*.html',
+    './customization/**/*.html',
     './src/**/*.{js,ts,jsx,tsx}'
   ],
   darkMode: 'class',

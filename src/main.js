@@ -1,4 +1,5 @@
 import { initSharedLayout } from './common.js';
+import { buildWhatsAppLink, submitAppointmentRequest } from './utils/booking.js';
 
 const { mobileDrawer } = initSharedLayout();
 
@@ -39,8 +40,8 @@ document.querySelectorAll('.svc-pill').forEach((btn) => {
     const s = SERVICES[Number(btn.dataset.svc || 0)];
     document.querySelectorAll('.svc-pill').forEach((b) => {
       b.className = b === btn
-        ? 'svc-pill px-3.5 py-2 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian text-[12px] font-medium transition-all'
-        : 'svc-pill px-3.5 py-2 rounded-full pill-subtle text-[12px] font-normal text-muted hover:text-current transition-all';
+        ? 'svc-pill lg-pill-active px-3.5 py-2 rounded-full text-[12px]'
+        : 'svc-pill lg-pill px-3.5 py-2 rounded-full text-[12px] font-normal';
     });
     document.getElementById('svc-title').textContent = s.title;
     document.getElementById('svc-price').textContent = s.price;
@@ -48,55 +49,6 @@ document.querySelectorAll('.svc-pill').forEach((btn) => {
     document.getElementById('svc-desc').textContent = s.desc;
     if (svcBookBtn) svcBookBtn.dataset.openAppt = `${s.title} (${s.price})`;
   });
-});
-
-// =========================================================================
-// CUSTOMIZATION SERVICES — LIVE ENGRAVING PREVIEW + BOOKING HANDOFF
-// =========================================================================
-const engInput = document.getElementById('engrave-input');
-const engText = document.getElementById('engrave-preview-text');
-const engSvg = document.getElementById('engrave-svg');
-let selectedEngFont = 'Sans';
-let selectedEngFinish = '316L Steel';
-
-engInput?.addEventListener('input', () => {
-  if (engText) engText.textContent = engInput.value.trim() || ' ';
-});
-
-document.querySelectorAll('.eng-finish-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    selectedEngFinish = btn.textContent.trim();
-    document.querySelectorAll('.eng-finish-btn').forEach((b) => {
-      b.className = b === btn
-        ? 'eng-finish-btn px-2.5 py-1 rounded-full border hairline font-medium'
-        : 'eng-finish-btn px-2.5 py-1 rounded-full pill-subtle text-muted';
-    });
-    if (engSvg) engSvg.style.color = btn.dataset.finish;
-  });
-});
-
-document.querySelectorAll('.eng-font-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const f = btn.dataset.font;
-    selectedEngFont = btn.textContent.trim();
-    document.querySelectorAll('.eng-font-btn').forEach((b) => {
-      b.className = b === btn
-        ? 'eng-font-btn px-3 py-1 rounded-full bg-ink text-alabaster dark:bg-white dark:text-obsidian transition-all'
-        : 'eng-font-btn px-3 py-1 rounded-full text-muted transition-all';
-    });
-    if (engText) {
-      engText.classList.remove('eng-sans', 'eng-script', 'eng-roman');
-      engText.classList.add(`eng-${f}`);
-      engText.setAttribute('font-size', f === 'script' ? '13' : f === 'roman' ? '9.5' : '11');
-    }
-  });
-});
-
-document.getElementById('engrave-book-btn')?.addEventListener('click', () => {
-  const inscription = engInput?.value.trim() || 'Custom inscription';
-  openAppointmentModal(
-    `Caseback Engraving — "${inscription}" (${selectedEngFont}, ${selectedEngFinish})`
-  );
 });
 
 // =========================================================================
@@ -129,8 +81,8 @@ const POSTS = [
     ctaService: 'Bespoke Caseback Engraving',
     paragraphs: [
       'A milestone watch marks a career anniversary, wedding, or graduation for decades. Choosing the right engraving style ensures the message stays crisp and balanced against the curvature of the caseback.',
-      'Our Union Station atelier uses precision fiber-laser engraving for clean depth on 316L stainless steel, Grade 5 titanium, and 18K gold — inscribing crisp Sans, italic Script, or Roman capitals without applying mechanical torque to the movement inside.',
-      'Use our live caseback preview above to test your initials, date, or corporate emblem, then book a drop-off or same-week turnaround with our team.'
+      'Our Union Station atelier uses precision fiber-laser engraving for clean depth on 316L stainless steel, sterling silver, 18K gold, and crystal — inscribing crisp Sans, italic Script, or Roman capitals without applying mechanical torque to the movement inside.',
+      'Visit our dedicated Engraving Studio page to calculate your instant online quote and book your drop-off or same-week turnaround with our team.'
     ]
   }
 ];
@@ -174,7 +126,6 @@ blogModal?.addEventListener('click', (e) => {
 // =========================================================================
 // ATELIER APPOINTMENT MODAL (RESEND EMAIL API + WHATSAPP BUSINESS)
 // =========================================================================
-const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER || '14169776565').replace(/\D/g, '');
 const apptModal = document.getElementById('appt-modal');
 const apptForm = document.getElementById('concierge-form');
 const apptSubmitBtn = document.getElementById('concierge-submit');
@@ -192,29 +143,15 @@ if (dateInput) {
   dateInput.min = new Date().toISOString().split('T')[0];
 }
 
-function buildWhatsAppUrl() {
-  const name = nameInput?.value.trim() || 'Guest';
-  const contact = contactInput?.value.trim();
-  const date = dateInput?.value;
-  const windowSlot = timeInput?.value;
-  const note = noteInput?.value.trim() || 'Atelier Watch / Jewelry Consultation';
-
-  const lines = [
-    'Hello Right Time Inc. (Union Station),',
-    'I would like to book an appointment:',
-    `• Service / Inquiry: ${note}`,
-    `• Name: ${name}`
-  ];
-  if (contact) lines.push(`• Contact: ${contact}`);
-  if (date) lines.push(`• Preferred Date: ${date}${windowSlot ? ` (${windowSlot})` : ''}`);
-
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
-}
-
 function syncWhatsAppLink() {
-  if (apptWhatsappBtn) {
-    apptWhatsappBtn.href = buildWhatsAppUrl();
-  }
+  if (!apptWhatsappBtn) return;
+  apptWhatsappBtn.href = buildWhatsAppLink({
+    name: nameInput?.value.trim(),
+    contact: contactInput?.value.trim(),
+    preferredDate: dateInput?.value,
+    preferredTime: timeInput?.value,
+    note: noteInput?.value.trim() || 'Atelier Watch / Jewelry Consultation'
+  });
 }
 
 [nameInput, contactInput, dateInput, timeInput, noteInput].forEach((el) => {
@@ -271,17 +208,7 @@ apptForm?.addEventListener('submit', async (e) => {
   }
 
   try {
-    const res = await fetch('/api/appointment', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      throw new Error(data.error || 'Could not submit via email right now.');
-    }
-
+    const data = await submitAppointmentRequest(payload);
     if (apptConfirmEl) {
       apptConfirmEl.textContent = data.message || 'Confirmed — our Union Station watchmaker will reply shortly.';
       apptConfirmEl.classList.remove('hidden');

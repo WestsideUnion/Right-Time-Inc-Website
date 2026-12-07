@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Your Watch — Custom Watch Studio · Right Time Inc. · Toronto</title>
+  <meta name="description"
+    content="Bespoke watch building, watch modification, and turnkey custom watch design at Right Time Inc. Union Station, Toronto. Quartz Revolution from $450 and Automatic Excellence from $1,800." />
+  <meta name="theme-color" content="#05080D" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+
+<body class="selection:bg-ink selection:text-alabaster dark:selection:bg-lume dark:selection:text-obsidian min-h-screen flex flex-col">
+
+  <!-- FIXED FULL-VIEWPORT 3D CALIBRE 5.2 WATCH CANVAS (Same background as landing page) -->
+  <canvas id="watch-bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- STICKY MINIMAL LIQUID GLASS HEADER -->
+  <header class="sticky top-0 z-40 bg-transparent px-4 sm:px-8 pt-4">
+    <nav class="max-w-7xl mx-auto glass-card rounded-full px-5 sm:px-7 h-14 flex items-center justify-between gap-4">
+      <a href="/" class="text-[13px] font-medium tracking-[0.15em] shrink-0">
+        RIGHT TIME INC.
+      </a>
+
+      <div class="hidden xl:flex items-center gap-6 text-[13px] font-normal text-muted">
+        <a href="/#about" class="hover:text-ink dark:hover:text-white transition-colors">About Us</a>
+        <a href="/shop/" class="hover:text-ink dark:hover:text-white transition-colors">Shop Online</a>
+        <a href="/#services" class="hover:text-ink dark:hover:text-white transition-colors">Watch/Jewelry Services</a>
+        <a href="/#customization" aria-current="page" class="text-ink dark:text-white font-medium transition-colors">Customization Services</a>
+        <a href="/#blog" class="hover:text-ink dark:hover:text-white transition-colors">Blog</a>
+        <a href="/#contact" class="hover:text-ink dark:hover:text-white transition-colors">Contact Us</a>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="disassemble-readout"
+          class="hidden sm:inline-flex items-center px-3 py-1 rounded-full pill-subtle text-[11px] font-normal tracking-[0.06em] text-muted tabular-nums">
+          0%
+        </span>
+
+        <button id="lume-toggle-btn" type="button" aria-label="Toggle Night Lume Mode"
+          class="lg-btn-secondary h-9 px-3.5 rounded-full flex items-center gap-2 text-[12px] font-normal">
+          <span id="lume-dot" class="w-2 h-2 rounded-full bg-emerald-500 transition-all"></span>
+          <svg id="lume-icon-sun" class="w-3.5 h-3.5 hidden text-lume" fill="none" stroke="currentColor"
+            stroke-width="1.7" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round"
+              d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+          <svg id="lume-icon-moon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.7"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+          <span id="lume-label" class="hidden sm:inline tracking-[-0.01em]">Night Lume</span>
+        </button>
+
+        <button id="mobile-nav-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false"
+          class="xl:hidden lg-btn-secondary w-9 h-9 rounded-full flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 8h16M4 16h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-nav-drawer" class="hidden xl:hidden max-w-7xl mx-auto mt-2 glass-card rounded-3xl p-5">
+      <div class="flex flex-col space-y-2.5 text-[14px] font-light">
+        <a href="/#about" class="mobile-nav-link py-1">About Us</a>
+        <a href="/shop/" class="mobile-nav-link py-1">Shop Online</a>
+        <a href="/#services" class="mobile-nav-link py-1">Watch/Jewelry Services</a>
+        <a href="/#customization" class="mobile-nav-link py-1">Customization Services</a>
+        <div class="pl-3 flex flex-col space-y-1.5 text-[13px] text-muted border-l hairline">
+          <a href="/customization/engraving/" class="mobile-nav-link py-0.5">Engraving</a>
+          <a href="/customization/uv-printing/" class="mobile-nav-link py-0.5">UV Printing</a>
+          <a href="/customization/custom-watch/" class="mobile-nav-link py-0.5 font-medium text-ink dark:text-white">Custom Watch</a>
+        </div>
+        <a href="/#blog" class="mobile-nav-link py-1">Blog</a>
+        <a href="/#contact" class="mobile-nav-link py-1">Contact Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-[2] bg-transparent flex-1 px-4 sm:px-8 pt-10 sm:pt-14 pb-16 sm:pb-24">
+    <div class="max-w-6xl mx-auto space-y-8">
+
+      <!-- Header & Service Switcher -->
+      <div class="glass-card rounded-[2rem] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.15em] text-muted">
+            <a href="/#customization" class="hover:text-ink dark:hover:text-white transition-colors">← Customization Services</a>
+            <span>·</span>
+            <span>Union Station · Toronto</span>
+            <span id="hero-est-clock" class="tabular-nums">--:--:-- EST</span>
+          </div>
+          <h1 class="sofi-heading text-3xl sm:text-4xl">
+            Design Your Watch
+          </h1>
+          <p class="text-[13px] sm:text-[14px] font-light text-muted max-w-2xl leading-relaxed">
+            Bespoke watch building, watch modification, and turnkey custom horology — crafted at our Union Station atelier in downtown Toronto.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="/customization/engraving/" class="lg-pill px-4 py-2 rounded-full text-[12px]">Engraving</a>
+          <a href="/customization/uv-printing/" class="lg-pill px-4 py-2 rounded-full text-[12px]">UV Printing</a>
+          <a href="/customization/custom-watch/" aria-current="page" class="lg-pill-active px-4 py-2 rounded-full text-[12px]">Custom Watch</a>
+        </div>
+      </div>
+
+      <!-- 3 Service Pillars (from righttimeinc.com/design_your_watch) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        <article class="glass-card rounded-[2rem] p-6 sm:p-7 space-y-3">
+          <span class="inline-flex px-3 py-1 rounded-full pill-subtle text-[10px] uppercase tracking-[0.14em] text-muted">
+            01 · Existing or New
+          </span>
+          <h2 class="sofi-heading text-xl sm:text-2xl">Watch Modification Service</h2>
+          <p class="text-[13px] font-light text-muted leading-relaxed">
+            Enhance or transform an existing timepiece—whether a cherished watch from your personal collection or a new purchase—ranging from subtle detail upgrades to complete ground-up transformations tailored to your vision.
+          </p>
+        </article>
+
+        <article class="glass-card rounded-[2rem] p-6 sm:p-7 space-y-3">
+          <span class="inline-flex px-3 py-1 rounded-full pill-subtle text-[10px] uppercase tracking-[0.14em] text-muted">
+            02 · Iconic Brands
+          </span>
+          <h2 class="sofi-heading text-xl sm:text-2xl">Watch Customization Service</h2>
+          <p class="text-[13px] font-light text-muted leading-relaxed">
+            We work with renowned horological marques including <strong class="font-medium text-ink dark:text-white">Seiko</strong>, <strong class="font-medium text-ink dark:text-white">Mondaine</strong>, <strong class="font-medium text-ink dark:text-white">Rolex</strong>, and <strong class="font-medium text-ink dark:text-white">Audemars Piguet (AP)</strong> for custom aesthetics, unique colorways, or location-specific editions.
+          </p>
+        </article>
+
+        <article class="glass-card rounded-[2rem] p-6 sm:p-7 space-y-3">
+          <span class="inline-flex px-3 py-1 rounded-full pill-subtle text-[10px] uppercase tracking-[0.14em] text-muted">
+            03 · End-to-End
+          </span>
+          <h2 class="sofi-heading text-xl sm:text-2xl">Turnkey Service</h2>
+          <p class="text-[13px] font-light text-muted leading-relaxed">
+            No need to supply a donor watch or individual components unless you prefer to. Our team sources every part—dials, hands, bezels, cases, straps, and donor watches—and delivers your custom watch built and ready to wear.
+          </p>
+        </article>
+      </div>
+
+      <!-- Tiers + Custom Build Inquiry Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+
+        <!-- LEFT: Pricing Tiers & Component Scope (7 cols) -->
+        <section class="lg:col-span-7 glass-card rounded-[2rem] p-6 sm:p-8 space-y-6">
+          <div class="space-y-1.5">
+            <p class="text-[11px] uppercase tracking-[0.15em] text-muted">Signature Build Tiers</p>
+            <h2 class="sofi-heading text-2xl sm:text-3xl">Choose Your Movement &amp; Journey</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Quartz Revolution -->
+            <button type="button" data-tier="Quartz Revolution (Starting from $450 CAD)"
+              class="cw-tier-btn lg-panel text-left p-5 rounded-2xl space-y-3 ring-1 ring-current/25">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full pill-subtle text-[10px] uppercase tracking-[0.12em] text-muted">Quartz</span>
+                <span class="text-[13px] font-medium">From $450</span>
+              </div>
+              <h3 class="text-[17px] font-medium">Quartz Revolution</h3>
+              <p class="text-[12px] font-light text-muted leading-relaxed">
+                Start your custom journey with a precision battery-powered quartz timepiece—personalized across dial, hands, case finish, and strap.
+              </p>
+            </button>
+
+            <!-- Automatic Excellence -->
+            <button type="button" data-tier="Automatic Excellence — Seiko Mechanical Movement (Starting from $1,800 CAD)"
+              class="cw-tier-btn lg-panel text-left p-5 rounded-2xl space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full pill-subtle text-[10px] uppercase tracking-[0.12em] text-muted">Mechanical</span>
+                <span class="text-[13px] font-medium">From $1,800</span>
+              </div>
+              <h3 class="text-[17px] font-medium">Automatic Excellence</h3>
+              <p class="text-[12px] font-light text-muted leading-relaxed">
+                For mechanical purists: bespoke automatic watches powered by Seiko movements, assembled, timed, and pressure-tested at our bench.
+              </p>
+            </button>
+          </div>
+
+          <div class="lg-panel rounded-2xl p-5 space-y-3">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-muted">Customizable Elements</p>
+            <div class="flex flex-wrap gap-2 text-[12px]">
+              <span class="px-3 py-1 rounded-full pill-subtle">Custom Dials</span>
+              <span class="px-3 py-1 rounded-full pill-subtle">Hand Sets</span>
+              <span class="px-3 py-1 rounded-full pill-subtle">Bezel Inserts</span>
+              <span class="px-3 py-1 rounded-full pill-subtle">Sapphire Crystals</span>
+              <span class="px-3 py-1 rounded-full pill-subtle">Cases &amp; Finishes</span>
+              <span class="px-3 py-1 rounded-full pill-subtle">Bracelets &amp; Straps</span>
+              <span class="px-3 py-1 rounded-full pill-subtle">Caseback Engraving</span>
+            </div>
+            <p class="text-[12px] font-light text-muted leading-relaxed pt-1">
+              From classic horology homages to bold modern designs, every custom build is regulated and quality-checked in Toronto before delivery.
+            </p>
+          </div>
+        </section>
+
+        <!-- RIGHT: Custom Watch Consultation Form (5 cols) -->
+        <section class="lg:col-span-5 glass-card rounded-[2rem] p-6 sm:p-8 space-y-5">
+          <div class="space-y-1.5">
+            <p class="text-[11px] uppercase tracking-[0.15em] text-muted">Start Your Custom Build</p>
+            <h2 class="sofi-heading text-2xl">Book a Watch Design Consultation</h2>
+            <p class="text-[13px] font-light text-muted leading-relaxed">
+              Share your vision via email (Resend) or WhatsApp and our Union Station horologists will follow up with sourcing and design options.
+            </p>
+          </div>
+
+          <form id="custom-watch-form" class="space-y-3">
+            <div class="space-y-1.5">
+              <label for="cw-program" class="block text-[11px] uppercase tracking-[0.12em] text-muted">Service / Tier</label>
+              <select id="cw-program" class="lg-input w-full px-3.5 py-2.5 rounded-full text-[12px]">
+                <option value="Quartz Revolution (Starting from $450 CAD)">Quartz Revolution — From $450</option>
+                <option value="Automatic Excellence — Seiko Mechanical Movement (Starting from $1,800 CAD)">Automatic Excellence — From $1,800</option>
+                <option value="Watch Modification Service (Existing / New Watch)">Watch Modification Service</option>
+                <option value="Brand Customization (Seiko / Mondaine / Rolex / AP)">Brand Customization (Seiko / Mondaine / Rolex / AP)</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="cw-sourcing" class="block text-[11px] uppercase tracking-[0.12em] text-muted">Sourcing Preference</label>
+              <select id="cw-sourcing" class="lg-input w-full px-3.5 py-2.5 rounded-full text-[12px]">
+                <option value="Turnkey Service (Right Time sources watch & all parts)">Turnkey — Source Watch &amp; Parts for Me</option>
+                <option value="Client-Supplied Donor Watch">I Will Supply My Own Donor Watch</option>
+              </select>
+            </div>
+
+            <input id="cw-name" type="text" required placeholder="Your Name"
+              class="lg-input w-full px-4 py-2.5 rounded-full text-[13px]" />
+            <input id="cw-contact" type="text" required placeholder="Email or Phone"
+              class="lg-input w-full px-4 py-2.5 rounded-full text-[13px]" />
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <input id="cw-date" type="date" aria-label="Preferred Consultation Date"
+                class="lg-input w-full px-3.5 py-2.5 rounded-full text-[12px]" />
+              <select id="cw-time" aria-label="Preferred Time Window"
+                class="lg-input w-full px-3.5 py-2.5 rounded-full text-[12px]">
+                <option value="">Any time</option>
+                <option value="Morning (8am–12pm)">Morning (8am–12pm)</option>
+                <option value="Afternoon (12pm–4pm)">Afternoon (12pm–4pm)</option>
+                <option value="Evening (4pm–7pm)">Evening (4pm–7pm)</option>
+              </select>
+            </div>
+
+            <textarea id="cw-vision" rows="3" required
+              placeholder="Describe your watch vision (e.g., dial colour, hands, bezel, case size, brand, or inspiration)..."
+              class="lg-input w-full px-4 py-3 rounded-2xl text-[13px] resize-y"></textarea>
+
+            <div class="flex flex-col gap-2.5 pt-1">
+              <button id="cw-email-btn" type="submit"
+                class="lg-btn-primary w-full px-5 py-3 rounded-full text-[13px] font-medium">
+                Send Inquiry via Email
+              </button>
+              <a id="cw-whatsapp-btn" href="https://wa.me/14169776565" target="_blank" rel="noopener noreferrer"
+                class="lg-btn-secondary w-full px-5 py-3 rounded-full text-center text-[13px] font-medium">
+                Discuss via WhatsApp
+              </a>
+            </div>
+
+            <p id="cw-confirm" class="hidden text-[12px] text-emerald-600 dark:text-lume pt-1"></p>
+            <p id="cw-error" class="hidden text-[12px] text-amber-600 dark:text-amber-400 pt-1"></p>
+          </form>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- MINIMAL TRANSPARENT FOOTER -->
+  <footer class="relative z-[2] bg-transparent py-6 px-4 sm:px-8 border-t hairline text-[11px] text-muted">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <span>© 2026 Right Time Inc. · Union Station, Toronto</span>
+      <div class="flex flex-wrap gap-5">
+        <a href="/#about" class="hover:text-ink dark:hover:text-white transition-colors">About Us</a>
+        <a href="/shop/" class="hover:text-ink dark:hover:text-white transition-colors">Shop Online</a>
+        <a href="/#services" class="hover:text-ink dark:hover:text-white transition-colors">Watch/Jewelry Services</a>
+        <a href="/customization/engraving/" class="hover:text-ink dark:hover:text-white transition-colors">Engraving</a>
+        <a href="/customization/uv-printing/" class="hover:text-ink dark:hover:text-white transition-colors">UV Printing</a>
+        <a href="/customization/custom-watch/" class="hover:text-ink dark:hover:text-white transition-colors">Custom Watch</a>
+        <a href="/#blog" class="hover:text-ink dark:hover:text-white transition-colors">Blog</a>
+        <a href="/#contact" class="hover:text-ink dark:hover:text-white transition-colors">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/customWatch.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engraving Quote &amp; Booking — Right Time Inc. · Union Station, Toronto</title>
+  <meta name="description"
+    content="Calculate your custom engraving quote online for letters or graphics on stainless steel, gold, silver, crystal, or curved objects, and book your Union Station appointment via email or WhatsApp." />
+  <meta name="theme-color" content="#05080D" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+
+<body class="selection:bg-ink selection:text-alabaster dark:selection:bg-lume dark:selection:text-obsidian min-h-screen flex flex-col">
+
+  <!-- FIXED FULL-VIEWPORT 3D CALIBRE 5.2 WATCH CANVAS (Same background as landing page) -->
+  <canvas id="watch-bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- STICKY MINIMAL LIQUID GLASS HEADER -->
+  <header class="sticky top-0 z-40 bg-transparent px-4 sm:px-8 pt-4">
+    <nav class="max-w-7xl mx-auto glass-card rounded-full px-5 sm:px-7 h-14 flex items-center justify-between gap-4">
+      <a href="/" class="text-[13px] font-medium tracking-[0.15em] shrink-0">
+        RIGHT TIME INC.
+      </a>
+
+      <div class="hidden xl:flex items-center gap-6 text-[13px] font-normal text-muted">
+        <a href="/#about" class="hover:text-ink dark:hover:text-white transition-colors">About Us</a>
+        <a href="/shop/" class="hover:text-ink dark:hover:text-white transition-colors">Shop Online</a>
+        <a href="/#services" class="hover:text-ink dark:hover:text-white transition-colors">Watch/Jewelry Services</a>
+        <a href="/#customization" aria-current="page" class="text-ink dark:text-white font-medium transition-colors">Customization Services</a>
+        <a href="/#blog" class="hover:text-ink dark:hover:text-white transition-colors">Blog</a>
+        <a href="/#contact" class="hover:text-ink dark:hover:text-white transition-colors">Contact Us</a>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="disassemble-readout"
+          class="hidden sm:inline-flex items-center px-3 py-1 rounded-full pill-subtle text-[11px] font-normal tracking-[0.06em] text-muted tabular-nums">
+          0%
+        </span>
+
+        <button id="lume-toggle-btn" type="button" aria-label="Toggle Night Lume Mode"
+          class="lg-btn-secondary h-9 px-3.5 rounded-full flex items-center gap-2 text-[12px] font-normal">
+          <span id="lume-dot" class="w-2 h-2 rounded-full bg-emerald-500 transition-all"></span>
+          <svg id="lume-icon-sun" class="w-3.5 h-3.5 hidden text-lume" fill="none" stroke="currentColor"
+            stroke-width="1.7" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round"
+              d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+          <svg id="lume-icon-moon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.7"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+          <span id="lume-label" class="hidden sm:inline tracking-[-0.01em]">Night Lume</span>
+        </button>
+
+        <button id="mobile-nav-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false"
+          class="xl:hidden lg-btn-secondary w-9 h-9 rounded-full flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 8h16M4 16h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-nav-drawer" class="hidden xl:hidden max-w-7xl mx-auto mt-2 glass-card rounded-3xl p-5">
+      <div class="flex flex-col space-y-2.5 text-[14px] font-light">
+        <a href="/#about" class="mobile-nav-link py-1">About Us</a>
+        <a href="/shop/" class="mobile-nav-link py-1">Shop Online</a>
+        <a href="/#services" class="mobile-nav-link py-1">Watch/Jewelry Services</a>
+        <a href="/#customization" class="mobile-nav-link py-1">Customization Services</a>
+        <div class="pl-3 flex flex-col space-y-1.5 text-[13px] text-muted border-l hairline">
+          <a href="/customization/engraving/" class="mobile-nav-link py-0.5 font-medium text-ink dark:text-white">Engraving</a>
+          <a href="/customization/uv-printing/" class="mobile-nav-link py-0.5">UV Printing</a>
+          <a href="/customization/custom-watch/" class="mobile-nav-link py-0.5">Custom Watch</a>
+        </div>
+        <a href="/#blog" class="mobile-nav-link py-1">Blog</a>
+        <a href="/#contact" class="mobile-nav-link py-1">Contact Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-[2] bg-transparent flex-1 px-4 sm:px-8 pt-10 sm:pt-14 pb-16 sm:pb-24">
+    <div class="max-w-6xl mx-auto space-y-8">
+
+      <!-- Top Breadcrumb & Customization Service Switcher -->
+      <div class="glass-card rounded-[2rem] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.15em] text-muted">
+            <a href="/#customization" class="hover:text-ink dark:hover:text-white transition-colors">← Customization Services</a>
+            <span>·</span>
+            <span>Union Station · Toronto</span>
+            <span id="hero-est-clock" class="tabular-nums">--:--:-- EST</span>
+          </div>
+          <h1 class="sofi-heading text-3xl sm:text-4xl">
+            Bespoke Engraving &amp; Online Quote
+          </h1>
+          <p class="text-[13px] sm:text-[14px] font-light text-muted max-w-2xl leading-relaxed">
+            Precision laser engraving for letters and graphics on stainless steel, gold, silver, crystal, and non-flat objects. Get an instant quote or send your files and book your appointment below.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="/customization/engraving/" aria-current="page" class="lg-pill-active px-4 py-2 rounded-full text-[12px]">Engraving</a>
+          <a href="/customization/uv-printing/" class="lg-pill px-4 py-2 rounded-full text-[12px]">UV Printing</a>
+          <a href="/customization/custom-watch/" class="lg-pill px-4 py-2 rounded-full text-[12px]">Custom Watch</a>
+        </div>
+      </div>
+
+      <!-- Calculator + Booking Split Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+
+        <!-- LEFT: QUOTE CALCULATOR (7 cols) -->
+        <section class="lg:col-span-7 glass-card rounded-[2rem] p-6 sm:p-8 space-y-6" aria-labelledby="calc-heading">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.15em] text-muted">Step 1 · Quote Calculator</p>
+              <h2 id="calc-heading" class="sofi-heading text-2xl mt-1">Configure Your Engraving</h2>
+            </div>
+            <span class="px-3 py-1 rounded-full pill-subtle text-[11px] text-muted">CAD Pricing</span>
+          </div>
+
+          <!-- 1. Engraving Type -->
+          <div class="space-y-2">
+            <label class="block text-[11px] uppercase tracking-[0.12em] text-muted">Engraving Type</label>
+            <div class="lg-segment grid grid-cols-2 p-1 rounded-full gap-1">
+              <button type="button" data-eng-type="letters"
+                class="eng-type-btn lg-segment-btn-active py-2 px-4 rounded-full text-[13px]">
+                Letters Engraving
+              </button>
+              <button type="button" data-eng-type="graphic"
+                class="eng-type-btn lg-segment-btn py-2 px-4 rounded-full text-[13px]">
+                Graphic Engraving
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Surface Type -->
+          <div class="space-y-2">
+            <label class="block text-[11px] uppercase tracking-[0.12em] text-muted">Surface Geometry</label>
+            <div class="lg-segment grid grid-cols-2 p-1 rounded-full gap-1">
+              <button type="button" data-surface="flat"
+                class="eng-surface-btn lg-segment-btn-active py-2 px-4 rounded-full text-[13px]">
+                Flat Surface
+              </button>
+              <button type="button" data-surface="non-flat"
+                class="eng-surface-btn lg-segment-btn py-2 px-4 rounded-full text-[13px]">
+                Non-Flat / Curved Surface
+              </button>
+            </div>
+          </div>
+
+          <!-- 3A. Material Selector (Shown for Flat Surface) -->
+          <div id="material-section" class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="block text-[11px] uppercase tracking-[0.12em] text-muted">Material</label>
+              <span id="material-rate-hint" class="text-[11px] text-muted">$30 setup · $2 / character</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-material="Stainless Steel" data-setup="30" data-color="#9CA3AF"
+                class="eng-mat-btn lg-pill-active px-3.5 py-2 rounded-full text-[12px]">
+                Stainless Steel
+              </button>
+              <button type="button" data-material="Gold" data-setup="30" data-color="#D4AF6A"
+                class="eng-mat-btn lg-pill px-3.5 py-2 rounded-full text-[12px]">
+                Gold
+              </button>
+              <button type="button" data-material="Silver" data-setup="30" data-color="#CBD5E1"
+                class="eng-mat-btn lg-pill px-3.5 py-2 rounded-full text-[12px]">
+                Silver
+              </button>
+              <button type="button" data-material="Crystal" data-setup="60" data-color="#7DD3FC"
+                class="eng-mat-btn lg-pill px-3.5 py-2 rounded-full text-[12px]">
+                Crystal (+$60 setup)
+              </button>
+            </div>
+          </div>
+
+          <!-- 3B. Object Type Input (Shown for Non-Flat Surface) -->
+          <div id="object-section" class="hidden space-y-2">
+            <label for="object-type-input" class="block text-[11px] uppercase tracking-[0.12em] text-muted">
+              Object Type <span class="text-ink dark:text-white">*</span>
+            </label>
+            <input id="object-type-input" type="text"
+              placeholder="e.g., Curved watch caseback, inside ring band, pen, trophy, flask..."
+              class="lg-input w-full px-4 py-2.5 rounded-full text-[13px]" />
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button type="button" data-object-preset="Curved Watch Caseback" class="obj-preset lg-pill px-3 py-1 rounded-full text-[11px]">Watch Caseback</button>
+              <button type="button" data-object-preset="Ring Band (Inner / Outer)" class="obj-preset lg-pill px-3 py-1 rounded-full text-[11px]">Ring Band</button>
+              <button type="button" data-object-preset="Pen / Cylinder" class="obj-preset lg-pill px-3 py-1 rounded-full text-[11px]">Pen / Cylinder</button>
+              <button type="button" data-object-preset="Crystal / Glassware" class="obj-preset lg-pill px-3 py-1 rounded-full text-[11px]">Crystal / Glassware</button>
+              <button type="button" data-object-preset="Jewelry Pendant / Locket" class="obj-preset lg-pill px-3 py-1 rounded-full text-[11px]">Pendant / Locket</button>
+            </div>
+          </div>
+
+          <!-- 4. Letters Inscription + Style + Live SVG Preview (Shown for Letters mode) -->
+          <div id="letters-section" class="space-y-4 pt-2 border-t hairline">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] uppercase tracking-[0.12em] text-muted">Lettering Style</span>
+              <div class="lg-segment flex gap-1 p-1 rounded-full text-[11px]">
+                <button type="button" data-font="sans"
+                  class="eng-font-btn lg-segment-btn-active px-3 py-1 rounded-full">Sans</button>
+                <button type="button" data-font="script"
+                  class="eng-font-btn lg-segment-btn px-3 py-1 rounded-full">Script</button>
+                <button type="button" data-font="roman"
+                  class="eng-font-btn lg-segment-btn px-3 py-1 rounded-full">Roman</button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] text-muted">
+                <label for="engrave-input" class="uppercase tracking-[0.12em]">Inscription Text</label>
+                <span id="char-count-badge" class="tabular-nums font-medium text-ink dark:text-white">14 chars (spaces free)</span>
+              </div>
+              <input id="engrave-input" type="text" maxlength="60" value="A.R. · 01.12.2026"
+                placeholder="Type your initials, name, or milestone message"
+                class="lg-input w-full px-4 py-2.5 rounded-full text-[13px]" />
+            </div>
+
+            <div class="lg-panel rounded-2xl p-4 flex flex-col items-center gap-2">
+              <svg id="engrave-svg" viewBox="0 0 260 156" class="w-56 h-36 transition-colors" style="color: #9CA3AF;">
+                <defs>
+                  <linearGradient id="medallionGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="currentColor" stop-opacity="0.16" />
+                    <stop offset="50%" stop-color="currentColor" stop-opacity="0.04" />
+                    <stop offset="100%" stop-color="currentColor" stop-opacity="0.18" />
+                  </linearGradient>
+                </defs>
+                <circle cx="130" cy="78" r="68" fill="url(#medallionGrad)" stroke="currentColor" stroke-opacity="0.36" stroke-width="1.2" />
+                <circle cx="130" cy="78" r="54" fill="none" stroke="currentColor" stroke-opacity="0.24" stroke-width="0.9" />
+                <text x="130" y="39" text-anchor="middle" fill="currentColor" fill-opacity="0.52" font-size="5.5" letter-spacing="2">
+                  RIGHT TIME INC · TORONTO
+                </text>
+                <text id="engrave-preview-text" x="130" y="82" text-anchor="middle" fill="currentColor" font-size="11" class="eng-sans">
+                  A.R. · 01.12.2026
+                </text>
+                <text x="130" y="122" text-anchor="middle" fill="currentColor" fill-opacity="0.52" font-size="5.5" letter-spacing="2">
+                  PRECISION LASER ATELIER
+                </text>
+              </svg>
+              <p class="text-[11px] text-muted">Live engraving typography &amp; finish preview</p>
+            </div>
+          </div>
+
+          <!-- 5. File Upload Section (Shown for Graphic OR Non-Flat Surface) -->
+          <div id="file-upload-section" class="hidden space-y-2.5 pt-2 border-t hairline">
+            <div class="flex items-center justify-between gap-2">
+              <label for="engraving-files" class="text-[11px] uppercase tracking-[0.12em] text-muted">
+                Artwork / Object Photo Files <span id="files-required-star" class="text-ink dark:text-white">*</span>
+              </label>
+              <span class="text-[11px] text-muted">SVG, PDF, AI, PNG, JPG · Max 2.5 MB total</span>
+            </div>
+
+            <label for="engraving-files"
+              class="lg-panel flex flex-col items-center justify-center gap-1.5 p-5 rounded-2xl cursor-pointer text-center border-dashed">
+              <span class="text-[13px] font-medium">Choose files to attach</span>
+              <span id="file-upload-status" class="text-[12px] text-muted">
+                Attach vector artwork or clear photos of your object
+              </span>
+              <input id="engraving-files" type="file" multiple
+                accept=".svg,.ai,.pdf,.eps,.dxf,.png,.jpg,.jpeg,.webp,image/*,application/pdf"
+                class="sr-only" />
+            </label>
+            <div id="file-chip-list" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- 6. Live Quote Summary Box -->
+          <div class="lg-panel rounded-2xl p-5 space-y-3">
+            <div class="flex items-baseline justify-between gap-4">
+              <span class="text-[11px] uppercase tracking-[0.14em] text-muted">Estimated Quote</span>
+              <span id="quote-total-display" class="text-2xl sm:text-3xl font-light tracking-tight tabular-nums">$58 CAD</span>
+            </div>
+            <div id="quote-breakdown" class="space-y-1.5 text-[12px] text-muted border-t hairline pt-3">
+              <div class="flex justify-between">
+                <span>Setup Fee (Stainless Steel · Flat)</span>
+                <span class="font-medium text-ink dark:text-white tabular-nums">$30 CAD</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Characters (14 × $2)</span>
+                <span class="font-medium text-ink dark:text-white tabular-nums">$28 CAD</span>
+              </div>
+            </div>
+            <p id="quote-footnote" class="text-[11px] font-light text-muted leading-relaxed">
+              Flat-surface letters: $30 setup + $2 per character (Steel, Gold, Silver), or $60 setup + $2 per character (Crystal).
+            </p>
+          </div>
+        </section>
+
+        <!-- RIGHT: APPOINTMENT BOOKING VIA RESEND OR WHATSAPP (5 cols) -->
+        <section class="lg:col-span-5 glass-card rounded-[2rem] p-6 sm:p-8 space-y-5" aria-labelledby="book-heading">
+          <div class="space-y-1.5">
+            <p class="text-[11px] uppercase tracking-[0.15em] text-muted">Step 2 · Book Appointment</p>
+            <h2 id="book-heading" class="sofi-heading text-2xl">Lock In Your Quote &amp; Visit</h2>
+            <p class="text-[13px] font-light text-muted leading-relaxed">
+              Submit your quote directly to our Union Station watchmakers via email (Resend) or start an instant WhatsApp conversation.
+            </p>
+          </div>
+
+          <div class="lg-panel rounded-2xl p-3.5 text-[12px] space-y-1">
+            <span class="text-[10px] uppercase tracking-[0.14em] text-muted">Attached Quote Summary</span>
+            <p id="booking-quote-mirror" class="font-medium leading-snug">
+              Letters Engraving · Flat Surface · Stainless Steel · Est. $58 CAD
+            </p>
+          </div>
+
+          <form id="engraving-booking-form" class="space-y-3">
+            <input id="book-name" type="text" required placeholder="Your Name"
+              class="lg-input w-full px-4 py-2.5 rounded-full text-[13px]" />
+            <input id="book-contact" type="text" required placeholder="Email or Phone"
+              class="lg-input w-full px-4 py-2.5 rounded-full text-[13px]" />
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <input id="book-date" type="date" aria-label="Preferred Date"
+                class="lg-input w-full px-3.5 py-2.5 rounded-full text-[12px]" />
+              <select id="book-time" aria-label="Preferred Time Window"
+                class="lg-input w-full px-3.5 py-2.5 rounded-full text-[12px]">
+                <option value="">Any time</option>
+                <option value="Morning (8am–12pm)">Morning (8am–12pm)</option>
+                <option value="Afternoon (12pm–4pm)">Afternoon (12pm–4pm)</option>
+                <option value="Evening (4pm–7pm)">Evening (4pm–7pm)</option>
+              </select>
+            </div>
+
+            <textarea id="book-notes" rows="3"
+              placeholder="Placement notes, dimensions, watch/object details, or questions..."
+              class="lg-input w-full px-4 py-3 rounded-2xl text-[13px] resize-y"></textarea>
+
+            <div class="flex flex-col gap-2.5 pt-1">
+              <button id="book-email-btn" type="submit"
+                class="lg-btn-primary w-full px-5 py-3 rounded-full text-[13px] font-medium">
+                Send Quote &amp; Book via Email
+              </button>
+              <a id="book-whatsapp-btn" href="https://wa.me/14169776565" target="_blank" rel="noopener noreferrer"
+                class="lg-btn-secondary w-full px-5 py-3 rounded-full text-center text-[13px] font-medium">
+                Book &amp; Send Quote via WhatsApp
+              </a>
+            </div>
+
+            <p id="book-whatsapp-file-hint" class="hidden text-[11px] text-muted leading-relaxed">
+              Note: Email submissions include your attached files automatically. If booking via WhatsApp, please attach your selected file(s) inside the WhatsApp chat.
+            </p>
+            <p id="book-confirm" class="hidden text-[12px] text-emerald-600 dark:text-lume pt-1"></p>
+            <p id="book-error" class="hidden text-[12px] text-amber-600 dark:text-amber-400 pt-1"></p>
+          </form>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- MINIMAL TRANSPARENT FOOTER -->
+  <footer class="relative z-[2] bg-transparent py-6 px-4 sm:px-8 border-t hairline text-[11px] text-muted">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <span>© 2026 Right Time Inc. · Union Station, Toronto</span>
+      <div class="flex flex-wrap gap-5">
+        <a href="/#about" class="hover:text-ink dark:hover:text-white transition-colors">About Us</a>
+        <a href="/shop/" class="hover:text-ink dark:hover:text-white transition-colors">Shop Online</a>
+        <a href="/#services" class="hover:text-ink dark:hover:text-white transition-colors">Watch/Jewelry Services</a>
+        <a href="/customization/engraving/" class="hover:text-ink dark:hover:text-white transition-colors">Engraving</a>
+        <a href="/customization/uv-printing/" class="hover:text-ink dark:hover:text-white transition-colors">UV Printing</a>
+        <a href="/customization/custom-watch/" class="hover:text-ink dark:hover:text-white transition-colors">Custom Watch</a>
+        <a href="/#blog" class="hover:text-ink dark:hover:text-white transition-colors">Blog</a>
+        <a href="/#contact" class="hover:text-ink dark:hover:text-white transition-colors">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/engraving.js"></script>
+</body>
+
+</html>

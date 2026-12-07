@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UV Printing — Coming Soon · Right Time Inc. · Union Station, Toronto</title>
+  <meta name="description"
+    content="Bespoke full-colour UV printing for watch dials and custom accessories is coming soon to Right Time Inc. at Union Station, Toronto." />
+  <meta name="theme-color" content="#05080D" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+
+<body class="selection:bg-ink selection:text-alabaster dark:selection:bg-lume dark:selection:text-obsidian min-h-screen flex flex-col">
+
+  <!-- FIXED FULL-VIEWPORT 3D CALIBRE 5.2 WATCH CANVAS (Same background as landing page) -->
+  <canvas id="watch-bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- STICKY MINIMAL LIQUID GLASS HEADER -->
+  <header class="sticky top-0 z-40 bg-transparent px-4 sm:px-8 pt-4">
+    <nav class="max-w-7xl mx-auto glass-card rounded-full px-5 sm:px-7 h-14 flex items-center justify-between gap-4">
+      <a href="/" class="text-[13px] font-medium tracking-[0.15em] shrink-0">
+        RIGHT TIME INC.
+      </a>
+
+      <div class="hidden xl:flex items-center gap-6 text-[13px] font-normal text-muted">
+        <a href="/#about" class="hover:text-ink dark:hover:text-white transition-colors">About Us</a>
+        <a href="/shop/" class="hover:text-ink dark:hover:text-white transition-colors">Shop Online</a>
+        <a href="/#services" class="hover:text-ink dark:hover:text-white transition-colors">Watch/Jewelry Services</a>
+        <a href="/#customization" aria-current="page" class="text-ink dark:text-white font-medium transition-colors">Customization Services</a>
+        <a href="/#blog" class="hover:text-ink dark:hover:text-white transition-colors">Blog</a>
+        <a href="/#contact" class="hover:text-ink dark:hover:text-white transition-colors">Contact Us</a>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="disassemble-readout"
+          class="hidden sm:inline-flex items-center px-3 py-1 rounded-full pill-subtle text-[11px] font-normal tracking-[0.06em] text-muted tabular-nums">
+          0%
+        </span>
+
+        <button id="lume-toggle-btn" type="button" aria-label="Toggle Night Lume Mode"
+          class="lg-btn-secondary h-9 px-3.5 rounded-full flex items-center gap-2 text-[12px] font-normal">
+          <span id="lume-dot" class="w-2 h-2 rounded-full bg-emerald-500 transition-all"></span>
+          <svg id="lume-icon-sun" class="w-3.5 h-3.5 hidden text-lume" fill="none" stroke="currentColor"
+            stroke-width="1.7" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round"
+              d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+          <svg id="lume-icon-moon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.7"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+          <span id="lume-label" class="hidden sm:inline tracking-[-0.01em]">Night Lume</span>
+        </button>
+
+        <button id="mobile-nav-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false"
+          class="xl:hidden lg-btn-secondary w-9 h-9 rounded-full flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 8h16M4 16h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-nav-drawer" class="hidden xl:hidden max-w-7xl mx-auto mt-2 glass-card rounded-3xl p-5">
+      <div class="flex flex-col space-y-2.5 text-[14px] font-light">
+        <a href="/#about" class="mobile-nav-link py-1">About Us</a>
+        <a href="/shop/" class="mobile-nav-link py-1">Shop Online</a>
+        <a href="/#services" class="mobile-nav-link py-1">Watch/Jewelry Services</a>
+        <a href="/#customization" class="mobile-nav-link py-1">Customization Services</a>
+        <div class="pl-3 flex flex-col space-y-1.5 text-[13px] text-muted border-l hairline">
+          <a href="/customization/engraving/" class="mobile-nav-link py-0.5">Engraving</a>
+          <a href="/customization/uv-printing/" class="mobile-nav-link py-0.5 font-medium text-ink dark:text-white">UV Printing</a>
+          <a href="/customization/custom-watch/" class="mobile-nav-link py-0.5">Custom Watch</a>
+        </div>
+        <a href="/#blog" class="mobile-nav-link py-1">Blog</a>
+        <a href="/#contact" class="mobile-nav-link py-1">Contact Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-[2] bg-transparent flex-1 px-4 sm:px-8 pt-10 sm:pt-14 pb-16 sm:pb-24 flex items-center">
+    <div class="max-w-5xl mx-auto w-full space-y-8">
+
+      <!-- Switcher Bar -->
+      <div class="glass-card rounded-[2rem] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.15em] text-muted">
+          <a href="/#customization" class="hover:text-ink dark:hover:text-white transition-colors">← Customization Services</a>
+          <span>·</span>
+          <span>Union Station · Toronto</span>
+          <span id="hero-est-clock" class="tabular-nums">--:--:-- EST</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="/customization/engraving/" class="lg-pill px-4 py-2 rounded-full text-[12px]">Engraving</a>
+          <a href="/customization/uv-printing/" aria-current="page" class="lg-pill-active px-4 py-2 rounded-full text-[12px]">UV Printing</a>
+          <a href="/customization/custom-watch/" class="lg-pill px-4 py-2 rounded-full text-[12px]">Custom Watch</a>
+        </div>
+      </div>
+
+      <!-- Coming Soon Card -->
+      <section class="w-full max-w-[520px] glass-card rounded-[2rem] p-8 sm:p-10 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full pill-subtle text-[11px] uppercase tracking-[0.15em] text-muted">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+          <span>UV Printing · Union Station Atelier</span>
+        </div>
+
+        <div class="space-y-3">
+          <h1 class="sofi-display text-4xl sm:text-5xl">
+            Coming Soon
+          </h1>
+          <p class="text-[14px] font-light text-muted leading-relaxed">
+            Our high-precision UV printing service for bespoke full-colour watch dials, custom cases, and personalized accessories is currently in final atelier calibration.
+          </p>
+        </div>
+
+        <div class="lg-panel rounded-2xl p-4 sm:p-5 space-y-2 text-[13px] font-light text-muted">
+          <p class="font-medium text-ink dark:text-white">Available Today</p>
+          <p>
+            Need customization right away? Use our online Engraving Quote Calculator or commission a bespoke build in our Custom Watch studio.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="/customization/engraving/" class="lg-btn-primary px-5 py-2.5 rounded-full text-[13px] font-medium">
+            Engraving Quote Calculator →
+          </a>
+          <a href="/customization/custom-watch/" class="lg-btn-secondary px-5 py-2.5 rounded-full text-[13px] font-normal">
+            Explore Custom Watch
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- MINIMAL TRANSPARENT FOOTER -->
+  <footer class="relative z-[2] bg-transparent py-6 px-4 sm:px-8 border-t hairline text-[11px] text-muted">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <span>© 2026 Right Time Inc. · Union Station, Toronto</span>
+      <div class="flex flex-wrap gap-5">
+        <a href="/#about" class="hover:text-ink dark:hover:text-white transition-colors">About Us</a>
+        <a href="/shop/" class="hover:text-ink dark:hover:text-white transition-colors">Shop Online</a>
+        <a href="/#services" class="hover:text-ink dark:hover:text-white transition-colors">Watch/Jewelry Services</a>
+        <a href="/customization/engraving/" class="hover:text-ink dark:hover:text-white transition-colors">Engraving</a>
+        <a href="/customization/uv-printing/" class="hover:text-ink dark:hover:text-white transition-colors">UV Printing</a>
+        <a href="/customization/custom-watch/" class="hover:text-ink dark:hover:text-white transition-colors">Custom Watch</a>
+        <a href="/#blog" class="hover:text-ink dark:hover:text-white transition-colors">Blog</a>
+        <a href="/#contact" class="hover:text-ink dark:hover:text-white transition-colors">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/uvPrinting.js"></script>
+</body>
+
+</html>
