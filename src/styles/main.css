@@ -110,6 +110,20 @@ body {
   color: var(--fg) !important;
 }
 
+#my-categories-108509540,
+#my-categories-108509540 .horizontal-menu,
+#my-categories-108509540 .horizontal-menu-container,
+#my-categories-108509540 .horizontal-menu-item {
+  overflow: visible !important;
+}
+
+#my-categories-108509540 .horizontal-menu-sub {
+  z-index: 60 !important;
+  background-color: var(--page-bg) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14) !important;
+}
+
 html.dark #my-store-108509540 .ec-size .ec-store,
 html.dark #my-store-108509540 .ec-size .ec-store .grid-product__title-inner,
 html.dark #my-store-108509540 .ec-size .ec-store .grid-product__price-value,
