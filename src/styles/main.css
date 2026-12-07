@@ -110,7 +110,19 @@ body {
   color: var(--fg) !important;
 }
 
+#shop-header-card {
+  position: relative;
+  z-index: 30;
+  overflow: visible !important;
+}
+
+#shop-catalog-card {
+  position: relative;
+  z-index: 10;
+}
+
 #my-categories-108509540,
+#my-categories-108509540>div,
 #my-categories-108509540 .horizontal-menu,
 #my-categories-108509540 .horizontal-menu-container,
 #my-categories-108509540 .horizontal-menu-item {
@@ -118,7 +130,8 @@ body {
 }
 
 #my-categories-108509540 .horizontal-menu-sub {
-  z-index: 60 !important;
+  position: absolute !important;
+  z-index: 100 !important;
   background-color: var(--page-bg) !important;
   border: 1px solid var(--border) !important;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14) !important;
