@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shop Online — Right Time Inc. · Watch &amp; Jewelry Boutique · Union Station, Toronto</title>
-  <meta name="description" content="Shop authorized Swiss and Japanese timepieces and fine jewelry online from Right Time Inc. at Union Station, Toronto, with complimentary bracelet sizing." />
+  <meta name="description"
+    content="Shop authorized Swiss and Japanese timepieces and fine jewelry online from Right Time Inc. at Union Station, Toronto, with complimentary bracelet sizing." />
   <meta name="theme-color" content="#05080D" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Shop Online — Right Time Inc. · Union Station, Toronto" />
-  <meta property="og:description" content="Authorized collections including Frédérique Constant, Seiko, Tissot, Swatch, Bulova, Casio Oceanus, and Edox." />
+  <meta property="og:description"
+    content="Authorized collections including Frédérique Constant, Seiko, Tissot, Swatch, Bulova, Casio Oceanus, and Edox." />
   <meta property="og:locale" content="en_CA" />
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -19,7 +22,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
 </head>
-<body class="selection:bg-ink selection:text-alabaster dark:selection:bg-lume dark:selection:text-obsidian min-h-screen flex flex-col">
+
+<body
+  class="selection:bg-ink selection:text-alabaster dark:selection:bg-lume dark:selection:text-obsidian min-h-screen flex flex-col">
 
   <!-- =========================================================================
        FIXED FULL-VIEWPORT 3D CALIBRE 5.2 WATCH CANVAS (Same background as landing page)
@@ -37,42 +42,39 @@
 
       <div class="hidden xl:flex items-center gap-6 text-[13px] font-normal text-muted">
         <a href="/#about" class="hover:text-ink dark:hover:text-white transition-colors">About Us</a>
-        <a href="/shop/" aria-current="page" class="text-ink dark:text-white font-medium transition-colors">Shop Online</a>
+        <a href="/shop/" aria-current="page" class="text-ink dark:text-white font-medium transition-colors">Shop
+          Online</a>
         <a href="/#services" class="hover:text-ink dark:hover:text-white transition-colors">Watch/Jewelry Services</a>
-        <a href="/#customization" class="hover:text-ink dark:hover:text-white transition-colors">Customization Services</a>
+        <a href="/#customization" class="hover:text-ink dark:hover:text-white transition-colors">Customization
+          Services</a>
         <a href="/#blog" class="hover:text-ink dark:hover:text-white transition-colors">Blog</a>
         <a href="/#contact" class="hover:text-ink dark:hover:text-white transition-colors">Contact Us</a>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <span id="disassemble-readout" class="hidden sm:inline-flex items-center px-3 py-1 rounded-full pill-subtle text-[11px] font-normal tracking-[0.06em] text-muted tabular-nums">
+        <span id="disassemble-readout"
+          class="hidden sm:inline-flex items-center px-3 py-1 rounded-full pill-subtle text-[11px] font-normal tracking-[0.06em] text-muted tabular-nums">
           0%
         </span>
 
-        <button
-          id="lume-toggle-btn"
-          type="button"
-          aria-label="Toggle Night Lume Mode"
-          class="lg-btn-secondary h-9 px-3.5 rounded-full flex items-center gap-2 text-[12px] font-normal"
-        >
+        <button id="lume-toggle-btn" type="button" aria-label="Toggle Night Lume Mode"
+          class="lg-btn-secondary h-9 px-3.5 rounded-full flex items-center gap-2 text-[12px] font-normal">
           <span id="lume-dot" class="w-2 h-2 rounded-full bg-emerald-500 transition-all"></span>
-          <svg id="lume-icon-sun" class="w-3.5 h-3.5 hidden text-lume" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <svg id="lume-icon-sun" class="w-3.5 h-3.5 hidden text-lume" fill="none" stroke="currentColor"
+            stroke-width="1.7" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="4" />
-            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            <path stroke-linecap="round"
+              d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
           </svg>
-          <svg id="lume-icon-moon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <svg id="lume-icon-moon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.7"
+            viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
           </svg>
           <span id="lume-label" class="hidden sm:inline tracking-[-0.01em]">Night Lume</span>
         </button>
 
-        <button
-          id="mobile-nav-btn"
-          type="button"
-          aria-label="Open Navigation Menu"
-          aria-expanded="false"
-          class="xl:hidden lg-btn-secondary w-9 h-9 rounded-full flex items-center justify-center"
-        >
+        <button id="mobile-nav-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false"
+          class="xl:hidden lg-btn-secondary w-9 h-9 rounded-full flex items-center justify-center">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
             <path stroke-linecap="round" d="M4 8h16M4 16h16" />
           </svg>
@@ -87,9 +89,12 @@
         <a href="/#services" class="mobile-nav-link py-1">Watch/Jewelry Services</a>
         <a href="/#customization" class="mobile-nav-link py-1">Customization Services</a>
         <div class="pl-3 flex flex-col space-y-1.5 text-[13px] text-muted border-l hairline">
-          <a href="/customization/engraving/" class="mobile-nav-link py-0.5 hover:text-ink dark:hover:text-white">Engraving</a>
-          <a href="/customization/uv-printing/" class="mobile-nav-link py-0.5 hover:text-ink dark:hover:text-white">UV Printing</a>
-          <a href="/customization/custom-watch/" class="mobile-nav-link py-0.5 hover:text-ink dark:hover:text-white">Custom Watch</a>
+          <a href="/customization/engraving/"
+            class="mobile-nav-link py-0.5 hover:text-ink dark:hover:text-white">Engraving</a>
+          <a href="/customization/uv-printing/" class="mobile-nav-link py-0.5 hover:text-ink dark:hover:text-white">UV
+            Printing</a>
+          <a href="/customization/custom-watch/"
+            class="mobile-nav-link py-0.5 hover:text-ink dark:hover:text-white">Custom Watch</a>
         </div>
         <a href="/#blog" class="mobile-nav-link py-1">Blog</a>
         <a href="/#contact" class="mobile-nav-link py-1">Contact Us</a>
@@ -108,7 +113,7 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="space-y-2">
             <div class="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.15em] text-muted">
-              <a href="/" class="hover:text-ink dark:hover:text-white transition-colors">← Back to Atelier</a>
+              <a href="/" class="hover:text-ink dark:hover:text-white transition-colors">← Back to </a>
               <span>·</span>
               <span>Union Station · Toronto</span>
               <span id="hero-est-clock" class="tabular-nums">--:--:-- EST</span>
@@ -131,14 +136,22 @@
         <!-- Lightspeed Product Search Box & Brand Filter Pills -->
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-1">
           <div class="flex flex-wrap gap-2">
-            <button type="button" data-brand="" class="brand-pill lg-pill-active px-3.5 py-1.5 rounded-full text-[12px]">All Collections</button>
-            <button type="button" data-brand="Frederique Constant" class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Frédérique Constant</button>
-            <button type="button" data-brand="Seiko" class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Seiko</button>
-            <button type="button" data-brand="Tissot" class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Tissot</button>
-            <button type="button" data-brand="Swatch" class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Swatch</button>
-            <button type="button" data-brand="Bulova" class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Bulova</button>
-            <button type="button" data-brand="Casio Oceanus" class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Casio Oceanus</button>
-            <button type="button" data-brand="Edox" class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Edox</button>
+            <button type="button" data-brand=""
+              class="brand-pill lg-pill-active px-3.5 py-1.5 rounded-full text-[12px]">All Collections</button>
+            <button type="button" data-brand="Frederique Constant"
+              class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Frédérique Constant</button>
+            <button type="button" data-brand="Seiko"
+              class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Seiko</button>
+            <button type="button" data-brand="Tissot"
+              class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Tissot</button>
+            <button type="button" data-brand="Swatch"
+              class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Swatch</button>
+            <button type="button" data-brand="Bulova"
+              class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Bulova</button>
+            <button type="button" data-brand="Casio Oceanus"
+              class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Casio Oceanus</button>
+            <button type="button" data-brand="Edox"
+              class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Edox</button>
           </div>
 
           <div id="my-search-108509540" class="w-full lg:w-72 shrink-0"></div>
@@ -159,7 +172,9 @@
 
         <div id="my-store-108509540"></div>
         <div>
-          <script data-cfasync="false" type="text/javascript" src="https://app.shopsettings.com/script.js?108509540&data_platform=code&data_date=2026-12-02" charset="utf-8"></script>
+          <script data-cfasync="false" type="text/javascript"
+            src="https://app.shopsettings.com/script.js?108509540&data_platform=code&data_date=2026-12-02"
+            charset="utf-8"></script>
           <script type="text/javascript">
             if (typeof xCategoriesV2 === 'function') {
               xCategoriesV2("id=my-categories-108509540");
@@ -187,19 +202,19 @@
         <span>© 2026 Right Time Inc. · Union Station, Toronto</span>
         <div class="flex items-center gap-2">
           <a href="https://www.instagram.com/righttimeinc" target="_blank" rel="noopener noreferrer"
-            aria-label="Right Time Inc. on Instagram"
-            class="lg-btn-secondary w-8 h-8 rounded-full">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+            aria-label="Right Time Inc. on Instagram" class="lg-btn-secondary w-8 h-8 rounded-full">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"
+              aria-hidden="true">
               <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
               <circle cx="12" cy="12" r="4" />
               <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
             </svg>
           </a>
           <a href="https://www.facebook.com/RightTimeInc/" target="_blank" rel="noopener noreferrer"
-            aria-label="Right Time Inc. on Facebook"
-            class="lg-btn-secondary w-8 h-8 rounded-full">
+            aria-label="Right Time Inc. on Facebook" class="lg-btn-secondary w-8 h-8 rounded-full">
             <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 4v2.2H8v3h2.4V21h3.1z" />
+              <path
+                d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 4v2.2H8v3h2.4V21h3.1z" />
             </svg>
           </a>
         </div>
@@ -209,8 +224,10 @@
         <a href="/shop/" class="hover:text-ink dark:hover:text-white transition-colors">Shop Online</a>
         <a href="/#services" class="hover:text-ink dark:hover:text-white transition-colors">Watch/Jewelry Services</a>
         <a href="/customization/engraving/" class="hover:text-ink dark:hover:text-white transition-colors">Engraving</a>
-        <a href="/customization/uv-printing/" class="hover:text-ink dark:hover:text-white transition-colors">UV Printing</a>
-        <a href="/customization/custom-watch/" class="hover:text-ink dark:hover:text-white transition-colors">Custom Watch</a>
+        <a href="/customization/uv-printing/" class="hover:text-ink dark:hover:text-white transition-colors">UV
+          Printing</a>
+        <a href="/customization/custom-watch/" class="hover:text-ink dark:hover:text-white transition-colors">Custom
+          Watch</a>
         <a href="/#blog" class="hover:text-ink dark:hover:text-white transition-colors">Blog</a>
         <a href="/#contact" class="hover:text-ink dark:hover:text-white transition-colors">Contact Us</a>
         <a href="/exchange-policy/" class="hover:text-ink dark:hover:text-white transition-colors">Exchange Policy</a>
@@ -221,4 +238,5 @@
   <!-- Vite Shop Entry -->
   <script type="module" src="/src/shop.js"></script>
 </body>
+
 </html>

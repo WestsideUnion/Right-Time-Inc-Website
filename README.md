@@ -1,6 +1,6 @@
 # Right Time Inc. — Union Station, Toronto
 
-Official website for **Right Time Inc.**, an authorized watch & jewelry boutique and Swiss-certified service atelier at Union Station (65 Front Street West, Toronto).
+Official website for **Right Time Inc.**, an authorized watch & jewelry boutique and Swiss-certified service  at Union Station (65 Front Street West, Toronto).
 
 ## Stack
 

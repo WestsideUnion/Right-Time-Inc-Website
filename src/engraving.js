@@ -84,7 +84,7 @@ function computeQuote() {
         ['Object Type', state.objectType || 'Required below'],
         ['Files / Photos', state.files.length ? `${state.files.length} file(s) attached` : 'Please attach object/design file']
       ],
-      footnote: 'Non-flat or curved objects require sending your file(s) and specifying the object type for an exact atelier quote.'
+      footnote: 'Non-flat or curved objects require sending your file(s) and specifying the object type for an exact  quote.'
     };
   }
 
@@ -370,7 +370,7 @@ bookingForm?.addEventListener('submit', async (e) => {
   const requiresFiles = state.surface === 'non-flat' || state.type === 'graphic';
   if (requiresFiles && state.files.length === 0) {
     if (errorEl) {
-      errorEl.textContent = 'Please attach your artwork or object photo file(s) so our atelier can confirm your quote.';
+      errorEl.textContent = 'Please attach your artwork or object photo file(s) so our  can confirm your quote.';
       errorEl.classList.remove('hidden');
     }
     return;

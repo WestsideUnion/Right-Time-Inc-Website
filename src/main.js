@@ -81,7 +81,7 @@ const POSTS = [
     ctaService: 'Bespoke Caseback Engraving',
     paragraphs: [
       'A milestone watch marks a career anniversary, wedding, or graduation for decades. Choosing the right engraving style ensures the message stays crisp and balanced against the curvature of the caseback.',
-      'Our Union Station atelier uses precision fiber-laser engraving for clean depth on 316L stainless steel, sterling silver, 18K gold, and crystal — inscribing crisp Sans, italic Script, or Roman capitals without applying mechanical torque to the movement inside.',
+      'Our Union Station  uses precision fiber-laser engraving for clean depth on 316L stainless steel, sterling silver, 18K gold, and crystal — inscribing crisp Sans, italic Script, or Roman capitals without applying mechanical torque to the movement inside.',
       'Visit our dedicated Engraving Studio page to calculate your instant online quote and book your drop-off or same-week turnaround with our team.'
     ]
   }
@@ -90,7 +90,7 @@ const POSTS = [
 const blogModal = document.getElementById('blog-modal');
 const blogBodyEl = document.getElementById('blog-modal-body');
 const blogCtaBtn = document.getElementById('blog-modal-cta');
-let activeBlogCtaService = 'Atelier Drop-Off / Consultation';
+let activeBlogCtaService = ' Drop-Off / Consultation';
 
 function closeBlogModal() {
   blogModal?.classList.add('hidden');
@@ -124,7 +124,7 @@ blogModal?.addEventListener('click', (e) => {
 });
 
 // =========================================================================
-// ATELIER APPOINTMENT MODAL (RESEND EMAIL API + WHATSAPP BUSINESS)
+//  APPOINTMENT MODAL (RESEND EMAIL API + WHATSAPP BUSINESS)
 // =========================================================================
 const apptModal = document.getElementById('appt-modal');
 const apptForm = document.getElementById('concierge-form');
@@ -150,7 +150,7 @@ function syncWhatsAppLink() {
     contact: contactInput?.value.trim(),
     preferredDate: dateInput?.value,
     preferredTime: timeInput?.value,
-    note: noteInput?.value.trim() || 'Atelier Watch / Jewelry Consultation'
+    note: noteInput?.value.trim() || ' Watch / Jewelry Consultation'
   });
 }
 

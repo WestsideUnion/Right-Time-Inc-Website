@@ -1,6 +1,6 @@
 /**
  * Vercel Serverless Function: POST /api/appointment
- * Sends atelier appointment, bespoke engraving, and custom watch requests via Resend.
+ * Sends  appointment, bespoke engraving, and custom watch requests via Resend.
  */
 
 const MAX_ATTACHMENTS = 4;
@@ -89,8 +89,8 @@ export default async function handler(req, res) {
     ? `${preferredDate}${preferredTime ? ` · ${preferredTime}` : ''}`
     : preferredTime || 'Flexible / Walk-in';
 
-  const headingLabel = serviceType || 'New Atelier Appointment Request';
-  const subjectPrefix = serviceType ? serviceType : 'Atelier Booking';
+  const headingLabel = serviceType || 'New  Appointment Request';
+  const subjectPrefix = serviceType ? serviceType : ' Booking';
 
   const optionalRows = [
     quoteSummary

@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Right Time Inc. — Watch & Jewelry Boutique · Certified Swiss Atelier · Union Station, Toronto",
+  "description": "Right Time Inc. — Watch & Jewelry Boutique · Certified Swiss  · Union Station, Toronto",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

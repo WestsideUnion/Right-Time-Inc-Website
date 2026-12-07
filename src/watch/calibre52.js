@@ -1152,7 +1152,7 @@ export function initCalibreWatch({ canvas, readoutEl, onThemeChange }) {
   cbCtx.font = '600 26px Inter, Helvetica Neue, Arial, sans-serif';
   cbCtx.textAlign = 'center';
   cbCtx.textBaseline = 'middle';
-  const cbRingText = ' · RIGHT TIME INC · TORONTO · 21 JEWELS · SWISS ATELIER';
+  const cbRingText = ' · RIGHT TIME INC · TORONTO · 21 JEWELS · SWISS ';
   const rText = 446;
   for (let i = 0; i < cbRingText.length; i++) {
     const a = (i / cbRingText.length) * TWO_PI - Math.PI / 2;
