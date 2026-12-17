@@ -133,27 +133,9 @@
           </div>
         </div>
 
-        <!-- Lightspeed Product Search Box & Brand Filter Pills -->
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-1">
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-brand=""
-              class="brand-pill lg-pill-active px-3.5 py-1.5 rounded-full text-[12px]">All Collections</button>
-            <button type="button" data-brand="Frederique Constant"
-              class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Frédérique Constant</button>
-            <button type="button" data-brand="Seiko"
-              class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Seiko</button>
-            <button type="button" data-brand="Tissot"
-              class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Tissot</button>
-            <button type="button" data-brand="Swatch"
-              class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Swatch</button>
-            <button type="button" data-brand="Bulova"
-              class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Bulova</button>
-            <button type="button" data-brand="Casio Oceanus"
-              class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Casio Oceanus</button>
-            <button type="button" data-brand="Edox"
-              class="brand-pill lg-pill px-3.5 py-1.5 rounded-full text-[12px] font-normal">Edox</button>
-          </div>
-
+        <!-- Lightspeed Category Navigation Menu & Product Search Box -->
+        <div class="pt-4 border-t hairline overflow-visible relative z-30 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div id="my-categories-108509540" class="overflow-visible"></div>
           <div id="my-search-108509540" class="w-full lg:w-72 shrink-0"></div>
         </div>
       </div>
@@ -171,6 +153,9 @@
             src="https://app.shopsettings.com/script.js?108509540&data_platform=code&data_date=2026-12-02"
             charset="utf-8"></script>
           <script type="text/javascript">
+            if (typeof xCategoriesV2 === 'function') {
+              xCategoriesV2("id=my-categories-108509540");
+            }
             if (typeof xSearch === 'function') {
               xSearch("id=my-search-108509540");
             }
