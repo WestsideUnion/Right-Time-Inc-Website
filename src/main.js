@@ -15,15 +15,24 @@ const SERVICES = [
   },
   {
     title: 'Battery & Pressure Reseal',
-    price: 'From $45 CAD',
+    price: 'From $25 CAD',
     time: 'Turnaround: Same-Day Concourse Express',
-    desc: 'Swiss silver-oxide cell replacement, silicone gasket renewal, and 10 ATM dry-vacuum water-resistance verification.'
+    desc: 'Swiss silver-oxide cell replacement, optional silicone gasket renewal, and 10 ATM dry-vacuum water-resistance verification.',
+    tiers: [
+      ['Battery Only', 'From $25 CAD'],
+      ['With Pressure Reseal', 'From $45 CAD']
+    ]
   },
   {
     title: 'Crystal & Refinishing',
-    price: 'From $120 CAD',
+    price: 'From $55 CAD',
     time: 'Turnaround: 3–7 Business Days',
-    desc: 'Anti-reflective sapphire crystal replacement paired with factory-angle satin brushing and mirror bevel lapping.'
+    desc: 'Mineral or anti-reflective sapphire crystal replacement, plus factory-angle satin brushing and mirror bevel lapping.',
+    tiers: [
+      ['Mineral Crystal', 'From $55 CAD'],
+      ['Anti-Reflective Sapphire Crystal', 'From $120 CAD'],
+      ['Refinishing', 'From $120 CAD']
+    ]
   },
   {
     title: 'Fine Jewelry Repair',
@@ -34,6 +43,7 @@ const SERVICES = [
 ];
 
 const svcBookBtn = document.getElementById('svc-book-btn');
+const svcTiersEl = document.getElementById('svc-tiers');
 
 document.querySelectorAll('.svc-pill').forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -47,6 +57,26 @@ document.querySelectorAll('.svc-pill').forEach((btn) => {
     document.getElementById('svc-price').textContent = s.price;
     document.getElementById('svc-time').textContent = s.time;
     document.getElementById('svc-desc').textContent = s.desc;
+    if (svcTiersEl) {
+      svcTiersEl.innerHTML = '';
+      if (s.tiers && s.tiers.length > 0) {
+        s.tiers.forEach(([label, tierPrice]) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-3 px-3 py-1.5 rounded-xl pill-subtle';
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'text-muted font-light';
+          nameSpan.textContent = label;
+          const priceSpan = document.createElement('span');
+          priceSpan.className = 'font-medium tabular-nums shrink-0';
+          priceSpan.textContent = tierPrice;
+          li.append(nameSpan, priceSpan);
+          svcTiersEl.appendChild(li);
+        });
+        svcTiersEl.classList.remove('hidden');
+      } else {
+        svcTiersEl.classList.add('hidden');
+      }
+    }
     if (svcBookBtn) svcBookBtn.dataset.openAppt = `${s.title} (${s.price})`;
   });
 });
