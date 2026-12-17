@@ -133,43 +133,47 @@
           </div>
         </div>
 
-        <!-- Lightspeed Category Navigation Menu & Product Search Box -->
-        <div class="pt-4 border-t hairline overflow-visible relative z-30 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div id="my-categories-108509540" class="overflow-visible"></div>
-          <div id="my-search-108509540" class="w-full lg:w-72 shrink-0"></div>
+          <!-- Lightspeed Product Search Box -->
+          <div class="flex justify-start lg:justify-end pt-1">
+            <div id="my-search-108509540" class="w-full lg:w-72"></div>
+          </div>
+
+          <!-- Lightspeed Category Navigation Menu -->
+          <div class="pt-4 border-t hairline overflow-visible relative z-40">
+            <div id="my-categories-108509540" class="w-full overflow-visible"></div>
+          </div>
         </div>
-      </div>
 
-      <!-- Full Lightspeed eCom Integration Panel -->
-      <div id="shop-catalog-card" class="relative z-10 glass-card rounded-[2rem] p-5 sm:p-8">
-        <p id="lightspeed-status" class="text-[12px] font-light text-muted mb-4 flex items-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          Loading live Lightspeed storefront…
-        </p>
+        <!-- Full Lightspeed eCom Integration Panel -->
+        <div id="shop-catalog-card" class="relative z-10 glass-card rounded-[2rem] p-5 sm:p-8">
+          <p id="lightspeed-status" class="text-[12px] font-light text-muted mb-4 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            Loading live Lightspeed storefront…
+          </p>
 
-        <div id="my-store-108509540"></div>
-        <div>
-          <script data-cfasync="false" type="text/javascript"
-            src="https://app.shopsettings.com/script.js?108509540&data_platform=code&data_date=2026-12-02"
-            charset="utf-8"></script>
-          <script type="text/javascript">
-            if (typeof xCategoriesV2 === 'function') {
-              xCategoriesV2("id=my-categories-108509540");
-            }
-            if (typeof xSearch === 'function') {
-              xSearch("id=my-search-108509540");
-            }
-            if (typeof xProductBrowser === 'function') {
-              xProductBrowser("categoriesPerRow=3", "views=grid(20,3) list(60) table(60)", "categoryView=grid", "searchView=list", "id=my-store-108509540");
-            }
-            if (typeof Ecwid !== 'undefined' && typeof Ecwid.init === 'function') {
-              Ecwid.init();
-            }
-          </script>
+          <div id="my-store-108509540"></div>
+          <div>
+            <script data-cfasync="false" type="text/javascript"
+              src="https://app.shopsettings.com/script.js?108509540&data_platform=code&data_date=2026-12-02"
+              charset="utf-8"></script>
+            <script type="text/javascript">
+              if (typeof xCategoriesV2 === 'function') {
+                xCategoriesV2("id=my-categories-108509540");
+              }
+              if (typeof xSearch === 'function') {
+                xSearch("id=my-search-108509540");
+              }
+              if (typeof xProductBrowser === 'function') {
+                xProductBrowser("categoriesPerRow=3", "views=grid(20,3) list(60) table(60)", "categoryView=grid", "searchView=list", "id=my-store-108509540");
+              }
+              if (typeof Ecwid !== 'undefined' && typeof Ecwid.init === 'function') {
+                Ecwid.init();
+              }
+            </script>
+          </div>
         </div>
-      </div>
 
-    </div>
+      </div>
   </main>
 
   <!-- MINIMAL TRANSPARENT FOOTER -->
