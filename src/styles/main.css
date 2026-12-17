@@ -361,7 +361,29 @@ html.dark .lg-input:focus {
 }
 
 html:not(.dark) #shop-catalog-card {
-  background: linear-gradient(145deg, rgba(252, 252, 252, 0.96) 0%, rgba(248, 248, 248, 0.94) 100%);
+  background: rgba(250, 250, 250, 0.97) !important;
+}
+
+/* Override Ecwid's cream storefront theme background so the catalog block stays clean off-white / glass */
+#my-store-108509540 .ec-size,
+#my-store-108509540 .ec-size .ec-store,
+#my-store-108509540 .ec-size .ec-store .ec-wrapper,
+#my-store-108509540 .ec-size .ec-store .ec-store__content-wrapper,
+#my-store-108509540 .ec-size .ec-store .ec-page-inner,
+#my-store-108509540 .ec-size .ec-store .ec-products-page,
+#my-store-108509540 .ec-size .ec-store .ec-grid,
+#my-store-108509540 .ec-size .ec-store .ec-filters,
+#my-store-108509540 .ec-size .ec-store .product-details,
+#my-store-108509540 .ec-size .ec-store .product-details__sidebar,
+#my-store-108509540 .ec-size .ec-store .ec-cart {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+html:not(.dark) #my-store-108509540 .ec-size .ec-store .grid-product__wrap,
+html:not(.dark) #my-store-108509540 .ec-size .ec-store .grid-product__wrap-inner {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
 }
 
 #my-categories-108509540,
@@ -378,42 +400,51 @@ html:not(.dark) #shop-catalog-card {
   margin: 0 !important;
 }
 
-  #my-categories-108509540 .horizontal-menu-sub {
-    position: absolute !important;
-    z-index: 100 !important;
-    background-color: var(--page-bg) !important;
-    border: 1px solid var(--hairline) !important;
-    border-radius: 0.75rem !important;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14) !important;
-  }
+#my-categories-108509540 .horizontal-menu {
+  background: transparent !important;
+  background-color: transparent !important;
+}
 
-  html.dark #my-store-108509540 .ec-size .ec-store,
-  html.dark #my-store-108509540 .ec-size .ec-store .grid-product__title-inner,
-  html.dark #my-store-108509540 .ec-size .ec-store .grid-product__price-value,
-  html.dark #my-store-108509540 .ec-size .ec-store .ec-breadcrumbs,
-  html.dark #my-store-108509540 .ec-size .ec-store .ec-header-h1,
-  html.dark #my-categories-108509540 a,
-  html.dark #my-categories-108509540 span,
-  html.dark .ec-cart-widget,
-  html.dark .ec-cart-widget svg {
-    color: var(--fg) !important;
-  }
+#my-categories-108509540 .horizontal-menu-sub {
+  position: absolute !important;
+  z-index: 100 !important;
+  background-color: var(--page-bg) !important;
+  border: 1px solid var(--hairline) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14) !important;
+}
 
-  html.dark #my-search-108509540 input {
-    background: transparent !important;
-    color: var(--fg) !important;
-    border-color: var(--hairline) !important;
-  }
+html:not(.dark) #my-categories-108509540 .horizontal-menu-sub {
+  background-color: #fafafa !important;
+}
 
-  ::-webkit-scrollbar {
-    width: 5px;
-  }
+html.dark #my-store-108509540 .ec-size .ec-store,
+html.dark #my-store-108509540 .ec-size .ec-store .grid-product__title-inner,
+html.dark #my-store-108509540 .ec-size .ec-store .grid-product__price-value,
+html.dark #my-store-108509540 .ec-size .ec-store .ec-breadcrumbs,
+html.dark #my-store-108509540 .ec-size .ec-store .ec-header-h1,
+html.dark #my-categories-108509540 a,
+html.dark #my-categories-108509540 span,
+html.dark .ec-cart-widget,
+html.dark .ec-cart-widget svg {
+  color: var(--fg) !important;
+}
 
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
+html.dark #my-search-108509540 input {
+  background: transparent !important;
+  color: var(--fg) !important;
+  border-color: var(--hairline) !important;
+}
 
-  ::-webkit-scrollbar-thumb {
-    background: rgba(130, 136, 148, 0.3);
-    border-radius: 9999px;
-  }
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(130, 136, 148, 0.3);
+  border-radius: 9999px;
+}
