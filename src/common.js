@@ -1,4 +1,5 @@
 import './styles/main.css';
+import { inject as injectAnalytics } from '@vercel/analytics';
 import { initCalibreWatch } from './watch/calibre52.js';
 import { getTorontoTime } from './utils/torontoTime.js';
 
@@ -47,8 +48,11 @@ function initBackToTop() {
  * - Live Toronto EST/EDT clock & boutique open/closed badge
  * - Mobile navigation drawer
  * - Floating Back to Top Liquid Glass button
+ * - Vercel Web Analytics initialization
  */
 export function initSharedLayout() {
+  injectAnalytics();
+
   const syncThemeUI = ({ isNightLume }) => {
     document.getElementById('lume-icon-sun')?.classList.toggle('hidden', !isNightLume);
     document.getElementById('lume-icon-moon')?.classList.toggle('hidden', isNightLume);
