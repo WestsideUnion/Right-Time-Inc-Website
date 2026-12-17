@@ -343,16 +343,19 @@ export function initCalibreWatch({ canvas, readoutEl, onThemeChange }) {
     onThemeChange?.({ isNightLume, isDarkBackdrop, darkActive });
   }
 
+  let lastAutoNight = false;
+  let manualThemeOverride = false;
+
   function applyNightLume(on) {
     isNightLume = on;
-    if (on) isDarkBackdrop = true;
+    isDarkBackdrop = on;
     targetLume = on ? 1 : 0;
     notifyTheme();
   }
 
   function toggleNightLume() {
+    manualThemeOverride = true;
     if (isNightLume) {
-      isDarkBackdrop = false;
       applyNightLume(false);
     } else {
       applyNightLume(true);
@@ -360,6 +363,7 @@ export function initCalibreWatch({ canvas, readoutEl, onThemeChange }) {
   }
 
   function toggleStudioBackdrop() {
+    manualThemeOverride = true;
     if (isNightLume) {
       isNightLume = false;
       targetLume = 0;
@@ -370,14 +374,24 @@ export function initCalibreWatch({ canvas, readoutEl, onThemeChange }) {
     notifyTheme();
   }
 
-  {
-    const { hours, minutes } = getTorontoTime();
-    const dec = hours + minutes / 60;
-    const autoNight = dec >= 19 || dec < 6.5;
-    isDarkBackdrop = autoNight;
-    applyNightLume(autoNight);
-    lumeAmount = targetLume;
+  function syncTorontoSunTheme(force = false) {
+    const { isNight } = getTorontoTime();
+    if (force || isNight !== lastAutoNight) {
+      lastAutoNight = isNight;
+      if (!force) manualThemeOverride = false;
+      if (!manualThemeOverride || force) {
+        applyNightLume(isNight);
+      }
+    }
   }
+
+  syncTorontoSunTheme(true);
+  lumeAmount = targetLume;
+
+  setInterval(() => syncTorontoSunTheme(false), 15000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncTorontoSunTheme(false);
+  });
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
