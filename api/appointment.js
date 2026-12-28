@@ -171,7 +171,7 @@ export default async function handler(req, res) {
 
     return res.status(200).json({
       ok: true,
-      message: 'Confirmed — our Union Station watchmaker has received your request.'
+      message: 'Confirmed — our technician has received your request.'
     });
   } catch (err) {
     console.error('Appointment handler failed:', err);
