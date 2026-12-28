@@ -15,7 +15,7 @@ const SERVICES = [
   },
   {
     title: 'Quartz Movement Repair',
-    price: 'Upon Inspection',
+    price: 'From $95 CAD',
     time: '18-Month Warranty',
     desc: 'Quartz calibre diagnosis, circuit and coil testing, movement repair or replacement, and precision timing verification.'
   },
