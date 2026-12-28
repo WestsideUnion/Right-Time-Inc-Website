@@ -10,13 +10,19 @@ const SERVICES = [
   {
     title: 'Mechanical Overhaul',
     price: 'From $295 CAD',
-    time: 'Turnaround: 2–4 Weeks · 18-Months Warranty',
+    time: 'Turnaround: 2–4 Weeks · 18-Month Warranty',
     desc: 'Complete movement disassembly, ultrasonic cleaning, Swiss synthetic oiling, and five-position timing regulation.'
+  },
+  {
+    title: 'Quartz Movement Repair',
+    price: 'Upon Inspection',
+    time: '18-Month Warranty',
+    desc: 'Quartz calibre diagnosis, circuit and coil testing, movement repair or replacement, and precision timing verification.'
   },
   {
     title: 'Battery & Pressure Reseal',
     price: 'From $25 CAD',
-    time: 'Turnaround: Same-Day Concourse Express',
+    time: 'Same-Day Express · 1-Year Battery Warranty',
     desc: 'Swiss silver-oxide cell replacement, optional silicone gasket renewal, and 10 ATM dry-vacuum water-resistance verification.',
     tiers: [
       ['Battery Only', 'From $25 CAD'],
