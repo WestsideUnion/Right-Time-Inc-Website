@@ -18,7 +18,7 @@ const state = {
   finishColor: '#9CA3AF',
   font: 'sans',
   fontLabel: 'Sans',
-  customFont: '',
+  fontRefFiles: [],
   text: 'A.R. · 01.12.2026',
   objectType: '',
   files: []
@@ -40,10 +40,13 @@ const fileUploadSection = document.getElementById('file-upload-section');
 const filesRequiredStar = document.getElementById('files-required-star');
 
 const engInput = document.getElementById('engrave-input');
-const customFontInput = document.getElementById('custom-font-input');
 const engPreviewText = document.getElementById('engrave-preview-text');
 const engSvg = document.getElementById('engrave-svg');
 const charCountBadge = document.getElementById('char-count-badge');
+
+const fontRefInput = document.getElementById('font-ref-files');
+const fontRefStatusEl = document.getElementById('font-ref-status');
+const fontRefChipList = document.getElementById('font-ref-chips');
 
 const filesInput = document.getElementById('engraving-files');
 const fileStatusEl = document.getElementById('file-upload-status');
@@ -75,7 +78,16 @@ function getCharCount(text) {
 }
 
 function getStyleDisplay() {
-  return state.customFont ? `${state.fontLabel} · ${state.customFont}` : state.fontLabel;
+  if (state.fontRefFiles.length > 0) {
+    return `${state.fontLabel} · Font Ref Photo (${state.fontRefFiles.map((f) => f.name).join(', ')})`;
+  }
+  return state.fontLabel;
+}
+
+function getAllAttachments() {
+  return state.type === 'letters'
+    ? [...state.fontRefFiles, ...state.files]
+    : [...state.files];
 }
 
 function computeQuote() {
@@ -195,7 +207,7 @@ function buildDetailedNotes() {
 
 function syncWhatsApp() {
   const quote = computeQuote();
-  const fileNames = state.files.map((f) => f.name);
+  const fileNames = getAllAttachments().map((f) => f.name);
   whatsappFileHint?.classList.toggle('hidden', fileNames.length === 0);
 
   if (whatsappBtn) {
@@ -282,11 +294,6 @@ engInput?.addEventListener('input', () => {
   renderUI();
 });
 
-customFontInput?.addEventListener('input', () => {
-  state.customFont = customFontInput.value.trim();
-  renderUI();
-});
-
 objectTypeInput?.addEventListener('input', () => {
   state.objectType = objectTypeInput.value.trim();
   renderUI();
@@ -301,64 +308,90 @@ objPresets.forEach((btn) => {
   });
 });
 
-// File upload handling
-function renderFileChips() {
-  if (!fileChipList || !fileStatusEl) return;
-  fileChipList.innerHTML = '';
+// Shared file upload handling (artwork/object files & optional font reference photos)
+function bindFileUpload({ inputEl, chipListEl, statusEl, emptyText, stateKey, otherKey }) {
+  function renderChips() {
+    if (!chipListEl || !statusEl) return;
+    chipListEl.innerHTML = '';
+    const list = state[stateKey];
 
-  if (state.files.length === 0) {
-    fileStatusEl.textContent = 'Attach vector artwork or clear photos of your object';
-    return;
+    if (list.length === 0) {
+      statusEl.textContent = emptyText;
+      return;
+    }
+
+    const totalKb = Math.round(list.reduce((sum, f) => sum + f.size, 0) / 1024);
+    statusEl.textContent = `${list.length} file(s) selected (${totalKb} KB total)`;
+
+    list.forEach((file, idx) => {
+      const chip = document.createElement('span');
+      chip.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full pill-subtle text-[11px]';
+
+      const label = document.createElement('span');
+      label.textContent = file.name;
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.setAttribute('aria-label', `Remove ${file.name}`);
+      removeBtn.className = 'text-muted hover:text-ink dark:hover:text-white';
+      removeBtn.textContent = '✕';
+      removeBtn.addEventListener('click', () => {
+        state[stateKey].splice(idx, 1);
+        if (inputEl) inputEl.value = '';
+        renderChips();
+        renderUI();
+      });
+
+      chip.append(label, removeBtn);
+      chipListEl.appendChild(chip);
+    });
   }
 
-  const totalKb = Math.round(state.files.reduce((sum, f) => sum + f.size, 0) / 1024);
-  fileStatusEl.textContent = `${state.files.length} file(s) selected (${totalKb} KB total)`;
+  inputEl?.addEventListener('change', () => {
+    errorEl?.classList.add('hidden');
+    const picked = Array.from(inputEl.files || []);
+    const otherFiles = state[otherKey] || [];
+    const remainingSlots = Math.max(0, MAX_UPLOAD_FILES - otherFiles.length);
 
-  state.files.forEach((file, idx) => {
-    const chip = document.createElement('span');
-    chip.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full pill-subtle text-[11px]';
+    if (picked.length > remainingSlots) {
+      if (errorEl) {
+        errorEl.textContent = `You can attach up to ${MAX_UPLOAD_FILES} files total across your request.`;
+        errorEl.classList.remove('hidden');
+      }
+    }
 
-    const label = document.createElement('span');
-    label.textContent = file.name;
-
-    const removeBtn = document.createElement('button');
-    removeBtn.type = 'button';
-    removeBtn.setAttribute('aria-label', `Remove ${file.name}`);
-    removeBtn.className = 'text-muted hover:text-ink dark:hover:text-white';
-    removeBtn.textContent = '✕';
-    removeBtn.addEventListener('click', () => {
-      state.files.splice(idx, 1);
-      renderFileChips();
-      renderUI();
-    });
-
-    chip.append(label, removeBtn);
-    fileChipList.appendChild(chip);
+    const limited = picked.slice(0, remainingSlots);
+    const totalBytes = [...otherFiles, ...limited].reduce((sum, f) => sum + f.size, 0);
+    if (totalBytes > MAX_TOTAL_FILE_BYTES) {
+      if (errorEl) {
+        errorEl.textContent = 'Selected files exceed the 2.5 MB total email limit. Please choose smaller files or send directly via WhatsApp.';
+        errorEl.classList.remove('hidden');
+      }
+      state[stateKey] = [];
+    } else {
+      state[stateKey] = limited;
+    }
+    renderChips();
+    renderUI();
   });
 }
 
-filesInput?.addEventListener('change', () => {
-  errorEl?.classList.add('hidden');
-  const picked = Array.from(filesInput.files || []);
-  if (picked.length > MAX_UPLOAD_FILES) {
-    if (errorEl) {
-      errorEl.textContent = `Please select up to ${MAX_UPLOAD_FILES} files at a time.`;
-      errorEl.classList.remove('hidden');
-    }
-  }
-  const limited = picked.slice(0, MAX_UPLOAD_FILES);
-  const totalBytes = limited.reduce((sum, f) => sum + f.size, 0);
-  if (totalBytes > MAX_TOTAL_FILE_BYTES) {
-    if (errorEl) {
-      errorEl.textContent = 'Selected files exceed the 2.5 MB email limit. Please choose smaller files or send directly via WhatsApp.';
-      errorEl.classList.remove('hidden');
-    }
-    state.files = [];
-  } else {
-    state.files = limited;
-  }
-  renderFileChips();
-  renderUI();
+bindFileUpload({
+  inputEl: fontRefInput,
+  chipListEl: fontRefChipList,
+  statusEl: fontRefStatusEl,
+  emptyText: 'Optional — share a photo or screenshot of the font style you want',
+  stateKey: 'fontRefFiles',
+  otherKey: 'files'
+});
+
+bindFileUpload({
+  inputEl: filesInput,
+  chipListEl: fileChipList,
+  statusEl: fileStatusEl,
+  emptyText: 'Attach vector artwork or clear photos of your object',
+  stateKey: 'files',
+  otherKey: 'fontRefFiles'
 });
 
 [nameInput, contactInput, dateInput, timeInput, notesInput].forEach((el) => {
@@ -395,7 +428,7 @@ bookingForm?.addEventListener('submit', async (e) => {
   }
 
   try {
-    const attachments = await Promise.all(state.files.map(readFileAsBase64));
+    const attachments = await Promise.all(getAllAttachments().map(readFileAsBase64));
     const quote = computeQuote();
 
     const data = await submitAppointmentRequest({

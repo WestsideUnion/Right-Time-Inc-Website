@@ -226,13 +226,24 @@
                 </div>
               </div>
 
-              <div class="space-y-1">
-                <label for="custom-font-input" class="block text-[11px] text-muted">
-                  Choose a preview style above or specify any font from our 500+ studio library:
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2 text-[11px] text-muted">
+                  <span>Upload a photo or screenshot of your preferred font (optional):</span>
+                  <span>PNG, JPG, PDF · Max 2.5 MB</span>
+                </div>
+                <label for="font-ref-files"
+                  class="lg-panel flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl cursor-pointer border-dashed">
+                  <div class="min-w-0">
+                    <p class="text-[12px] font-medium">Upload Font Reference Photo</p>
+                    <p id="font-ref-status" class="text-[11px] text-muted truncate">
+                      Optional — share a photo or screenshot of the font style you want
+                    </p>
+                  </div>
+                  <span class="lg-btn-secondary px-3 py-1 rounded-full text-[11px] shrink-0">Choose Photo</span>
+                  <input id="font-ref-files" type="file" multiple
+                    accept="image/*,.png,.jpg,.jpeg,.webp,.pdf,application/pdf" class="sr-only" />
                 </label>
-                <input id="custom-font-input" type="text" maxlength="80"
-                  placeholder="Optional font name (e.g., Garamond, Brush Script, Old English, Helvetica...)"
-                  class="lg-input w-full px-4 py-2 rounded-full text-[12px]" />
+                <div id="font-ref-chips" class="flex flex-wrap gap-1.5"></div>
               </div>
             </div>
 
