@@ -82,8 +82,8 @@ export function getTorontoTime() {
 
   const dec = hours + minutes / 60;
   const isWeekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(weekday);
-  // Mon–Fri 8am–7pm · Sat–Sun 11am–7pm
-  const isOpen = isWeekday ? (dec >= 8 && dec < 19) : (dec >= 11 && dec < 19);
+  // Mon–Fri 10am–7pm · Sat–Sun 12pm–5pm
+  const isOpen = isWeekday ? (dec >= 10 && dec < 19) : (dec >= 12 && dec < 17);
 
   const nowMs = now.getTime();
   const { sunriseMs, sunsetMs } = getTorontoSunTimes(year, month, day);
