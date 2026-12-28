@@ -210,15 +210,29 @@
 
           <!-- 4. Letters Inscription + Style + Live SVG Preview (Shown for Letters mode) -->
           <div id="letters-section" class="space-y-4 pt-2 border-t hairline">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[11px] uppercase tracking-[0.12em] text-muted">Lettering Style</span>
-              <div class="lg-segment flex gap-1 p-1 rounded-full text-[11px]">
-                <button type="button" data-font="sans"
-                  class="eng-font-btn lg-segment-btn-active px-3 py-1 rounded-full">Sans</button>
-                <button type="button" data-font="script"
-                  class="eng-font-btn lg-segment-btn px-3 py-1 rounded-full">Script</button>
-                <button type="button" data-font="roman"
-                  class="eng-font-btn lg-segment-btn px-3 py-1 rounded-full">Roman</button>
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] uppercase tracking-[0.12em] text-muted">Lettering Style</span>
+                  <span class="px-2.5 py-0.5 rounded-full pill-subtle text-[10px] font-medium text-muted">500+ Fonts Available</span>
+                </div>
+                <div class="lg-segment flex gap-1 p-1 rounded-full text-[11px]">
+                  <button type="button" data-font="sans"
+                    class="eng-font-btn lg-segment-btn-active px-3 py-1 rounded-full">Sans</button>
+                  <button type="button" data-font="script"
+                    class="eng-font-btn lg-segment-btn px-3 py-1 rounded-full">Script</button>
+                  <button type="button" data-font="roman"
+                    class="eng-font-btn lg-segment-btn px-3 py-1 rounded-full">Roman</button>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <label for="custom-font-input" class="block text-[11px] text-muted">
+                  Choose a preview style above or specify any font from our 500+ studio library:
+                </label>
+                <input id="custom-font-input" type="text" maxlength="80"
+                  placeholder="Optional font name (e.g., Garamond, Brush Script, Old English, Helvetica...)"
+                  class="lg-input w-full px-4 py-2 rounded-full text-[12px]" />
               </div>
             </div>
 
@@ -259,7 +273,7 @@
                   PRECISION LASER
                 </text>
               </svg>
-              <p class="text-[11px] text-muted">Live engraving typography &amp; finish preview</p>
+              <p class="text-[11px] text-muted text-center">Live preview of core style · 500+ lettering fonts available in studio</p>
             </div>
           </div>
 

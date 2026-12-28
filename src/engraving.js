@@ -18,6 +18,7 @@ const state = {
   finishColor: '#9CA3AF',
   font: 'sans',
   fontLabel: 'Sans',
+  customFont: '',
   text: 'A.R. · 01.12.2026',
   objectType: '',
   files: []
@@ -39,6 +40,7 @@ const fileUploadSection = document.getElementById('file-upload-section');
 const filesRequiredStar = document.getElementById('files-required-star');
 
 const engInput = document.getElementById('engrave-input');
+const customFontInput = document.getElementById('custom-font-input');
 const engPreviewText = document.getElementById('engrave-preview-text');
 const engSvg = document.getElementById('engrave-svg');
 const charCountBadge = document.getElementById('char-count-badge');
@@ -72,19 +74,25 @@ function getCharCount(text) {
   return (text || '').replace(/\s+/g, '').length;
 }
 
+function getStyleDisplay() {
+  return state.customFont ? `${state.fontLabel} · ${state.customFont}` : state.fontLabel;
+}
+
 function computeQuote() {
+  const styleDisplay = getStyleDisplay();
   if (state.surface === 'non-flat') {
     const label = state.type === 'letters' ? 'Letters Engraving (Non-Flat Surface)' : 'Graphic Engraving (Non-Flat Surface)';
     return {
       mode: 'custom',
       totalDisplay: 'Custom Quote',
-      summary: `${label} · Object: ${state.objectType || 'Pending object details'}`,
+      summary: `${label} · Object: ${state.objectType || 'Pending object details'}${state.type === 'letters' ? ` · Style: ${styleDisplay}` : ''}`,
       rows: [
         ['Service', label],
         ['Object Type', state.objectType || 'Required below'],
+        ...(state.type === 'letters' ? [['Style', styleDisplay]] : []),
         ['Files / Photos', state.files.length ? `${state.files.length} file(s) attached` : 'Please attach object/design file']
       ],
-      footnote: 'Non-flat or curved objects require sending your file(s) and specifying the object type for an exact  quote.'
+      footnote: 'Non-flat or curved objects require sending your file(s) and specifying the object type for an exact quote.'
     };
   }
 
@@ -112,11 +120,11 @@ function computeQuote() {
     mode: 'exact',
     total,
     totalDisplay: `$${total} CAD`,
-    summary: `Letters Engraving (Flat Surface) · ${state.material} · ${state.fontLabel} · "${state.text || 'Custom text'}" · Setup $${setup} + ${chars} chars × $2 = $${total} CAD`,
+    summary: `Letters Engraving (Flat Surface) · ${state.material} · ${styleDisplay} · "${state.text || 'Custom text'}" · Setup $${setup} + ${chars} chars × $2 = $${total} CAD`,
     rows: [
       [`Setup Fee (${state.material} · Flat)`, `$${setup} CAD`],
       [`Characters (${chars} × $2)`, `$${charCost} CAD`],
-      ['Style', state.fontLabel]
+      ['Style (500+ Fonts)', styleDisplay]
     ],
     footnote: 'Flat-surface letters: $30 setup + $2 per character for Stainless Steel, Gold, and Silver; $60 setup + $2 per character for Crystal.'
   };
@@ -175,7 +183,7 @@ function buildDetailedNotes() {
   const quote = computeQuote();
   parts.push(quote.summary);
   if (state.type === 'letters' && state.text) {
-    parts.push(`Inscription: "${state.text}" (${state.fontLabel})`);
+    parts.push(`Inscription: "${state.text}" (${getStyleDisplay()})`);
   }
   if (state.surface === 'non-flat' && state.objectType) {
     parts.push(`Object Type: ${state.objectType}`);
@@ -199,7 +207,7 @@ function syncWhatsApp() {
       serviceType: 'Engraving Service',
       quoteSummary: quote.summary,
       objectType: state.surface === 'non-flat' ? state.objectType : undefined,
-      note: notesInput?.value.trim() || (state.type === 'letters' ? `Inscription: "${state.text}" (${state.fontLabel})` : 'Graphic engraving inquiry'),
+      note: notesInput?.value.trim() || (state.type === 'letters' ? `Inscription: "${state.text}" (${getStyleDisplay()})` : 'Graphic engraving inquiry'),
       fileNames
     });
   }
@@ -271,6 +279,11 @@ fontBtns.forEach((btn) => {
 engInput?.addEventListener('input', () => {
   state.text = engInput.value.trim();
   if (engPreviewText) engPreviewText.textContent = state.text || ' ';
+  renderUI();
+});
+
+customFontInput?.addEventListener('input', () => {
+  state.customFont = customFontInput.value.trim();
   renderUI();
 });
 
